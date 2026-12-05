@@ -21,6 +21,12 @@ const CARDS = [
     tag: '2. rész',
   },
   {
+    key: 'zh',
+    title: 'ZH-szimuláció',
+    desc: 'Véletlen 2. rész a korábbi feladatsorok összetételével: valódi ZH-feladatok és kapcsolható generált számolós feladatok, 30 perc, részpontozás. Teljes ZH is: előtte az 1. rész a 8 pontos kapuval.',
+    tag: '2. rész',
+  },
+  {
     key: 'scheduling',
     title: 'Ütemezés',
     desc: 'FCFS, SJF, SRTF, Round-Robin, prioritásos, többszintű, MFQ, 2 CPU. Gantt-diagram, időjellemzők; „oldd meg magad” mód és korábbi ZH-feladatok.',

@@ -38,7 +38,7 @@ function highlightFor(figure, questions, analysis) {
 
 const cellClass = (f) => `field-cell ${f && !f.skipped ? (f.ok ? 'is-ok' : 'is-bad') : ''}`;
 
-function AnswerInput({ q, devices, value, onChange, fields }) {
+export function AnswerInput({ q, devices, value, onChange, fields }) {
   const fieldAt = (key) => fields?.find((f) => f.key === key);
   if (FIELDS[q.type]) {
     const v = value || {};

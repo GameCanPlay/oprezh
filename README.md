@@ -90,6 +90,19 @@ nagyítás, keresés a szövegben).
   témakör és vizsga szerint, időkorlát nélkül); a típusonkénti beviteli elemek a
   `components/feladatsor/` alatt vannak (`QuestionBody.jsx`, `DragBlanks.jsx` a behúzós és
   kódösszeállítós helyekhez egérrel és érintéssel, `OrderList.jsx` a sorrendhez).
+  A `ZhSimulation.jsx` (lusta betöltés) és a `components/zh/` a ZH-szimuláció: véletlen 2. rész
+  (30 perc), vagy teljes ZH az 1. résszel (15 igaz-hamis, 10 perc) és a 8 pontos kapuval.
+- `webapp/src/engine/zh2.js`: a ZH-szimuláció összeállítója és pontozója. Sablon-módszer: a 2. rész
+  egy véletlenül választott valódi 2024–2025-ös feladatsor szerkezetét másolja kérdésről kérdésre
+  (sorrend, típus, a nem számolós helyeknél a pontszám; a forrás a
+  `scripts/sources/feladatsor_questions.json`), és minden helyre egy azonos típusú feladatot tesz: a
+  nem számolós helyekre a `feladatsor.json` valódi ZH-tételeit, az igaz-hamis helyekre a korábbi
+  feladatsorok igaz-hamis kérdéseit, a számolós és laptábla-helyekre a `samples.json` mintáit vagy
+  (kapcsolhatóan, a helyek felén) generált feladatot. Nincs negatív pont; a több mezőből álló
+  feladat arányos részpontot kap (számolósnál: pont × jó mezők / összes mező). Teljes ZH-nál a két
+  rész pontja összeadódik; megfelelt: az 1. rész min. 60%-a és az összeg min. 40%-a.
+- `webapp/src/engine/zhgen.js`: seedelt, ZH-szerű számolós feladatok (ütemezés, lapcsere, holtpont
+  a ZH-szabályokkal, laptábla) a samples.json mintáinak szövegével és kérdéseivel.
 - `webapp/src/data/questions.json`: az igaz-hamis kérdésbank.
 - `webapp/src/data/samples.json`: a korábbi ZH-k számolós feladatai (ütemezés, lapcsere, holtpont,
   laptábla) mintafeladatként, forrással (év, ZH vagy pót ZH, kérdésszám) és a Moodle-képernyőképeken
@@ -100,7 +113,8 @@ nagyítás, keresés a szövegben).
   Moodle-válasza egyezik a megoldó kimenetével. A laptábla-mintáknál azt is, hogy az ábra azonos a
   `feladatsor.json` tételének `figureData`-jával, és a bank helyes válasza a motoréval; végül a
   generátort az 1…300. seedre (ellentmondásmentes ábra, minden kérdésre van válasz, a válasz a
-  választékban van, ugyanaz a seed ugyanazt adja).
+  választékban van, ugyanaz a seed ugyanazt adja). A ZH-szimuláció generátorait és a 2. rész
+  összeállítóját is 300 seedre ellenőrzi (generálással és anélkül).
 - `webapp/src/data/feladatsor.json`: a ZH 2. részének (feladatsor) nem számolós, nem igaz-hamis
   kérdései (lásd „A feladatsor-gyakorló bankja”).
 - `webapp/src/theme.js`: sötét/világos téma (a sötét az alapértelmezett).

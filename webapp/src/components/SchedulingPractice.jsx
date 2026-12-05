@@ -155,7 +155,7 @@ function questionLabels(q, tasks) {
   return [...new Set(tasks.map(labelOf))];
 }
 
-function QuestionInput({ q, tasks, levelOptions, value, onChange, fields }) {
+export function QuestionInput({ q, tasks, levelOptions, value, onChange, fields }) {
   const kind = KINDS[q.type];
   const fieldFor = (key) => fields?.find((f) => f.key === key);
 
