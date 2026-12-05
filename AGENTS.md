@@ -6,7 +6,7 @@
 ## A projekt
 
 Statikus React-app (Vite) a BME Operációs rendszerek (VIMIAB03) ZH-jához: igaz-hamis teszt,
-feladatsor-gyakorló (a ZH 2. részének nem számolós kérdései), számolós gyakorlók (ütemezés, lapcsere, holtpont) és PDF-tananyagnézegető. Nincs backend.
+feladatsor-gyakorló (a ZH 2. részének nem számolós kérdései), számolós gyakorlók (ütemezés, lapcsere, laptábla, holtpont) és PDF-tananyagnézegető. Nincs backend.
 A GitHub Pages a `main` ág `/docs` mappáját publikálja: https://ricola5.github.io/oprezh/
 
 A felhasználói felület, a kommentek és a commitüzenetek nyelve magyar.
@@ -45,7 +45,7 @@ python3 scripts/validate_feladatsor.py --strict src/data/feladatsor.json
 
 | Útvonal | Mi ez | Szerkeszthető? |
 |---------|-------|----------------|
-| `webapp/src/engine/` | Megoldó-algoritmusok (`scheduling.js`, `paging.js`, `deadlock.js`) és a feladatsor pontozómotorja (`feladatsor.js`), UI nélkül | igen |
+| `webapp/src/engine/` | Megoldó-algoritmusok (`scheduling.js`, `paging.js`, `deadlock.js`, `laptabla.js` a laptábla-értelmezéssel és a seedelt feladatgenerátorral) és a feladatsor pontozómotorja (`feladatsor.js`), UI nélkül | igen |
 | `webapp/src/data/samples.json` | Korábbi ZH-k számolós feladatai mintafeladatként, Moodle-válaszokkal | igen, utána `npm run check:solvers` |
 | `webapp/src/components/` | React nézetek; `Materials.jsx` a PDF-nézegető (lusta betöltés); `FeladatsorPractice.jsx` és `components/feladatsor/` a feladatsor-gyakorló | igen |
 | `webapp/src/styles.css`, `webapp/src/theme.js` | Stílus CSS-változókkal; a sötét téma az alap (`:root`), a világos a `[data-theme='light']` | igen |
@@ -93,8 +93,12 @@ Automatizált tesztkészlet nincs. Minimum:
    Ellenőrzi a tankönyvi referenciaértékeket (FCFS átlagos várakozás T1=24, T2=3, T3=3 löketekkel,
    mind 0-kor érkezik: 17, SJF-fel 3; a `7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1 7 0 1` hivatkozási sorozat
    3 kerettel FIFO 15, LRU 12, OPT 9 laphiba; az Ea08 holtpont-példa holtpontra fut, a „Biztonságos
-   példa” nem), és hogy a korábbi ZH-feladatok (mintafeladatok) minden Moodle-válaszán a megoldó
-   kimenete egyezik a helyesnek jelölt válasszal, a hibásnak jelöltön eltér.
+   példa” nem; az Ea06 21. diájának laptábla-példájában a 2. lap a 43. keretben van, a fizikai cím
+   43/489, a 4. lap zero-fill, a 6. lap a háttértáron, swap 13. blokk, az 1. lap fill-from-text, az 57.
+   keret egy másik taszké, a 36. szabad), és hogy a korábbi ZH-feladatok (mintafeladatok) minden
+   Moodle-válaszán a megoldó kimenete egyezik a helyesnek jelölt válasszal, a hibásnak jelöltön eltér.
+   A laptábla-mintáknál a `feladatsor.json` megfelelő tételével is összevet (ábra, prompt, választék,
+   helyes válasz), és a feladatgenerátort 300 seedre ellenőrzi.
 4. UI-változásnál nézd meg az érintett nézetet sötét és világos témában, valamint keskeny (mobil)
    szélességben is.
 

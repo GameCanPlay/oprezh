@@ -20,13 +20,13 @@ export function ModeToggle({ mode, onChange }) {
   );
 }
 
-// value: a minta id-ja, vagy '' a saját feladathoz.
-export function SamplePicker({ samples, value, onChange }) {
+// value: a minta id-ja, vagy '' a saját (vagy generált) feladathoz; customLabel: ennek a felirata.
+export function SamplePicker({ samples, value, onChange, customLabel = 'Saját feladat' }) {
   return (
     <label className="sample-picker">
       Korábbi ZH-feladat:{' '}
       <select value={value} onChange={(e) => onChange(e.target.value)}>
-        <option value="">Saját feladat</option>
+        <option value="">{customLabel}</option>
         {samples.map((s) => (
           <option key={s.id} value={s.id}>
             {sourceLabel(s.source)} – {s.title}

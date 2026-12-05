@@ -457,3 +457,39 @@ ol.fs-parts { list-style: decimal inside; }
   .fs-head .review-verdict { flex-basis: 100%; margin-left: 0; }
 }
 /* === Feladatsor-gyakorló vége === */
+
+/* ==== Laptábla-ábra és Laptábla gyakorló (feature/laptabla) ==== */
+.pt-figure { max-width: 100%; overflow-x: auto; margin-bottom: 12px; }
+.pt-tables { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: flex-start; }
+.pt-vaddr { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; font-size: 14px; }
+.pt-vaddr-label { font-weight: 700; color: var(--muted); }
+.pt-table { border-collapse: collapse; width: auto; font-size: 14px; font-variant-numeric: tabular-nums; background: var(--panel); }
+.pt-table caption { caption-side: bottom; padding-top: 6px; font-size: 13px; color: var(--muted); text-align: left; }
+.pt-table th, .pt-table td { border: 1px solid var(--line); padding: 3px 9px; text-align: center; }
+.pt-table thead th { border: none; font-size: 11px; font-weight: 600; color: var(--muted); padding-bottom: 2px; }
+.pt-table th.pt-num { border: none; text-align: right; font-weight: 600; padding-right: 6px; }
+.pt-frame { background: var(--bad-bg); }
+.pt-table .pt-disk-start { border-left: 3px double var(--muted); }
+.pt-table thead .pt-disk-start { border-left: none; }
+.pt-table tr.pt-hl td { background: var(--ok-bg); }
+.pt-table tr.pt-hl th.pt-num { color: var(--ok); }
+.pt-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (max-width: 480px) {
+  .pt-tables { gap: 10px 16px; }
+  .pt-table { font-size: 12px; }
+  .pt-table th, .pt-table td { padding: 2px 5px; }
+  .pt-table thead th { font-size: 10px; }
+}
+
+/* Laptábla gyakorló (LaptablaPractice.jsx) */
+.lt-rules { margin: 4px 0 14px; font-size: 14px; }
+.lt-rules summary { cursor: pointer; color: var(--muted); font-weight: 600; }
+.lt-rules ul { margin: 8px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.lt-cell { flex-wrap: wrap; max-width: 100%; }
+.lt-select { max-width: 100%; }
+.lt-explain { margin-top: 4px; }
+@media (max-width: 480px) {
+  .lt-cell, .lt-select { width: 100%; }
+}
+/* ==== Laptábla-ábra vége ==== */

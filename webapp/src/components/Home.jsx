@@ -33,6 +33,12 @@ const CARDS = [
     tag: 'számítás',
   },
   {
+    key: 'laptabla',
+    title: 'Laptábla',
+    desc: 'Laptábla, diszk blokk leíró és kerettábla: hol van a lap, mit tesz a memóriakezelő, kié a keret, mi a fizikai cím. Generált feladatok és a korábbi ZH-k ábrái, „oldd meg magad” móddal.',
+    tag: 'számítás',
+  },
+  {
     key: 'deadlock',
     title: 'Holtpont',
     desc: 'Erőforrás-allokációs gráf lépésenkénti szimulációja, körkörös várakozás detektálása; „oldd meg magad” mód és korábbi ZH-feladatok.',

@@ -1,5 +1,51 @@
 {
-  "description": "Kézi kiegészítések a feladatsor-gyakorló bankjához (build_feladatsor.py). items: a csoport első fs-id-je szerint témakör, elfogadott változatok (accept, helyenként 1-től), legördülő-választék kiegészítés (choices), magyarázat, asType, useFeedback. feher: a FEHER-kidolgozás nem igaz-hamis blokkjainak (n = PDF-sorrend, feher_blocks.json) döntése: merge (fs-tételbe forrásként; magyarázat csak useExplanation: true esetén), new (új kitöltős tétel) vagy skip (ok).",
+  "description": "Kézi kiegészítések a feladatsor-gyakorló bankjához (build_feladatsor.py). items: a csoport első fs-id-je szerint témakör, elfogadott változatok (accept, helyenként 1-től), legördülő-választék kiegészítés (choices), magyarázat, asType, useFeedback. feher: a FEHER-kidolgozás nem igaz-hamis blokkjainak (n = PDF-sorrend, feher_blocks.json) döntése: merge (fs-tételbe forrásként; magyarázat csak useExplanation: true esetén), new (új kitöltős tétel) vagy skip (ok). figures: a laptábla-ábrák strukturált alakja (pages: lap, keret, valid, eszköz, blokk; frames: keret, állapot, acc, dirty; vaddr?), az items figureId-je hivatkozik rájuk, a build figureData-ként viszi a tételbe, és --strict alatt összeveti a szöveges figure-rel.",
+  "figures": {
+    "zh-a": {
+      "pages": [
+        {"page": 1, "frame": 43, "valid": false, "device": "swap", "block": 5},
+        {"page": 2, "frame": 43, "valid": true, "device": "swap", "block": 3},
+        {"page": 3, "frame": null, "valid": false, "device": "ZF", "block": null},
+        {"page": 4, "frame": null, "valid": false, "device": "ZF", "block": null},
+        {"page": 5, "frame": 57, "valid": false, "device": "swap", "block": 36},
+        {"page": 6, "frame": 22, "valid": true, "device": "swap", "block": 13},
+        {"page": 7, "frame": 65, "valid": false, "device": "swap", "block": 5},
+        {"page": 8, "frame": 13, "valid": false, "device": null, "block": 3},
+        {"page": 9, "frame": 62, "valid": false, "device": "swap", "block": 6}
+      ],
+      "frames": [
+        {"frame": 13, "state": "szabad", "acc": 0, "dirty": false},
+        {"frame": 22, "state": "foglalt", "acc": 1, "dirty": false},
+        {"frame": 43, "state": "foglalt", "acc": 2, "dirty": true},
+        {"frame": 55, "state": "szabad", "acc": 0, "dirty": false},
+        {"frame": 56, "state": "szabad", "acc": 0, "dirty": false},
+        {"frame": 57, "state": "foglalt", "acc": 1, "dirty": false},
+        {"frame": 62, "state": "foglalt", "acc": 2, "dirty": true}
+      ]
+    },
+    "zh-2024-12-05": {
+      "pages": [
+        {"page": 1, "frame": 43, "valid": false, "device": "swap", "block": 5},
+        {"page": 2, "frame": 43, "valid": true, "device": "swap", "block": 3},
+        {"page": 3, "frame": null, "valid": false, "device": "ZF", "block": null},
+        {"page": 4, "frame": null, "valid": false, "device": "ZF", "block": null},
+        {"page": 5, "frame": 57, "valid": false, "device": "swap", "block": 36},
+        {"page": 6, "frame": 13, "valid": false, "device": "swap", "block": 13},
+        {"page": 7, "frame": 65, "valid": false, "device": "swap", "block": 5},
+        {"page": 8, "frame": 13, "valid": false, "device": null, "block": 3},
+        {"page": 9, "frame": 62, "valid": false, "device": "swap", "block": 6}
+      ],
+      "frames": [
+        {"frame": 13, "state": "szabad", "acc": 0, "dirty": false},
+        {"frame": 22, "state": "foglalt", "acc": 1, "dirty": false},
+        {"frame": 43, "state": "foglalt", "acc": 2, "dirty": true},
+        {"frame": 55, "state": "szabad", "acc": 0, "dirty": false},
+        {"frame": 56, "state": "szabad", "acc": 0, "dirty": false},
+        {"frame": 57, "state": "foglalt", "acc": 1, "dirty": false},
+        {"frame": 62, "state": "foglalt", "acc": 2, "dirty": true}
+      ]
+    }
+  },
   "items": {
     "fs-001": {"topic": "utemezes", "accept": {"1": ["szintlépések", "upgrade"]}},
     "fs-002": {"topic": "utemezes"},
@@ -31,9 +77,9 @@
     "fs-064": {"topic": "felepites"},
     "fs-065": {"topic": "utemezes"},
     "fs-067": {"topic": "memoria"},
-    "fs-070": {"topic": "memoria"},
+    "fs-070": {"topic": "memoria", "figureId": "zh-a"},
     "fs-074": {"topic": "memoria", "accept": {"1": ["Working Set Manager"]}},
-    "fs-076": {"topic": "memoria"},
+    "fs-076": {"topic": "memoria", "figureId": "zh-2024-12-05"},
     "fs-077": {"topic": "utemezes"},
     "fs-080": {"topic": "fajlrendszer", "accept": {"1": ["fájlleíró", "file descriptor"]}},
     "fs-082": {"topic": "fajlrendszer", "useFeedback": false},
@@ -41,7 +87,7 @@
     "fs-086": {"topic": "kommunikacio"},
     "fs-087": {"topic": "kommunikacio"},
     "fs-090": {"topic": "utemezes"},
-    "fs-092": {"topic": "memoria"},
+    "fs-092": {"topic": "memoria", "figureId": "zh-a"},
     "fs-093": {"topic": "memoria"},
     "fs-094": {"topic": "bevezetes"},
     "fs-098": {"topic": "fajlrendszer"},
