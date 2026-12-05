@@ -6,10 +6,19 @@
 // `knownDiscrepancy` szövegével „ismert eltérés”-ként jelenik meg, és nem buktatja az ellenőrzést.
 
 import samples from '../src/data/samples.json' with { type: 'json' };
-import { fcfs, sjf } from '../src/engine/scheduling.js';
+import {
+  fcfs,
+  sjf,
+  runScheduler,
+  runSequence,
+  SCHEDULERS,
+  DEFAULT_MULTILEVEL,
+  DEFAULT_MFQ,
+} from '../src/engine/scheduling.js';
 import { fifo, lru, opt } from '../src/engine/paging.js';
 import { simulateDeadlock, parseTaskLine } from '../src/engine/deadlock.js';
 import { answerFor, checkMoodle, solveSample, formatValue } from '../src/engine/answers.js';
+import { explainScheduling } from '../src/engine/explain/scheduling.js';
 
 let failures = 0;
 const ok = (msg) => console.log(`  OK     ${msg}`);
@@ -89,6 +98,143 @@ for (const practice of ['scheduling', 'paging', 'deadlock']) {
       ok(`${head}: egyezik (${entries} Moodle-bejegyzés)`);
     }
   }
+}
+
+// ---- Magyarázó nyomkövetés (opt-in `trace`) ----
+// Determinisztikus véletlen bemenetek (mulberry32, fix mag). A segédek (PRNG, generátorok,
+// szakaszkeret) a lapcsere- és holtpont-nyomkövetéshez is használhatók.
+
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+const randInt = (rnd, min, max) => min + Math.floor(rnd() * (max - min + 1));
+
+function randomTasks(rnd) {
+  const n = randInt(rnd, 2, 5);
+  const tasks = [];
+  for (let i = 0; i < n; i++) {
+    tasks.push({ id: `T${i + 1}`, arrival: randInt(rnd, 0, 6), burst: randInt(rnd, 1, 8), priority: randInt(rnd, 0, 3) });
+  }
+  tasks[0].arrival = 0;
+  return tasks;
+}
+
+// A nyomkövetés `running` mezőjéből időegységenként kibontott futás CPU-nként.
+function unitsFromTrace(trace, cpuCount) {
+  const units = Array.from({ length: cpuCount }, () => []);
+  if (!trace.length) return units;
+  for (const u of units) for (let t = 0; t < trace[0].time; t++) u.push('idle');
+  trace.forEach((ev, i) => {
+    const next = trace[i + 1];
+    const span = next ? next.time - ev.time : Math.max(0, ...ev.running.map((r) => (r ? r.remaining : 0)));
+    for (let c = 0; c < cpuCount; c++) {
+      const r = ev.running[c] ?? null;
+      for (let k = 0; k < span; k++) units[c].push(r && k < r.remaining ? r.id : 'idle');
+    }
+  });
+  return units;
+}
+
+function slicesFromUnits(units) {
+  let end = units.length;
+  while (end > 0 && units[end - 1] === 'idle') end -= 1;
+  const out = [];
+  for (let i = 0; i < end; i++) {
+    const last = out[out.length - 1];
+    if (last && last.id === units[i]) last.end = i + 1;
+    else out.push({ id: units[i], start: i, end: i + 1 });
+  }
+  return out;
+}
+
+function stripTrailingIdle(timeline) {
+  const out = timeline.map((s) => ({ ...s }));
+  while (out.length && out[out.length - 1].id === 'idle') out.pop();
+  return out;
+}
+
+// Egy eset ellenőrzése: trace-szel és anélkül azonos kimenet, a nyomkövetésből visszaépített
+// idővonal, és a magyarázat. Hiba esetén a hiba szövege, különben null.
+function checkSchedulingTrace(key, tasks, params) {
+  const plain = runScheduler(key, tasks, params);
+  const traced = runScheduler(key, tasks, { ...params, trace: true });
+  const { trace, ...rest } = traced;
+  if (!trace) return 'a trace mező hiányzik';
+  if ('trace' in plain) return 'a trace mező trace nélkül is megjelent';
+  if (JSON.stringify(plain) !== JSON.stringify(rest)) return 'a nyomkövetés megváltoztatta a kimenetet';
+  const timelines = plain.timelines || [plain.timeline];
+  const units = unitsFromTrace(trace, timelines.length);
+  for (let c = 0; c < timelines.length; c++) {
+    if (JSON.stringify(slicesFromUnits(units[c])) !== JSON.stringify(stripTrailingIdle(timelines[c]))) {
+      return `a ${c + 1}. CPU idővonala nem áll vissza a nyomkövetésből`;
+    }
+  }
+  let explained;
+  try {
+    explained = explainScheduling(tasks, traced, {});
+  } catch (e) {
+    return `explainScheduling hibát dobott: ${e.message}`;
+  }
+  if (explained.steps.length !== trace.length) return 'a magyarázat lépésszáma nem a nyomkövetés hossza';
+  if (explained.steps.some((s) => !s.lines.length)) return 'van magyarázat nélküli lépés';
+  if (JSON.stringify(explained.final.sequence) !== JSON.stringify(timelines.map((tl) => runSequence(tl)))) {
+    return 'a magyarázat futási sorrendje nem egyezik a runSequence kimenetével';
+  }
+  return null;
+}
+
+const schedParamVariants = (key) => {
+  if (key === 'srtf') return [{ cpus: 1 }, { cpus: 2 }];
+  if (key === 'rr') return [{ quantum: 2 }, { quantum: 3 }];
+  if (key === 'multilevel') return [{ config: DEFAULT_MULTILEVEL }];
+  if (key === 'mfq') return [{ config: DEFAULT_MFQ }];
+  return [{}];
+};
+
+const sampleTasks = (sample) =>
+  sample.tasks.map((t) => ({
+    id: t.id,
+    arrival: Number(t.arrival),
+    burst: Number(t.burst),
+    priority: t.priority === undefined ? undefined : Number(t.priority),
+  }));
+
+console.log('\nMagyarázó nyomkövetés (ütemezés):');
+{
+  const rnd = mulberry32(20240501);
+  const randomCases = [book, ...Array.from({ length: 200 }, () => randomTasks(rnd))];
+  for (const key of Object.keys(SCHEDULERS)) {
+    const problems = [];
+    let cases = 0;
+    for (const params of schedParamVariants(key)) {
+      for (const tasks of randomCases) {
+        cases += 1;
+        const err = checkSchedulingTrace(key, tasks, params);
+        if (err && problems.length < 3) problems.push(`${err} (${JSON.stringify(params)}, ${JSON.stringify(tasks)})`);
+      }
+    }
+    if (problems.length) fail(`trace ${key}: ${problems.join('; ')}`);
+    else ok(`trace ${key}: ${cases} eset rendben`);
+  }
+
+  const problems = [];
+  for (const sample of samples.scheduling) {
+    const cfg = sample.config || {};
+    const err = checkSchedulingTrace(sample.algorithm, sampleTasks(sample), {
+      quantum: cfg.quantum,
+      cpus: cfg.cpus,
+      config: cfg,
+    });
+    if (err) problems.push(`${sample.id}: ${err}`);
+  }
+  if (problems.length) fail(`trace minták: ${problems.join('; ')}`);
+  else ok(`trace minták: ${samples.scheduling.length} ütemezési minta rendben`);
 }
 
 console.log(failures ? `\n${failures} hiba.` : '\nMinden ellenőrzés rendben.');

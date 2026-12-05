@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { DEADLOCK_RULES } from '../engine/deadlock.js';
 import {
   solveSample,
@@ -155,7 +155,7 @@ function DeadlockQuestion({ q, tasks, resources, value, onChange, fields, round,
   return null;
 }
 
-export default function DeadlockPractice() {
+export default function DeadlockPractice({ params }) {
   const [text, setText] = useState(EXAMPLE_DEADLOCK);
   // A gyakorló a ZH-ra készít, ezért a ZH-szabályok az alapértelmezettek.
   const [rules, setRules] = useState('zh');
@@ -215,6 +215,23 @@ export default function DeadlockPractice() {
     setRules(s.rules || 'egyszeru');
     setRound(s.questions.find((q) => q.type === 'roundOps')?.round ?? 3);
   };
+
+  // Az oktatófelületről (vagy más nézetből) kapott előtöltés, csak mountkor.
+  useEffect(() => {
+    if (!params) return;
+    if (params.sampleId) {
+      loadSample(params.sampleId);
+    } else if (params.preset) {
+      const p = params.preset;
+      setSampleId('');
+      setModified(false);
+      setAnswers({});
+      resetOutputs();
+      setText(p.tasks.map(toTaskLine).join('\n'));
+      setRules(p.rules || 'egyszeru');
+    }
+    if (params.mode) setMode(params.mode);
+  }, []);
 
   const check = () => {
     if (!result) return;

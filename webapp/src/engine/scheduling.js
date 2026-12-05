@@ -66,65 +66,169 @@ function computeMetrics(tasks, completion, firstStart) {
   };
 }
 
+// ---- Magyarázó nyomkövetés (opt-in) ----
+//
+// Minden megoldó utolsó paramétere egy `opts` objektum; `opts.trace` esetén a visszatérési
+// objektum végén megjelenik egy `trace` tömb. Trace nélkül a kimenet bájtra a régi (a `trace`
+// kulcs sem szerepel benne). A nyomkövetés csak megfigyel, a döntéseket nem befolyásolja.
+//
+// Egy esemény (döntési időpont) alakja:
+//   { time,
+//     arrivals: [id],                                  – az előző esemény óta (<= time) érkezők
+//     completed: [id],                                 – az előző esemény óta befejeződöttek
+//     expired: [{ id, level, toLevel }],               – lejárt időszelet (toLevel: a szintlépés után)
+//     preempted: [{ id, by, cpu, reason }],            – reason: 'remaining' | 'level'
+//     picks: [{ cpu, id, rule, level, candidates }],   – rule: 'fcfs'|'sjf'|'srtf'|'rr'|'priority'
+//                                                        candidates: [{ id, value }] (a döntési kulcs)
+//     running: [{ id, remaining } | null],             – CPU-nként, a döntés után
+//     queues: [[{ id, remaining }]],                   – szintenként, a döntés utáni sorrendben
+//     idle: bool }
+function newTracer(enabled, order) {
+  if (!enabled) return null;
+  const events = [];
+  const seen = new Set();
+  return {
+    events,
+    // Az előző esemény óta érkezett (<= time) taszkok, érkezés szerinti sorrendben.
+    pendingArrivals(time) {
+      return order.filter((t) => t.arrival <= time && !seen.has(t.id)).map((t) => t.id);
+    },
+    push(ev) {
+      const arrivals = this.pendingArrivals(ev.time);
+      arrivals.forEach((id) => seen.add(id));
+      events.push({
+        time: ev.time,
+        arrivals,
+        completed: ev.completed ?? [],
+        expired: ev.expired ?? [],
+        preempted: ev.preempted ?? [],
+        picks: ev.picks ?? [],
+        running: ev.running ?? [],
+        queues: ev.queues ?? [],
+        idle: !!ev.idle,
+      });
+    },
+  };
+}
+
+const traceField = (tracer) => (tracer ? { trace: tracer.events } : {});
+
 // ---- FCFS: First Come First Served (kooperatív) ----
-export function fcfs(tasks) {
+export function fcfs(tasks, opts = {}) {
   const order = sortByArrivalThenId(tasks);
+  const tracer = newTracer(opts.trace, order);
   const slices = [];
   const completion = {};
   const firstStart = {};
   let time = 0;
-  for (const t of order) {
+  let justCompleted = [];
+  const waitingAt = (i, t) => order.slice(i).filter((x) => x.arrival <= t);
+  for (let i = 0; i < order.length; i++) {
+    const t = order[i];
     if (time < t.arrival) {
+      tracer?.push({ time, completed: justCompleted, running: [null], queues: [[]], idle: true });
+      justCompleted = [];
       slices.push({ id: 'idle', start: time, end: t.arrival });
       time = t.arrival;
+    }
+    if (tracer) {
+      const waiting = waitingAt(i, time);
+      tracer.push({
+        time,
+        completed: justCompleted,
+        picks: [
+          {
+            cpu: 0,
+            id: t.id,
+            rule: 'fcfs',
+            level: 0,
+            candidates: waiting.map((x, k) => ({ id: x.id, value: k })),
+          },
+        ],
+        running: [{ id: t.id, remaining: t.burst }],
+        queues: [waiting.slice(1).map((x) => ({ id: x.id, remaining: x.burst }))],
+      });
+      justCompleted = [];
     }
     firstStart[t.id] = time;
     slices.push({ id: t.id, start: time, end: time + t.burst });
     time += t.burst;
     completion[t.id] = time;
+    justCompleted = [t.id];
   }
-  return { algorithm: 'FCFS', timeline: mergeTimeline(slices), ...computeMetrics(tasks, completion, firstStart) };
+  return {
+    algorithm: 'FCFS',
+    timeline: mergeTimeline(slices),
+    ...computeMetrics(tasks, completion, firstStart),
+    ...traceField(tracer),
+  };
 }
 
 // ---- SJF: Shortest Job First (nem preemptív, kooperatív) ----
-export function sjf(tasks) {
+export function sjf(tasks, opts = {}) {
   const remaining = sortByArrivalThenId(tasks);
+  const tracer = newTracer(opts.trace, remaining);
   const done = new Set();
   const slices = [];
   const completion = {};
   const firstStart = {};
   let time = 0;
+  let justCompleted = [];
   while (done.size < remaining.length) {
     const available = remaining.filter((t) => !done.has(t.id) && t.arrival <= time);
     if (available.length === 0) {
       const next = remaining.find((t) => !done.has(t.id));
+      tracer?.push({ time, completed: justCompleted, running: [null], queues: [[]], idle: true });
+      justCompleted = [];
       slices.push({ id: 'idle', start: time, end: next.arrival });
       time = next.arrival;
       continue;
     }
     available.sort((a, b) => a.burst - b.burst || a.arrival - b.arrival || cmpId(a.id, b.id));
     const t = available[0];
+    if (tracer) {
+      tracer.push({
+        time,
+        completed: justCompleted,
+        picks: [
+          { cpu: 0, id: t.id, rule: 'sjf', level: 0, candidates: available.map((x) => ({ id: x.id, value: x.burst })) },
+        ],
+        running: [{ id: t.id, remaining: t.burst }],
+        queues: [available.slice(1).map((x) => ({ id: x.id, remaining: x.burst }))],
+      });
+      justCompleted = [];
+    }
     firstStart[t.id] = time;
     slices.push({ id: t.id, start: time, end: time + t.burst });
     time += t.burst;
     completion[t.id] = time;
     done.add(t.id);
+    justCompleted = [t.id];
   }
-  return { algorithm: 'SJF', timeline: mergeTimeline(slices), ...computeMetrics(tasks, completion, firstStart) };
+  return {
+    algorithm: 'SJF',
+    timeline: mergeTimeline(slices),
+    ...computeMetrics(tasks, completion, firstStart),
+    ...traceField(tracer),
+  };
 }
 
 // ---- SRTF: Shortest Remaining Time First (SJF preemptív változata) ----
-export function srtf(tasks) {
+export function srtf(tasks, opts = {}) {
   const rem = {};
   tasks.forEach((t) => (rem[t.id] = t.burst));
+  const tracer = newTracer(opts.trace, sortByArrivalThenId(tasks));
   const completion = {};
   const firstStart = {};
   const slices = [];
   const total = tasks.reduce((s, t) => s + t.burst, 0);
   let time = 0;
   let doneCount = 0;
+  let prevRunning = null;
+  let justCompleted = [];
   const minArrival = Math.min(...tasks.map((t) => t.arrival));
   if (time < minArrival) {
+    tracer?.push({ time, running: [null], queues: [[]], idle: true });
     slices.push({ id: 'idle', start: time, end: minArrival });
     time = minArrival;
   }
@@ -134,35 +238,76 @@ export function srtf(tasks) {
       const future = tasks
         .filter((t) => rem[t.id] > 0)
         .sort((a, b) => a.arrival - b.arrival)[0];
+      tracer?.push({ time, completed: justCompleted, running: [null], queues: [[]], idle: true });
+      justCompleted = [];
+      prevRunning = null;
       slices.push({ id: 'idle', start: time, end: future.arrival });
       time = future.arrival;
       continue;
     }
     available.sort((a, b) => rem[a.id] - rem[b.id] || a.arrival - b.arrival || cmpId(a.id, b.id));
     const t = available[0];
+    if (tracer) {
+      const isNewPick = prevRunning !== t.id;
+      const preempted = isNewPick && prevRunning !== null && rem[prevRunning] > 0 ? prevRunning : null;
+      if (tracer.pendingArrivals(time).length || justCompleted.length || isNewPick) {
+        tracer.push({
+          time,
+          completed: justCompleted,
+          preempted: preempted ? [{ id: preempted, by: t.id, cpu: 0, reason: 'remaining' }] : [],
+          picks: isNewPick
+            ? [
+                {
+                  cpu: 0,
+                  id: t.id,
+                  rule: 'srtf',
+                  level: 0,
+                  candidates: available.map((x) => ({ id: x.id, value: rem[x.id] })),
+                },
+              ]
+            : [],
+          running: [{ id: t.id, remaining: rem[t.id] }],
+          queues: [available.slice(1).map((x) => ({ id: x.id, remaining: rem[x.id] }))],
+        });
+        justCompleted = [];
+      }
+      prevRunning = t.id;
+    }
     if (firstStart[t.id] === undefined) firstStart[t.id] = time;
     slices.push({ id: t.id, start: time, end: time + 1 });
     rem[t.id] -= 1;
     time += 1;
     doneCount += 1;
-    if (rem[t.id] === 0) completion[t.id] = time;
+    if (rem[t.id] === 0) {
+      completion[t.id] = time;
+      justCompleted = [t.id];
+      prevRunning = null;
+    }
   }
-  return { algorithm: 'SRTF', timeline: mergeTimeline(slices), ...computeMetrics(tasks, completion, firstStart) };
+  return {
+    algorithm: 'SRTF',
+    timeline: mergeTimeline(slices),
+    ...computeMetrics(tasks, completion, firstStart),
+    ...traceField(tracer),
+  };
 }
 
 // ---- RR: Round Robin (preemptív, időszelet) ----
-export function roundRobin(tasks, quantum = 2) {
+export function roundRobin(tasks, quantum = 2, opts = {}) {
   const rem = {};
   tasks.forEach((t) => (rem[t.id] = t.burst));
   const completion = {};
   const firstStart = {};
   const slices = [];
   const order = sortByArrivalThenId(tasks);
+  const tracer = newTracer(opts.trace, order);
   let time = 0;
   const queue = [];
   let idx = 0; // következő, még be nem sorolt (érkezés szerint rendezett) taszk
   const total = tasks.reduce((s, t) => s + t.burst, 0);
   let executed = 0;
+  let justCompleted = [];
+  let justExpired = [];
 
   const enqueueArrived = (upto) => {
     while (idx < order.length && order[idx].arrival <= upto) {
@@ -173,6 +318,7 @@ export function roundRobin(tasks, quantum = 2) {
 
   // kezdeti tétlenség a legkorábbi érkezésig
   if (order.length && time < order[0].arrival) {
+    tracer?.push({ time, running: [null], queues: [[]], idle: true });
     slices.push({ id: 'idle', start: time, end: order[0].arrival });
     time = order[0].arrival;
   }
@@ -181,6 +327,9 @@ export function roundRobin(tasks, quantum = 2) {
   while (executed < total) {
     if (queue.length === 0) {
       const next = order[idx];
+      tracer?.push({ time, completed: justCompleted, running: [null], queues: [[]], idle: true });
+      justCompleted = [];
+      justExpired = [];
       slices.push({ id: 'idle', start: time, end: next.arrival });
       time = next.arrival;
       enqueueArrived(time);
@@ -188,6 +337,26 @@ export function roundRobin(tasks, quantum = 2) {
     }
     const id = queue.shift();
     const run = Math.min(quantum, rem[id]);
+    if (tracer) {
+      tracer.push({
+        time,
+        completed: justCompleted,
+        expired: justExpired,
+        picks: [
+          {
+            cpu: 0,
+            id,
+            rule: 'rr',
+            level: 0,
+            candidates: [id, ...queue].map((x, k) => ({ id: x, value: k })),
+          },
+        ],
+        running: [{ id, remaining: rem[id] }],
+        queues: [queue.map((x) => ({ id: x, remaining: rem[x] }))],
+      });
+      justCompleted = [];
+      justExpired = [];
+    }
     if (firstStart[id] === undefined) firstStart[id] = time;
     slices.push({ id, start: time, end: time + run });
     time += run;
@@ -197,28 +366,35 @@ export function roundRobin(tasks, quantum = 2) {
     enqueueArrived(time);
     if (rem[id] > 0) {
       queue.push(id);
+      justExpired = [{ id, level: 0, toLevel: 0 }];
     } else {
       completion[id] = time;
+      justCompleted = [id];
     }
   }
   return {
     algorithm: `RR (q=${quantum})`,
     timeline: mergeTimeline(slices),
     ...computeMetrics(tasks, completion, firstStart),
+    ...traceField(tracer),
   };
 }
 
 // ---- Prioritásos (nem preemptív). Alacsonyabb priority szám = magasabb prioritás. ----
-export function priorityScheduling(tasks) {
+export function priorityScheduling(tasks, opts = {}) {
+  const tracer = newTracer(opts.trace, sortByArrivalThenId(tasks));
   const done = new Set();
   const slices = [];
   const completion = {};
   const firstStart = {};
   let time = 0;
+  let justCompleted = [];
   while (done.size < tasks.length) {
     const available = tasks.filter((t) => !done.has(t.id) && t.arrival <= time);
     if (available.length === 0) {
       const next = sortByArrivalThenId(tasks.filter((t) => !done.has(t.id)))[0];
+      tracer?.push({ time, completed: justCompleted, running: [null], queues: [[]], idle: true });
+      justCompleted = [];
       slices.push({ id: 'idle', start: time, end: next.arrival });
       time = next.arrival;
       continue;
@@ -227,16 +403,36 @@ export function priorityScheduling(tasks) {
       (a, b) => (a.priority ?? 0) - (b.priority ?? 0) || a.arrival - b.arrival || cmpId(a.id, b.id)
     );
     const t = available[0];
+    if (tracer) {
+      tracer.push({
+        time,
+        completed: justCompleted,
+        picks: [
+          {
+            cpu: 0,
+            id: t.id,
+            rule: 'priority',
+            level: 0,
+            candidates: available.map((x) => ({ id: x.id, value: x.priority ?? 0 })),
+          },
+        ],
+        running: [{ id: t.id, remaining: t.burst }],
+        queues: [available.slice(1).map((x) => ({ id: x.id, remaining: x.burst }))],
+      });
+      justCompleted = [];
+    }
     firstStart[t.id] = time;
     slices.push({ id: t.id, start: time, end: time + t.burst });
     time += t.burst;
     completion[t.id] = time;
     done.add(t.id);
+    justCompleted = [t.id];
   }
   return {
     algorithm: 'Prioritásos',
     timeline: mergeTimeline(slices),
     ...computeMetrics(tasks, completion, firstStart),
+    ...traceField(tracer),
   };
 }
 
@@ -261,7 +457,7 @@ export function levelLabel(level) {
   return p.toUpperCase();
 }
 
-export function multilevel(tasks, config = {}) {
+export function multilevel(tasks, config = {}, opts = {}) {
   const levels = config.levels && config.levels.length ? config.levels : [{ policy: 'fcfs' }];
   const feedback = !!config.feedback;
   const highPriority = config.highPriority ?? 0;
@@ -278,6 +474,8 @@ export function multilevel(tasks, config = {}) {
   });
   const queues = levels.map(() => []);
   const slices = [];
+  const tracer = newTracer(opts.trace, sortByArrivalThenId(tasks));
+  let justCompleted = [];
   let running = null;
   let used = 0;
   let done = 0;
@@ -292,6 +490,10 @@ export function multilevel(tasks, config = {}) {
   };
 
   for (let time = 0; done < tasks.length && time <= maxTime; time++) {
+    const trExpired = [];
+    const trPreempted = [];
+    const trPicks = [];
+
     // 1. a most érkezők a szintjük sorába
     for (const t of tasks) {
       if (t.arrival !== time) continue;
@@ -299,6 +501,7 @@ export function multilevel(tasks, config = {}) {
         completion[t.id] = time;
         firstStart[t.id] = time;
         done += 1;
+        justCompleted = [...justCompleted, t.id];
         continue;
       }
       level[t.id] = initialLevel(t);
@@ -313,12 +516,15 @@ export function multilevel(tasks, config = {}) {
       if (pol === 'rr' && used >= quantumOf(lv)) {
         if (feedback) level[running] = Math.min(lv + 1, levels.length - 1);
         queues[level[running]].push(running);
+        trExpired.push({ id: running, level: lv, toLevel: level[running] });
         running = null;
       } else if (higherWaiting) {
         queues[lv].push(running);
+        trPreempted.push({ id: running, by: null, cpu: 0, reason: 'level' });
         running = null;
       } else if (pol === 'srtf' && queues[lv].some((id) => rem[id] < rem[running])) {
         queues[lv].push(running);
+        trPreempted.push({ id: running, by: null, cpu: 0, reason: 'remaining' });
         running = null;
       }
     }
@@ -329,6 +535,7 @@ export function multilevel(tasks, config = {}) {
       if (lv !== -1) {
         const q = queues[lv];
         const pol = policyOf(lv);
+        const candidates = tracer ? [...q] : null;
         let pick = 0;
         if (pol === 'sjf' || pol === 'srtf') {
           const key = (id) => (pol === 'sjf' ? tasks.find((t) => t.id === id).burst : rem[id]);
@@ -338,6 +545,36 @@ export function multilevel(tasks, config = {}) {
         }
         running = q.splice(pick, 1)[0];
         used = 0;
+        if (tracer) {
+          const value = (id, i) =>
+            pol === 'sjf' ? tasks.find((t) => t.id === id).burst : pol === 'srtf' ? rem[id] : i;
+          trPicks.push({
+            cpu: 0,
+            id: running,
+            rule: pol,
+            level: lv,
+            candidates: candidates.map((id, i) => ({ id, value: value(id, i) })),
+          });
+        }
+      }
+    }
+
+    if (tracer) {
+      for (const p of trPreempted) p.by = running;
+      const happened =
+        trExpired.length || trPreempted.length || trPicks.length || justCompleted.length || tracer.pendingArrivals(time).length;
+      if (happened) {
+        tracer.push({
+          time,
+          completed: justCompleted,
+          expired: trExpired,
+          preempted: trPreempted,
+          picks: trPicks,
+          running: [running === null ? null : { id: running, remaining: rem[running] }],
+          queues: queues.map((q) => q.map((id) => ({ id, remaining: rem[id] }))),
+          idle: running === null,
+        });
+        justCompleted = [];
       }
     }
 
@@ -359,6 +596,7 @@ export function multilevel(tasks, config = {}) {
     if (rem[running] === 0) {
       completion[running] = time + 1;
       done += 1;
+      justCompleted = [...justCompleted, running];
       running = null;
     }
   }
@@ -383,23 +621,28 @@ export function multilevel(tasks, config = {}) {
     levels: labels,
     levelTimeline,
     ...computeMetrics(tasks, completion, firstStart),
+    ...traceField(tracer),
   };
 }
 
 // ---- MFQ: többszintű visszacsatolt sorok, RR[q1] / RR[q2] / FCFS ----
-export function mfq(tasks, config = {}) {
+export function mfq(tasks, config = {}, opts = {}) {
   const quantums = config.quantums && config.quantums.length ? config.quantums : [2, 4];
-  return multilevel(tasks, {
-    feedback: true,
-    levels: [...quantums.map((q) => ({ policy: 'rr', quantum: q })), { policy: 'fcfs' }],
-  });
+  return multilevel(
+    tasks,
+    {
+      feedback: true,
+      levels: [...quantums.map((q) => ({ policy: 'rr', quantum: q })), { policy: 'fcfs' }],
+    },
+    opts,
+  );
 }
 
 // ---- Többprocesszoros SRTF globális sorral ----
 // A szabad CPU-k közül a legkisebb indexű kap taszkot (a 2. CPU csak akkor, ha az 1. foglalt);
 // futó taszk nem vált processzort; az érkező taszk a leghosszabb hátralévő idejű futót szakítja
 // meg, ha annak hátralévő ideje nagyobb az övénél. Döntetlennél érkezés, majd azonosító.
-export function srtfMulti(tasks, cpus = 2) {
+export function srtfMulti(tasks, cpus = 2, opts = {}) {
   const n = Math.max(1, Math.floor(cpus));
   const rem = {};
   const byId = {};
@@ -412,22 +655,28 @@ export function srtfMulti(tasks, cpus = 2) {
   const onCpu = new Array(n).fill(null);
   const cpuSlices = onCpu.map(() => []);
   const ready = [];
+  const tracer = newTracer(opts.trace, sortByArrivalThenId(tasks));
+  let justCompleted = [];
   let done = 0;
   const better = (a, b) => rem[a] - rem[b] || byId[a].arrival - byId[b].arrival || cmpId(a, b);
   const maxTime = tasks.reduce((s, t) => Math.max(s, t.arrival), 0) + tasks.reduce((s, t) => s + t.burst, 0) + 1;
 
   for (let time = 0; done < tasks.length && time <= maxTime; time++) {
+    const trPreempted = [];
     for (const t of tasks) {
       if (t.arrival !== time) continue;
       if (t.burst <= 0) {
         completion[t.id] = time;
         firstStart[t.id] = time;
         done += 1;
+        justCompleted = [...justCompleted, t.id];
       } else {
         ready.push(t.id);
       }
     }
     ready.sort(better);
+    const beforeDecision = tracer ? [...onCpu] : null;
+    const readyBefore = tracer ? [...ready] : null;
     // szabad CPU-k feltöltése, legkisebb index először
     for (let c = 0; c < n && ready.length; c++) {
       if (onCpu[c] === null) onCpu[c] = ready.shift();
@@ -441,8 +690,35 @@ export function srtfMulti(tasks, cpus = 2) {
       if (worst === -1 || rem[ready[0]] >= rem[onCpu[worst]]) break;
       const preempted = onCpu[worst];
       onCpu[worst] = ready.shift();
+      if (tracer) trPreempted.push({ id: preempted, by: onCpu[worst], cpu: worst, reason: 'remaining' });
       ready.push(preempted);
       ready.sort(better);
+    }
+    if (tracer) {
+      const trPicks = [];
+      for (let c = 0; c < n; c++) {
+        if (onCpu[c] === null || onCpu[c] === beforeDecision[c]) continue;
+        trPicks.push({
+          cpu: c,
+          id: onCpu[c],
+          rule: 'srtf',
+          level: 0,
+          candidates: readyBefore.map((id) => ({ id, value: rem[id] })),
+        });
+      }
+      const happened = trPicks.length || trPreempted.length || justCompleted.length || tracer.pendingArrivals(time).length;
+      if (happened) {
+        tracer.push({
+          time,
+          completed: justCompleted,
+          preempted: trPreempted,
+          picks: trPicks,
+          running: onCpu.map((id) => (id === null ? null : { id, remaining: rem[id] })),
+          queues: [ready.map((id) => ({ id, remaining: rem[id] }))],
+          idle: onCpu.every((id) => id === null),
+        });
+        justCompleted = [];
+      }
     }
     for (let c = 0; c < n; c++) {
       const id = onCpu[c];
@@ -457,6 +733,7 @@ export function srtfMulti(tasks, cpus = 2) {
         completion[id] = time + 1;
         done += 1;
         onCpu[c] = null;
+        justCompleted = [...justCompleted, id];
       }
     }
   }
@@ -468,6 +745,7 @@ export function srtfMulti(tasks, cpus = 2) {
     timeline: timelines[0],
     timelines,
     ...computeMetrics(tasks, completion, firstStart),
+    ...traceField(tracer),
   };
 }
 
@@ -511,7 +789,7 @@ export const SCHEDULERS = {
   // cpus > 1 esetén többprocesszoros SRTF globális sorral; a régi egyparaméteres hívás változatlan.
   srtf: {
     label: 'SRTF',
-    fn: (tasks, cpus = 1) => (cpus > 1 ? srtfMulti(tasks, cpus) : srtf(tasks)),
+    fn: (tasks, cpus = 1, opts = {}) => (cpus > 1 ? srtfMulti(tasks, cpus, opts) : srtf(tasks, opts)),
     needsPriority: false,
     needsQuantum: false,
     needsCpus: true,
@@ -535,13 +813,15 @@ export const DEFAULT_MULTILEVEL = {
 export const DEFAULT_MFQ = { quantums: [2, 4] };
 
 // Egységes hívás a UI-nak és az ellenőrzőnek.
-// params: { quantum, cpus, config } – a config a multilevel/mfq beállítása.
+// params: { quantum, cpus, config, trace } – a config a multilevel/mfq beállítása,
+// a trace a magyarázó nyomkövetést kapcsolja be (az oktatófelület használja).
 export function runScheduler(key, tasks, params = {}) {
   const s = SCHEDULERS[key];
   if (!s) throw new Error(`Ismeretlen ütemező: ${key}`);
-  if (s.needsQuantum) return s.fn(tasks, params.quantum ?? 2);
-  if (s.needsCpus) return s.fn(tasks, params.cpus ?? 1);
-  if (s.needsLevels) return s.fn(tasks, params.config ?? DEFAULT_MULTILEVEL);
-  if (s.needsQuantums) return s.fn(tasks, params.config ?? DEFAULT_MFQ);
-  return s.fn(tasks);
+  const opts = params.trace ? { trace: true } : {};
+  if (s.needsQuantum) return s.fn(tasks, params.quantum ?? 2, opts);
+  if (s.needsCpus) return s.fn(tasks, params.cpus ?? 1, opts);
+  if (s.needsLevels) return s.fn(tasks, params.config ?? DEFAULT_MULTILEVEL, opts);
+  if (s.needsQuantums) return s.fn(tasks, params.config ?? DEFAULT_MFQ, opts);
+  return s.fn(tasks, opts);
 }

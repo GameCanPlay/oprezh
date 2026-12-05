@@ -39,6 +39,12 @@ const CARDS = [
     tag: 'számítás',
   },
   {
+    key: 'oktato',
+    title: 'Oktató: hogyan számoljuk?',
+    desc: 'Lépésenkénti magyarázat a számolós feladatokhoz: minden döntésnél megmondja, melyik szabály szerint melyik taszk kerül sorra. Saját és véletlen példával is.',
+    tag: 'tanulás',
+  },
+  {
     key: 'materials',
     title: 'Tananyagok',
     desc: 'Az előadásdiák és az összefoglaló jegyzet az oldalon belül, kereséssel.',
