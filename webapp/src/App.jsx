@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import TrueFalseQuiz from './components/TrueFalseQuiz.jsx';
 import SchedulingPractice from './components/SchedulingPractice.jsx';
 import PagingPractice from './components/PagingPractice.jsx';
 import DeadlockPractice from './components/DeadlockPractice.jsx';
 import Home from './components/Home.jsx';
+import { getInitialTheme, applyTheme } from './theme.js';
 
 const VIEWS = {
   home: { label: 'Kezdőlap', component: Home },
@@ -15,7 +16,14 @@ const VIEWS = {
 
 export default function App() {
   const [view, setView] = useState('home');
+  const [theme, setTheme] = useState(getInitialTheme);
   const Current = VIEWS[view].component;
+
+  useEffect(() => {
+    applyTheme(theme);
+  }, [theme]);
+
+  const toggleTheme = () => setTheme((t) => (t === 'dark' ? 'light' : 'dark'));
 
   return (
     <div className="app">
@@ -35,6 +43,14 @@ export default function App() {
             </button>
           ))}
         </nav>
+        <button
+          className="theme-toggle"
+          onClick={toggleTheme}
+          title={theme === 'dark' ? 'Váltás világos módra' : 'Váltás sötét módra'}
+          aria-label="Téma váltása"
+        >
+          {theme === 'dark' ? '☀️' : '🌙'}
+        </button>
       </header>
       <main className="content">
         <Current goTo={setView} />

@@ -4,7 +4,7 @@ import { SCHEDULERS } from '../engine/scheduling.js';
 const COLORS = ['#4f86c6', '#e09f3e', '#9a6fb0', '#5aa469', '#d1495b', '#48a9a6', '#c05746'];
 
 function colorFor(id, ids) {
-  if (id === 'idle') return '#d9dde3';
+  if (id === 'idle') return 'var(--line)';
   const idx = ids.indexOf(id);
   return COLORS[idx % COLORS.length];
 }
