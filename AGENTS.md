@@ -6,7 +6,7 @@
 ## A projekt
 
 Statikus React-app (Vite) a BME Operációs rendszerek (VIMIAB03) ZH-jához: igaz-hamis teszt,
-számolós gyakorlók (ütemezés, lapcsere, holtpont) és PDF-tananyagnézegető. Nincs backend.
+feladatsor-gyakorló (a ZH 2. részének nem számolós kérdései), számolós gyakorlók (ütemezés, lapcsere, holtpont) és PDF-tananyagnézegető. Nincs backend.
 A GitHub Pages a `main` ág `/docs` mappáját publikálja: https://ricola5.github.io/oprezh/
 
 A felhasználói felület, a kommentek és a commitüzenetek nyelve magyar.
@@ -45,9 +45,9 @@ python3 scripts/validate_feladatsor.py --strict src/data/feladatsor.json
 
 | Útvonal | Mi ez | Szerkeszthető? |
 |---------|-------|----------------|
-| `webapp/src/engine/` | Megoldó-algoritmusok (`scheduling.js`, `paging.js`, `deadlock.js`), UI nélkül | igen |
+| `webapp/src/engine/` | Megoldó-algoritmusok (`scheduling.js`, `paging.js`, `deadlock.js`) és a feladatsor pontozómotorja (`feladatsor.js`), UI nélkül | igen |
 | `webapp/src/data/samples.json` | Korábbi ZH-k számolós feladatai mintafeladatként, Moodle-válaszokkal | igen, utána `npm run check:solvers` |
-| `webapp/src/components/` | React nézetek; `Materials.jsx` a PDF-nézegető (lusta betöltés) | igen |
+| `webapp/src/components/` | React nézetek; `Materials.jsx` a PDF-nézegető (lusta betöltés); `FeladatsorPractice.jsx` és `components/feladatsor/` a feladatsor-gyakorló | igen |
 | `webapp/src/styles.css`, `webapp/src/theme.js` | Stílus CSS-változókkal; a sötét téma az alap (`:root`), a világos a `[data-theme='light']` | igen |
 | `webapp/scripts/sources/` | A kérdésbank kézi és kinyert bemenetei | igen, lásd lent |
 | `webapp/src/data/questions.json` | Igaz-hamis kérdésbank | **nem**, a `build_bank.py` generálja |

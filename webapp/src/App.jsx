@@ -1,5 +1,6 @@
 import { useState, useEffect, lazy, Suspense } from 'react';
 import TrueFalseQuiz from './components/TrueFalseQuiz.jsx';
+import FeladatsorPractice from './components/FeladatsorPractice.jsx';
 import SchedulingPractice from './components/SchedulingPractice.jsx';
 import PagingPractice from './components/PagingPractice.jsx';
 import DeadlockPractice from './components/DeadlockPractice.jsx';
@@ -12,6 +13,7 @@ const Materials = lazy(() => import('./components/Materials.jsx'));
 const VIEWS = {
   home: { label: 'Kezdőlap', component: Home },
   truefalse: { label: 'Igaz-hamis teszt', component: TrueFalseQuiz },
+  feladatsor: { label: 'Feladatsor', component: FeladatsorPractice },
   scheduling: { label: 'Ütemezés', component: SchedulingPractice },
   paging: { label: 'Lapcsere', component: PagingPractice },
   deadlock: { label: 'Holtpont', component: DeadlockPractice },

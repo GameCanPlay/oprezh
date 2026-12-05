@@ -1,4 +1,5 @@
 import questions from '../data/questions.json';
+import feladatsor from '../data/feladatsor.json';
 
 const CARDS = [
   {
@@ -6,6 +7,12 @@ const CARDS = [
     title: 'Igaz-hamis teszt',
     desc: 'A ZH 1. része: 15 állítás, 10 perc, +1 / −0.5 / 0 pontozás. Témakör szerint is gyakorolható.',
     tag: '1. rész',
+  },
+  {
+    key: 'feladatsor',
+    title: 'Feladatsor-gyakorló',
+    desc: 'A ZH 2. részének nem számolós kérdései: kitöltős, legördülős, behúzós, feleletválasztós, sorrend, kódösszeállítás. Részpontozás, nincs negatív pont.',
+    tag: '2. rész',
   },
   {
     key: 'scheduling',
@@ -42,7 +49,9 @@ export default function Home({ goTo }) {
           Interaktív gyakorló a VIMIAB03 tárgyhoz: igaz-hamis tesztkérdések és a tipikus számítási
           feladatok (ütemezés, lapcsere, holtpont) lépésenkénti megoldással.
         </p>
-        <p className="muted">Jelenleg {questions.length} igaz-hamis kérdés a bankban.</p>
+        <p className="muted">
+          Jelenleg {questions.length} igaz-hamis és {feladatsor.length} feladatsor-kérdés a bankban.
+        </p>
       </section>
       <section className="card-grid">
         {CARDS.map((c) => (
