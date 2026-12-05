@@ -482,4 +482,15 @@ ol.fs-parts { list-style: decimal inside; }
   .pt-table th, .pt-table td { padding: 2px 5px; }
   .pt-table thead th { font-size: 10px; }
 }
+
+/* Laptábla gyakorló (LaptablaPractice.jsx) */
+.lt-rules { margin: 4px 0 14px; font-size: 14px; }
+.lt-rules summary { cursor: pointer; color: var(--muted); font-weight: 600; }
+.lt-rules ul { margin: 8px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.lt-cell { flex-wrap: wrap; max-width: 100%; }
+.lt-select { max-width: 100%; }
+.lt-explain { margin-top: 4px; }
+@media (max-width: 480px) {
+  .lt-cell, .lt-select { width: 100%; }
+}
 /* ==== Laptábla-ábra vége ==== */

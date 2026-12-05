@@ -1,6 +1,6 @@
 // Kérdések helyes válasza és a felhasználói (vagy Moodle-) válasz összevetése.
 //
-// Egy gyakorló ("practice": 'scheduling' | 'paging' | 'deadlock') feladata egy minta (sample):
+// Egy gyakorló ("practice": 'scheduling' | 'paging' | 'deadlock' | 'laptabla') feladata egy minta (sample):
 // a samples.json egy eleme, vagy a felhasználó saját feladata ugyanilyen alakban. A minta
 // `questions` tömbjének minden kérdésére az `answerFor` a megoldó eredményéből adja a helyes választ,
 // a `compareAnswer` mezőnként veti össze a felhasználó válaszával, a `checkMoodle` pedig a
@@ -12,6 +12,7 @@
 import { runScheduler, runSequence, eventResponse, levelAt } from './scheduling.js';
 import { PAGERS, actionCodes } from './paging.js';
 import { simulateDeadlock, parseTaskLine } from './deadlock.js';
+import { analyzeFigure, LAPTABLA_ANSWERS } from './laptabla.js';
 
 // Kérdéstípus -> a válasz alakja.
 //   sequence: tömb (elemenként hasonlítunk; `format: 'text'` esetén egybeírt szövegként, egy mezőben)
@@ -31,6 +32,15 @@ export const KINDS = {
   deadlock: 'scalar',
   deadlockTasks: 'set',
   lastResourceOp: 'object',
+  pageLocation: 'scalar',
+  pageFault: 'scalar',
+  loadAction: 'scalar',
+  loadSource: 'scalar',
+  diskLocation: 'object',
+  physAddr: 'object',
+  frameOwner: 'scalar',
+  frameUsers: 'scalar',
+  frameWriteBack: 'scalar',
 };
 
 export const METRIC_LABELS = {
@@ -177,10 +187,21 @@ const deadlockAnswers = {
 
 export const LAST_OP_LABELS = { round: 'kör', task: 'taszk', res: 'erőforrás' };
 
+// ---- Laptábla ----
+// A minta: { figure, questions } (a figure sémája a laptabla.js-ben); a kérdés `page` vagy `frame`
+// mezője adja, melyik sorra vonatkozik. A megoldó eredménye az analyzeFigure elemzése.
+
+const laptablaAnswers = Object.fromEntries(
+  Object.entries(LAPTABLA_ANSWERS).map(([type, fn]) => [type, (sample, q, result) => fn(result, q)]),
+);
+
+export const LAPTABLA_LABELS = { device: 'eszköz', block: 'blokk', frame: 'kezdőcím (keret)', offset: 'eltolás' };
+
 export const PRACTICES = {
   scheduling: { solve: solveScheduling, answer: schedulingAnswers },
   paging: { solve: (sample) => solvePaging(sample), answer: pagingAnswers },
   deadlock: { solve: solveDeadlock, answer: deadlockAnswers },
+  laptabla: { solve: (sample) => analyzeFigure(sample.figure), answer: laptablaAnswers },
 };
 
 export function solveSample(practice, sample) {

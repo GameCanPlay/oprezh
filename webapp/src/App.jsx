@@ -3,6 +3,7 @@ import TrueFalseQuiz from './components/TrueFalseQuiz.jsx';
 import QuestionBrowser from './components/QuestionBrowser.jsx';
 import SchedulingPractice from './components/SchedulingPractice.jsx';
 import PagingPractice from './components/PagingPractice.jsx';
+import LaptablaPractice from './components/LaptablaPractice.jsx';
 import DeadlockPractice from './components/DeadlockPractice.jsx';
 import Home from './components/Home.jsx';
 import { getInitialTheme, applyTheme } from './theme.js';
@@ -19,6 +20,7 @@ const VIEWS = {
   feladatsor: { label: 'Feladatsor', component: FeladatsorPractice },
   scheduling: { label: 'Ütemezés', component: SchedulingPractice },
   paging: { label: 'Lapcsere', component: PagingPractice },
+  laptabla: { label: 'Laptábla', component: LaptablaPractice },
   deadlock: { label: 'Holtpont', component: DeadlockPractice },
   materials: { label: 'Tananyagok', component: Materials, wide: true },
 };
