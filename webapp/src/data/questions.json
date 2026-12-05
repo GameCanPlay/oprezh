@@ -49,7 +49,7 @@
     "statement": "“Hosted” (2.) típusú virtualizáció esetén többféle, egymástól független VMM is futhat a gazdagépen.",
     "answer": true,
     "explanation": "Igen, mivel egy gazdagépen több alkalmazás is futhat, ez lehet akár több VMM is",
-    "source": "Opre I-H 2025 (indoklásokkal)",
+    "source": "Opre I-H 2025 (indoklásokkal); 2024 ZH (12.05.); 2024 ZH (I. turnus)",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -57,10 +57,26 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2024 ZH (12.05.)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/2024. 12. 05. Zárthelyi - 1. rész - teszt.png"
+      },
+      {
+        "label": "2024 ZH (I. turnus)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/2024-I.trunus/teszt5.png"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2024 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-004",
@@ -224,7 +240,7 @@
     "statement": "A blokkgyorsítótár a fizikai memóriát használja a diszkműveletek gyorsítására.",
     "answer": true,
     "explanation": "-",
-    "source": "Opre I-H 2025 (indoklásokkal)",
+    "source": "Opre I-H 2025 (indoklásokkal); 2024 ZH (19:45-ös turnus)",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -232,10 +248,19 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2024 ZH (19:45-ös turnus)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/2024-19_45/teszt5.png"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2024 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-010",
@@ -284,10 +309,10 @@
     "type": "truefalse",
     "topic": "memoria",
     "topicLabel": "Memóriakezelés",
-    "statement": "A copy-on-write memóriakezelési technika lényege, hogy egy taszk lapjait tranzakciókezelés alá vonjuk, és az írást először egy másolaton hajtjuk végre, amit a lezárása (commit) után az eredeti lap helyére illesztünk.",
+    "statement": "A copy-on-write memóriakezelési technika lényege, hogy egy taszk lapjait tranzakciókezelés alá vonjuk, és az írást először egy másolaton hajtjuk végre, amit a lezárása (commit) után az eredeti lap helyére illesztünk a laptáblában.",
     "answer": false,
     "explanation": "Nem: a CoW-nál íráskor a taszk egy új keretbe másolt saját lapot kap, és azt használja tovább; a másolat nem kerül vissza az eredeti lap helyére.",
-    "source": "Opre I-H 2025 (indoklásokkal)",
+    "source": "Opre I-H 2025 (indoklásokkal); 2024 ZH (12.05.)",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -295,10 +320,19 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2024 ZH (12.05.)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/2024. 12. 05. Zárthelyi - 1. rész - teszt.png"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2024 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-013",
@@ -385,7 +419,7 @@
     "statement": "A CPU nem tudja végrehajtani a programok cserehelyen (swap) levő utasításait.",
     "answer": true,
     "explanation": "^",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2025 beugró (2025.12.18. képernyőkép); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -393,6 +427,13 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2025 beugró (2025.12.18. képernyőkép)",
+        "exam": "2025 beugró (12.18.)",
+        "kind": "zh",
+        "year": 2025,
+        "file": "2025/Beugró/Screenshot 2025-12-18 222736.png"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -409,8 +450,10 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2025 beugró (12.18.)"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-016",
@@ -511,7 +554,7 @@
     "statement": "A cserehely a fizikai memória egy elszeparált része, ahol a nem futó taszkok adatait tároljuk.",
     "answer": false,
     "explanation": "Nem a fizikai memória része hanem a diszken van",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2024 ZH (I. turnus); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -519,6 +562,13 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2024 ZH (I. turnus)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/2024-I.trunus/teszt3.png"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -535,8 +585,10 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2024 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-020",
@@ -637,7 +689,7 @@
     "statement": "A dinamikus többszintű ütemezőkben - bizonyos feltételek mellett - egy taszk egy alacsonyabb prioritású szintről fentebb kerülhet egy magasabb prioritású szintre.",
     "answer": true,
     "explanation": "Dinamikusban lehet prioritást változtatni",
-    "source": "Opre I-H 2025 (indoklásokkal)",
+    "source": "Opre I-H 2025 (indoklásokkal); 2024 PZH",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -645,10 +697,19 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2024 PZH",
+        "exam": "2024 PZH",
+        "kind": "pzh",
+        "year": 2024,
+        "file": "2024/Pót zh/Beugró/opre_pzh_5-8.jpg"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2024 PZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-024",
@@ -693,7 +754,7 @@
     "statement": "A folyamatokon belül csak egy verem lehet.",
     "answer": false,
     "explanation": "Több szálat tartalmaz amiknek pedig saját verme van",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2020 ZH; 2024 ZH (19:05–19:15 turnus); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -701,6 +762,20 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2020 ZH",
+        "exam": "2020 ZH",
+        "kind": "zh",
+        "year": 2020,
+        "file": "2020/L1_test.png"
+      },
+      {
+        "label": "2024 ZH (19:05–19:15 turnus)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/Beugró/19_05-19_15/1-4.jpg"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -717,8 +792,11 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2020 ZH",
+      "2024 ZH"
+    ],
+    "zhCount": 2
   },
   {
     "id": "ih-026",
@@ -728,7 +806,7 @@
     "statement": "A fork() Unix rendszerhívás betölt és elindít egy új programot.",
     "answer": false,
     "explanation": "Nem indítja el, csak létrehozza",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2020 ZH; Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -736,6 +814,13 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2020 ZH",
+        "exam": "2020 ZH",
+        "kind": "zh",
+        "year": 2020,
+        "file": "2020/L1_test.png"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -752,8 +837,10 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2020 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-027",
@@ -861,7 +948,7 @@
     "statement": "A futási szint (runlevel) meghatározza a UNIX rendszerekben futó taszkok prioritását.",
     "answer": false,
     "explanation": "A runlevel a rendszer működését határozza meg, nem a prioritást",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2023 ZH (05.08.); Opre_ZH_Igaz-Hamis-uj gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -871,6 +958,13 @@
         "file": "Opre I-H 2025 indoklásokkal.pdf"
       },
       {
+        "label": "2023 ZH (05.08.)",
+        "exam": "2023 ZH",
+        "kind": "zh",
+        "year": 2023,
+        "file": "2023/2023.05.08. 1 beugró.png"
+      },
+      {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
         "exam": null,
         "kind": "gyujtemeny",
@@ -878,8 +972,10 @@
         "file": "Opre_ZH_Igaz-Hamis-uj.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2023 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-031",
@@ -889,7 +985,7 @@
     "statement": "A hálózati kommunikáció (socket) egy asszimetrikus kommunikációs forma.",
     "answer": true,
     "explanation": "Kliens-szerver modell",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2024 pluszpontos teszt (Kommunikáció és szinkronizáció); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -897,6 +993,13 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2024 pluszpontos teszt (Kommunikáció és szinkronizáció)",
+        "exam": null,
+        "kind": "pluszpont",
+        "year": 2024,
+        "file": "2024/Kommunikáció és szinkronizáció - tesztkérdések pluszpontért.png"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -959,7 +1062,7 @@
     "statement": "A holtpont detektálására és kezelésére nem minden esetben érdemes felkészítenünk a programunkat.",
     "answer": true,
     "explanation": "Ha kicsi a valószínűsége és kicsi az okozható kár",
-    "source": "Opre I-H 2025 (indoklásokkal)",
+    "source": "Opre I-H 2025 (indoklásokkal); 2024 pluszpontos teszt (Kommunikáció és szinkronizáció)",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -967,6 +1070,13 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2024 pluszpontos teszt (Kommunikáció és szinkronizáció)",
+        "exam": null,
+        "kind": "pluszpont",
+        "year": 2024,
+        "file": "2024/Kommunikáció és szinkronizáció - tesztkérdések pluszpontért.png"
       }
     ],
     "exams": [],
@@ -1015,7 +1125,7 @@
     "statement": "A időosztásos operációs rendszerek jellemzően Round-Robin (körforgó) ütemezőt futtatnak.",
     "answer": true,
     "explanation": "Így minden taszknak ugyanannyi idő jut",
-    "source": "Opre I-H 2025 (indoklásokkal)",
+    "source": "Opre I-H 2025 (indoklásokkal); 2024 ZH (12.05.); 2024 ZH (19:45-ös turnus); 2024 ZH (19:05–19:15 turnus); 2025 PZH",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -1023,10 +1133,48 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2024 ZH (12.05.)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/2024.12.05. 1 beugró.png"
+      },
+      {
+        "label": "2024 ZH (12.05.)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/2024. 12. 05. Zárthelyi - 1. rész - teszt.png"
+      },
+      {
+        "label": "2024 ZH (19:45-ös turnus)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/2024-19_45/teszt2.png"
+      },
+      {
+        "label": "2024 ZH (19:05–19:15 turnus)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/Beugró/19_05-19_15/1-4.jpg"
+      },
+      {
+        "label": "2025 PZH",
+        "exam": "2025 PZH",
+        "kind": "pzh",
+        "year": 2025,
+        "file": "2025/Beugró/Opre_PZH-Beugro_10-12.jpg"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2024 ZH",
+      "2025 PZH"
+    ],
+    "zhCount": 2
   },
   {
     "id": "ih-036",
@@ -1036,7 +1184,7 @@
     "statement": "A jelzések szinkron kommunikációt valósítanak meg a küldő és a fogadó között.",
     "answer": false,
     "explanation": "Aszinkron kommunikációt valósítanak meg",
-    "source": "Opre I-H 2025 (indoklásokkal)",
+    "source": "Opre I-H 2025 (indoklásokkal); 2024 ZH (I. turnus)",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -1044,10 +1192,19 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2024 ZH (I. turnus)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/2024-I.trunus/teszt4.png"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2024 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-037",
@@ -1092,7 +1249,7 @@
     "statement": "A keret- és a laptáblák száma megegyezik.",
     "answer": false,
     "explanation": "1 keret van rendszerszinten, és minden taszknak külön labtáblája van",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2022 ZH; Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -1100,6 +1257,13 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2022 ZH",
+        "exam": "2022 ZH",
+        "kind": "zh",
+        "year": 2022,
+        "file": "2022/teszt.png"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -1116,8 +1280,10 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2022 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-039",
@@ -1162,7 +1328,7 @@
     "statement": "A kernel az első program, amit a háttértárról betöltve a processzor futtatni kezd.",
     "answer": false,
     "explanation": "OS betöltő programok indítják a kernelt",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2025 beugró (2025.12.18. képernyőkép); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -1170,6 +1336,13 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2025 beugró (2025.12.18. képernyőkép)",
+        "exam": "2025 beugró (12.18.)",
+        "kind": "zh",
+        "year": 2025,
+        "file": "2025/Beugró/Screenshot 2025-12-18 222757.png"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -1186,8 +1359,10 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2025 beugró (12.18.)"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-041",
@@ -1302,7 +1477,7 @@
     "statement": "A kiéheztetés statikus prioritást alkalmazó prioritásos ütemezőkben nem kerülhető el.",
     "answer": true,
     "explanation": "A kisebb prioritású taskok éheznek",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2024 ZH (19:05–19:15 turnus); Opre_ZH_Igaz-Hamis-uj gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -1312,6 +1487,13 @@
         "file": "Opre I-H 2025 indoklásokkal.pdf"
       },
       {
+        "label": "2024 ZH (19:05–19:15 turnus)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/Beugró/19_05-19_15/5-8.jpg"
+      },
+      {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
         "exam": null,
         "kind": "gyujtemeny",
@@ -1319,8 +1501,10 @@
         "file": "Opre_ZH_Igaz-Hamis-uj.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2024 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-045",
@@ -1330,7 +1514,7 @@
     "statement": "A konvoj hatás például a legrövidebb hátralevő löketidejű (SRTF) algoritmussal kezelhető.",
     "answer": true,
     "explanation": "Megszakítja ha a beérkező taszk rövidebb így nem torlódnak fel a taszkok",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2020 ZH; 2022 ZH; 2024 PZH; 2025 beugró (2025.12.18. képernyőkép); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -1338,6 +1522,34 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2020 ZH",
+        "exam": "2020 ZH",
+        "kind": "zh",
+        "year": 2020,
+        "file": "2020/L1_test.png"
+      },
+      {
+        "label": "2022 ZH",
+        "exam": "2022 ZH",
+        "kind": "zh",
+        "year": 2022,
+        "file": "2022/teszt.png"
+      },
+      {
+        "label": "2024 PZH",
+        "exam": "2024 PZH",
+        "kind": "pzh",
+        "year": 2024,
+        "file": "2024/Pót zh/Beugró/opre_pzh_1-4.jpg"
+      },
+      {
+        "label": "2025 beugró (2025.12.18. képernyőkép)",
+        "exam": "2025 beugró (12.18.)",
+        "kind": "zh",
+        "year": 2025,
+        "file": "2025/Beugró/Screenshot 2025-12-18 222716.png"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -1354,8 +1566,13 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2020 ZH",
+      "2022 ZH",
+      "2024 PZH",
+      "2025 beugró (12.18.)"
+    ],
+    "zhCount": 4
   },
   {
     "id": "ih-046",
@@ -1491,7 +1708,7 @@
     "statement": "A körülfordulási idő egyenlő a várakozási és a futási idők összegével.",
     "answer": true,
     "explanation": "^",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2020 ZH; Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -1499,6 +1716,13 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2020 ZH",
+        "exam": "2020 ZH",
+        "kind": "zh",
+        "year": 2020,
+        "file": "2020/L1_test.png"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -1515,8 +1739,10 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2020 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-051",
@@ -1596,7 +1822,7 @@
     "statement": "A kritikus szakasz védelme szemaforral megvalósítható.",
     "answer": true,
     "explanation": "szemafor = zárolási eszköz.. erre való!!!",
-    "source": "Opre I-H 2025 (indoklásokkal)",
+    "source": "Opre I-H 2025 (indoklásokkal); 2024 ZH (12.05.)",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -1604,10 +1830,19 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2024 ZH (12.05.)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/2024. 12. 05. Zárthelyi - 1. rész - teszt.png"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2024 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-054",
@@ -1617,7 +1852,7 @@
     "statement": "A lapcsere során egy lap behozásakor jellemzően nem kell keretet felszabadítani, mivel szabad keretek létezéséről egy speciális folyamat gondoskodik.",
     "answer": true,
     "explanation": "A page daemon foglalkozik a keret felszabadítással LAPLOPÓÓÓÓÓ",
-    "source": "Opre I-H 2025 (indoklásokkal)",
+    "source": "Opre I-H 2025 (indoklásokkal); 2024 ZH (19:05–19:15 turnus); 2024 PZH",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -1625,10 +1860,27 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2024 ZH (19:05–19:15 turnus)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/Beugró/19_05-19_15/9-11.jpg"
+      },
+      {
+        "label": "2024 PZH",
+        "exam": "2024 PZH",
+        "kind": "pzh",
+        "year": 2024,
+        "file": "2024/Pót zh/Beugró/opre_pzh_5-8.jpg"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2024 ZH",
+      "2024 PZH"
+    ],
+    "zhCount": 2
   },
   {
     "id": "ih-055",
@@ -1638,7 +1890,7 @@
     "statement": "A laphiba azt jelenti, hogy az adott lap nem létezik sehol, ezért nem lehet rá hivatkozni.",
     "answer": false,
     "explanation": "A swapen lehet ott van csak a memóriában nincs",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2024 ZH (I. turnus); 2024 ZH (19:05–19:15 turnus); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -1646,6 +1898,20 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2024 ZH (I. turnus)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/2024-I.trunus/teszt3.png"
+      },
+      {
+        "label": "2024 ZH (19:05–19:15 turnus)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/Beugró/19_05-19_15/9-11.jpg"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -1662,8 +1928,10 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2024 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-056",
@@ -1708,7 +1976,7 @@
     "statement": "A laphiba kezelése általában taszkok közötti kontextusváltással is jár.",
     "answer": true,
     "explanation": "Ha sok idő a hiányzó lap betöltése, be lesz ütemezve egy új task",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2025 PZH; Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -1716,6 +1984,13 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2025 PZH",
+        "exam": "2025 PZH",
+        "kind": "pzh",
+        "year": 2025,
+        "file": "2025/Beugró/Opre_PZH-Beugro_7-9.jpg"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -1732,8 +2007,10 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2025 PZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-058",
@@ -1764,7 +2041,7 @@
     "statement": "A laphiba oka jellemzően az alkalmazás hibás viselkedése.",
     "answer": false,
     "explanation": "Nem az alkalmazás a hibás hanem olyan lapot akar elérni ami nincs a memóriában",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2023 ZH (05.08.); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -1772,6 +2049,13 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2023 ZH (05.08.)",
+        "exam": "2023 ZH",
+        "kind": "zh",
+        "year": 2023,
+        "file": "2023/2023.05.08. 1 beugró.png"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -1788,8 +2072,10 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2023 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-060",
@@ -1855,7 +2141,7 @@
     "statement": "A laphibák száma nagyon sok párhuzamosan működő taszk esetén lineárisan függ a multiprogramozás fokától.",
     "answer": false,
     "explanation": "nem lineáris, inkább exponenciélis, de általában hirtelen összeomlást okoz",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2023 PZH (05.22.); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -1863,6 +2149,13 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2023 PZH (05.22.)",
+        "exam": "2023 PZH",
+        "kind": "pzh",
+        "year": 2023,
+        "file": "2023/Pót/3.png"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -1879,8 +2172,10 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2023 PZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-063",
@@ -1925,7 +2220,7 @@
     "statement": "A laphibát az MMU jelzi, és a kernel kezeli.",
     "answer": true,
     "explanation": "- 67 xd",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2025 ZH; Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -1933,6 +2228,13 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2025 ZH",
+        "exam": "2025 ZH",
+        "kind": "zh",
+        "year": 2025,
+        "file": "2025/Beugró/2025-ZH-Beugro-3.png"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -1949,8 +2251,10 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2025 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-065",
@@ -1960,7 +2264,7 @@
     "statement": "A laplopó (page daemon) valamilyen lapozási (lapbehozási) stratégiát alkalmaz.",
     "answer": false,
     "explanation": "Lapcsere algoritmust használ lapcsere algoritmus != lapozási stratégia",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2022 ZH; 2023 ZH (05.08.); 2024 ZH (19:45-ös turnus); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -1968,6 +2272,27 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2022 ZH",
+        "exam": "2022 ZH",
+        "kind": "zh",
+        "year": 2022,
+        "file": "2022/teszt.png"
+      },
+      {
+        "label": "2023 ZH (05.08.)",
+        "exam": "2023 ZH",
+        "kind": "zh",
+        "year": 2023,
+        "file": "2023/2023.05.08. 1 beugró.png"
+      },
+      {
+        "label": "2024 ZH (19:45-ös turnus)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/2024-19_45/teszt4.png"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -1984,8 +2309,12 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2022 ZH",
+      "2023 ZH",
+      "2024 ZH"
+    ],
+    "zhCount": 3
   },
   {
     "id": "ih-066",
@@ -1995,7 +2324,7 @@
     "statement": "A lapok tárba fagyasztásának alapvető célja a frissen behozott lapokhoz tartozó keretek felszabadításának megakadályozása.",
     "answer": true,
     "explanation": "Ne legyen rögtön felszabadítva amit még nem volt sok esély használni",
-    "source": "Opre I-H 2025 (indoklásokkal)",
+    "source": "Opre I-H 2025 (indoklásokkal); 2024 ZH (I. turnus); 2025 beugró (2025.12.18. képernyőkép)",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -2003,10 +2332,27 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2024 ZH (I. turnus)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/2024-I.trunus/teszt4.png"
+      },
+      {
+        "label": "2025 beugró (2025.12.18. képernyőkép)",
+        "exam": "2025 beugró (12.18.)",
+        "kind": "zh",
+        "year": 2025,
+        "file": "2025/Beugró/Screenshot 2025-12-18 222659.png"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2024 ZH",
+      "2025 beugró (12.18.)"
+    ],
+    "zhCount": 2
   },
   {
     "id": "ih-067",
@@ -2051,7 +2397,7 @@
     "statement": "A legrégebben várakozó (FCFS) ütemező egy középtávú ütemező, mivel sokáig futtathatja a taszkokat.",
     "answer": false,
     "explanation": "rövid távú, mert CPU ütemező",
-    "source": "Opre I-H 2025 (indoklásokkal)",
+    "source": "Opre I-H 2025 (indoklásokkal); 2025 beugró (2025.12.18. képernyőkép)",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -2059,10 +2405,19 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2025 beugró (2025.12.18. képernyőkép)",
+        "exam": "2025 beugró (12.18.)",
+        "kind": "zh",
+        "year": 2025,
+        "file": "2025/Beugró/Screenshot 2025-12-18 222646.png"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2025 beugró (12.18.)"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-069",
@@ -2093,7 +2448,7 @@
     "statement": "A legrégebben várakozó (FCFS) ütemező preemptív.",
     "answer": false,
     "explanation": "nem-preemptív nem-preemtív != kooperatív",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2020 ZH; Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -2101,6 +2456,13 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2020 ZH",
+        "exam": "2020 ZH",
+        "kind": "zh",
+        "year": 2020,
+        "file": "2020/L1_test.png"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -2117,8 +2479,10 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2020 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-071",
@@ -2128,7 +2492,7 @@
     "statement": "A legrégebben várakozó (FCFS) ütemezőnél akkor is jelentkezhet a konvoj-hatás, ha csak I/O intenzív taszkok vannak a rendszerben.",
     "answer": false,
     "explanation": "Konvoj hatás akkor lesz, ha egy CPU intenzív taszknak hosszú a löketideje és miatta nem tudnak a gyorsabb (I/O taszkok) lefutni, várniuk kell rá",
-    "source": "Opre I-H 2025 (indoklásokkal)",
+    "source": "Opre I-H 2025 (indoklásokkal); 2025 ZH",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -2136,10 +2500,19 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2025 ZH",
+        "exam": "2025 ZH",
+        "kind": "zh",
+        "year": 2025,
+        "file": "2025/Beugró/2025-ZH-Beugro-2.png"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2025 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-072",
@@ -2191,7 +2564,7 @@
     "statement": "A legrövidebb hátralévő löketidejű (SRTF) ütemező preemptív.",
     "answer": true,
     "explanation": "Legrövidebb hátralevő idő -> a beérkező taszk kilökheti ami épp fut",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2022 ZH; 2024 ZH (I. turnus); 2025 ZH; Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -2199,6 +2572,27 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2022 ZH",
+        "exam": "2022 ZH",
+        "kind": "zh",
+        "year": 2022,
+        "file": "2022/teszt.png"
+      },
+      {
+        "label": "2024 ZH (I. turnus)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/2024-I.trunus/teszt2.png"
+      },
+      {
+        "label": "2025 ZH",
+        "exam": "2025 ZH",
+        "kind": "zh",
+        "year": 2025,
+        "file": "2025/Beugró/2025-ZH-Beugro-2.png"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -2215,8 +2609,12 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2022 ZH",
+      "2024 ZH",
+      "2025 ZH"
+    ],
+    "zhCount": 3
   },
   {
     "id": "ih-075",
@@ -2261,7 +2659,7 @@
     "statement": "A legrövidebb löketidejűt előre (SJF) ütemező preemptív.",
     "answer": false,
     "explanation": "Legrövidebb idő -> nem lesz kilökve ami épp fut",
-    "source": "Opre I-H 2025 (indoklásokkal)",
+    "source": "Opre I-H 2025 (indoklásokkal); 2023 ZH (05.08.); 2024 ZH (12.05.)",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -2269,10 +2667,27 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2023 ZH (05.08.)",
+        "exam": "2023 ZH",
+        "kind": "zh",
+        "year": 2023,
+        "file": "2023/2023.05.08. 1 beugró.png"
+      },
+      {
+        "label": "2024 ZH (12.05.)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/2024. 12. 05. Zárthelyi - 1. rész - teszt.png"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2023 ZH",
+      "2024 ZH"
+    ],
+    "zhCount": 2
   },
   {
     "id": "ih-077",
@@ -2303,7 +2718,7 @@
     "statement": "A leggyorsabb 1TiB méretű adattároló rendszer a merevlemezes meghajtó (HDD).",
     "answer": false,
     "explanation": "SSD pl.",
-    "source": "Opre I-H 2025 (indoklásokkal)",
+    "source": "Opre I-H 2025 (indoklásokkal); 2024 ZH (12.05.); 2024 ZH (I. turnus)",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -2311,10 +2726,26 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2024 ZH (12.05.)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/2024. 12. 05. Zárthelyi - 1. rész - teszt.png"
+      },
+      {
+        "label": "2024 ZH (I. turnus)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/2024-I.trunus/teszt5.png"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2024 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-079",
@@ -2359,7 +2790,7 @@
     "statement": "A logikai kötetkezelés (LVM) segítségével a rendszerben található fizikai tárolórendszerek egyedi méreténél nagyobb fájlrendszert is létrehozhatunk.",
     "answer": true,
     "explanation": "LVM segítségével logikai kötetek jönnek létre a fizikai tárolókból és ezek a kötetek lesznek tárolva össze tudunk kötni két fizikai tárolót és lesz egy logikai tárolónk, ennek a méretével dolgozhatunk tovább",
-    "source": "Opre I-H 2025 (indoklásokkal)",
+    "source": "Opre I-H 2025 (indoklásokkal); 2024 ZH (I. turnus)",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -2367,10 +2798,19 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2024 ZH (I. turnus)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/2024-I.trunus/teszt5.png"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2024 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-081",
@@ -2401,7 +2841,7 @@
     "statement": "A logikai kötetkezelésben (LVM) egy logikai kötetcsoport több fájlrendszert is tárolhat.",
     "answer": true,
     "explanation": "fájlrendszer az LV-n van, ebből több is lehet egyy VG-ben",
-    "source": "Opre I-H 2025 (indoklásokkal)",
+    "source": "Opre I-H 2025 (indoklásokkal); 2024 ZH (19:45-ös turnus)",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -2409,10 +2849,19 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2024 ZH (19:45-ös turnus)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/2024-19_45/teszt5.png"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2024 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-083",
@@ -2422,7 +2871,7 @@
     "statement": "A mai operációs rendszer kernelek eseményvezérelt működésűek.",
     "answer": true,
     "explanation": "-",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2020 ZH; 2024 ZH (12.05.); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -2430,6 +2879,27 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2020 ZH",
+        "exam": "2020 ZH",
+        "kind": "zh",
+        "year": 2020,
+        "file": "2020/L1_test.png"
+      },
+      {
+        "label": "2024 ZH (12.05.)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/2024.12.05. 1 beugró.png"
+      },
+      {
+        "label": "2024 ZH (12.05.)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/2024. 12. 05. Zárthelyi - 1. rész - teszt.png"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -2446,8 +2916,11 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2020 ZH",
+      "2024 ZH"
+    ],
+    "zhCount": 2
   },
   {
     "id": "ih-084",
@@ -2457,7 +2930,7 @@
     "statement": "A mai operációs rendszerek a folyamatok memóriatartományát egymástól elszeparálják, hogy azok ne zavarják egymás működését.",
     "answer": true,
     "explanation": "folyamatoknak saját memóriatartományuk van, másét nem látják -> OS védelem",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2022 ZH; 2024 ZH (19:45-ös turnus); 2024 ZH (I. turnus); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -2465,6 +2938,27 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2022 ZH",
+        "exam": "2022 ZH",
+        "kind": "zh",
+        "year": 2022,
+        "file": "2022/teszt.png"
+      },
+      {
+        "label": "2024 ZH (19:45-ös turnus)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/2024-19_45/teszt3.png"
+      },
+      {
+        "label": "2024 ZH (I. turnus)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/2024-I.trunus/teszt3.png"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -2481,8 +2975,11 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2022 ZH",
+      "2024 ZH"
+    ],
+    "zhCount": 2
   },
   {
     "id": "ih-085",
@@ -2527,7 +3024,7 @@
     "statement": "A mai operációs rendszerek jellemzően dinamikus, többszintű ütemezőt használnak.",
     "answer": true,
     "explanation": "-",
-    "source": "Opre I-H 2025 (indoklásokkal)",
+    "source": "Opre I-H 2025 (indoklásokkal); 2024 ZH (I. turnus)",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -2535,10 +3032,19 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2024 ZH (I. turnus)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/2024-I.trunus/teszt2.png"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2024 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-087",
@@ -2604,7 +3110,7 @@
     "statement": "A mai operációs rendszerekben jellemzően többféle ütemezési algoritmus működik egyszerre.",
     "answer": true,
     "explanation": "-",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2022 ZH; Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -2612,6 +3118,13 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2022 ZH",
+        "exam": "2022 ZH",
+        "kind": "zh",
+        "year": 2022,
+        "file": "2022/teszt.png"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -2628,8 +3141,10 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2022 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-090",
@@ -2639,7 +3154,7 @@
     "statement": "A mai OS-ek jellemzően preemptív ütemezőt használnak.",
     "answer": true,
     "explanation": "-",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2024 ZH (19:45-ös turnus); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -2647,6 +3162,13 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2024 ZH (19:45-ös turnus)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/2024-19_45/teszt2.png"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -2663,8 +3185,10 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2024 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-091",
@@ -2674,7 +3198,7 @@
     "statement": "A mai Windows operációs rendszerekben a FAT32 a legelterjedtebb fájlrendszer.",
     "answer": false,
     "explanation": "NTFS FAT32 USB-ben van még pl.",
-    "source": "Opre I-H 2025 (indoklásokkal)",
+    "source": "Opre I-H 2025 (indoklásokkal); 2024 PZH",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -2682,10 +3206,19 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2024 PZH",
+        "exam": "2024 PZH",
+        "kind": "pzh",
+        "year": 2024,
+        "file": "2024/Pót zh/Beugró/opre_pzh_9-12.jpg"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2024 PZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-092",
@@ -2695,7 +3228,7 @@
     "statement": "A mai Windows változatok az NT kernelre épülnek.",
     "answer": true,
     "explanation": "Windows NT",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2022 ZH; Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -2703,6 +3236,13 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2022 ZH",
+        "exam": "2022 ZH",
+        "kind": "zh",
+        "year": 2022,
+        "file": "2022/teszt.png"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -2719,8 +3259,10 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2022 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-093",
@@ -2730,7 +3272,7 @@
     "statement": "A malloc() rendszerhívás azonnal lefoglalja a taszk által igényelt teljes memóriamennyiséget.",
     "answer": false,
     "explanation": "Az első hivatkozáskor foglal mert a memória tartalma még nem definiált",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2024 ZH (19:45-ös turnus); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -2738,6 +3280,13 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2024 ZH (19:45-ös turnus)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/2024-19_45/teszt3.png"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -2754,8 +3303,10 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2024 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-094",
@@ -3115,7 +3666,7 @@
     "statement": "A PaaS (Platform as a Service) egy teljes hardverplatformot virtualizál, amire telepíthetünk egy operációs rendszert.",
     "answer": false,
     "explanation": "futtatókörnyezetet nyújt, saját alkalmazást futathatunk rajta IaaS - teljes hardver, OS telepíthető ; SaaS - szoftverszolgáltatást nyújt, előre telepített alkalmazás",
-    "source": "Opre I-H 2025 (indoklásokkal)",
+    "source": "Opre I-H 2025 (indoklásokkal); 2024 ZH (19:45-ös turnus)",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -3123,10 +3674,19 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2024 ZH (19:45-ös turnus)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/2024-19_45/teszt5.png"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2024 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-105",
@@ -3136,7 +3696,7 @@
     "statement": "A POSIX ACL egy szerepalapú hozzáférés-szabályozási rendszer.",
     "answer": false,
     "explanation": "A POSIX ACL direkt a felhasználóknak ad jogosultságot, nem szerepeknek X",
-    "source": "Opre I-H 2025 (indoklásokkal)",
+    "source": "Opre I-H 2025 (indoklásokkal); 2025 ZH",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -3144,10 +3704,19 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2025 ZH",
+        "exam": "2025 ZH",
+        "kind": "zh",
+        "year": 2025,
+        "file": "2025/Beugró/2025-ZH-Beugro-5.png"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2025 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-106",
@@ -3178,7 +3747,7 @@
     "statement": "A PRAM (pipelined RAM) kommunikációs modellben az írás-olvasás ütközéskor az olvasás mindig a régi értékkel tér vissza.",
     "answer": false,
     "explanation": "Lehet régi/új, nincs megadva milyen sorrendben futnak",
-    "source": "Opre I-H 2025 (indoklásokkal)",
+    "source": "Opre I-H 2025 (indoklásokkal); 2024 pluszpontos teszt (Kommunikáció és szinkronizáció)",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -3186,6 +3755,13 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2024 pluszpontos teszt (Kommunikáció és szinkronizáció)",
+        "exam": null,
+        "kind": "pluszpont",
+        "year": 2024,
+        "file": "2024/Kommunikáció és szinkronizáció - tesztkérdések pluszpontért.png"
       }
     ],
     "exams": [],
@@ -3199,7 +3775,7 @@
     "statement": "A PRAM (pipelined RAM) modell írás-olvasás ütközésnél mindig először az írás műveletet hajtja végre, hogy az olvasás már az új értékkel térhessen vissza.",
     "answer": false,
     "explanation": "Bármelyik megtörténhet először",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2024 pluszpontos teszt (Kommunikáció és szinkronizáció); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -3207,6 +3783,13 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2024 pluszpontos teszt (Kommunikáció és szinkronizáció)",
+        "exam": null,
+        "kind": "pluszpont",
+        "year": 2024,
+        "file": "2024/Kommunikáció és szinkronizáció - tesztkérdések pluszpontért.png"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -3234,7 +3817,7 @@
     "statement": "A PRAM modell nem biztosít kölcsönös kizárást a közösen használt memóriaterületre.",
     "answer": true,
     "explanation": "Közös memóriát használnak de ÜTKÖZHETNEK is X",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2025 beugró (2025.12.18. képernyőkép); Opre_ZH_Igaz-Hamis-uj gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -3244,6 +3827,13 @@
         "file": "Opre I-H 2025 indoklásokkal.pdf"
       },
       {
+        "label": "2025 beugró (2025.12.18. képernyőkép)",
+        "exam": "2025 beugró (12.18.)",
+        "kind": "zh",
+        "year": 2025,
+        "file": "2025/Beugró/Screenshot 2025-12-18 222736.png"
+      },
+      {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
         "exam": null,
         "kind": "gyujtemeny",
@@ -3251,8 +3841,10 @@
         "file": "Opre_ZH_Igaz-Hamis-uj.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2025 beugró (12.18.)"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-110",
@@ -3367,7 +3959,7 @@
     "statement": "A RAID0 általában gyorsabb a RAID1-nél, de a RAID1 megbízhatóbb.",
     "answer": true,
     "explanation": "RAID 0: 2 diszken vannak tárolva különböző adatok, de így egy hiba esetén elveszik az adat, RAID 1: 2 diszken van tárolva ugyanaz az adat, írás hosszabb de egy hiba esetén még megmarad az adat RAID 0: 2 diszken vannak tárolva különböző adatok, de így egy hiba esetén elveszik az adat, RAID 1: 2 diszken van tárolva ugyanaz az adat, írás hosszabb de egy hiba esetén még megmarad az adat",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2025 ZH; Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -3375,6 +3967,13 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2025 ZH",
+        "exam": "2025 ZH",
+        "kind": "zh",
+        "year": 2025,
+        "file": "2025/Beugró/2025-ZH-Beugro-5.png"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -3391,8 +3990,10 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2025 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-114",
@@ -3549,7 +4150,7 @@
     "statement": "A rendszerkönyvtárak olyan eljárásokat tartalmaznak, amelyek sokféle feladatban előfordulnak, így nem kell minden programban külön-külön megvalósítanunk azokat, hanem támaszkodhatunk egy közös implementációra.",
     "answer": true,
     "explanation": "^",
-    "source": "Opre I-H 2025 (indoklásokkal)",
+    "source": "Opre I-H 2025 (indoklásokkal); 2024 ZH (19:05–19:15 turnus)",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -3557,10 +4158,19 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2024 ZH (19:05–19:15 turnus)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/Beugró/19_05-19_15/1-4.jpg"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2024 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-120",
@@ -3605,7 +4215,7 @@
     "statement": "A SaaS (Software as a Service) lehetővé teszi egy szoftveralkalmazás (pl. levelezés, adatbázis-kezelő) használatát oly módon, hogy azt nem kell telepítenünk, és a felhasználói felületétől eltekintve nem is a saját számítógépünkön fog működni.",
     "answer": true,
     "explanation": "felhő alapú szolgáltatás",
-    "source": "Opre I-H 2025 (indoklásokkal)",
+    "source": "Opre I-H 2025 (indoklásokkal); 2025 PZH",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -3613,10 +4223,19 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2025 PZH",
+        "exam": "2025 PZH",
+        "kind": "pzh",
+        "year": 2025,
+        "file": "2025/Beugró/Opre_PZH-Beugro_13-15.jpg"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2025 PZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-122",
@@ -3626,7 +4245,7 @@
     "statement": "A spinlock kis rezsiköltséggel rendelkező zárolási eszköz, ezért minden esetben javasolt a használata, amikor az operációs rendszer azt támogatja.",
     "answer": false,
     "explanation": "nem, mert busy wait, drága",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2024 PZH; Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -3634,6 +4253,13 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2024 PZH",
+        "exam": "2024 PZH",
+        "kind": "pzh",
+        "year": 2024,
+        "file": "2024/Pót zh/Beugró/opre_pzh_13-15.jpg"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -3650,8 +4276,10 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2024 PZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-123",
@@ -3661,7 +4289,7 @@
     "statement": "A statikus többszintű ütemezőkben nem jelentkezhet a kiéheztetés, hiszen a globális ütemező preemptív.",
     "answer": false,
     "explanation": "Az alacsonyabb szinten levő taszkok éhezhetnek",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2024 ZH (12.05.); 2025 beugró (2025.12.18. képernyőkép); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -3669,6 +4297,20 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2024 ZH (12.05.)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/2024. 12. 05. Zárthelyi - 1. rész - teszt.png"
+      },
+      {
+        "label": "2025 beugró (2025.12.18. képernyőkép)",
+        "exam": "2025 beugró (12.18.)",
+        "kind": "zh",
+        "year": 2025,
+        "file": "2025/Beugró/Screenshot 2025-12-18 222736.png"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -3685,8 +4327,11 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2024 ZH",
+      "2025 beugró (12.18.)"
+    ],
+    "zhCount": 2
   },
   {
     "id": "ih-124",
@@ -3731,7 +4376,7 @@
     "statement": "A strucc-algoritmus a holtpont \"kezelésének\" egyik módja, amely nem vesz tudomást a holtpont kialakulásáról, így valójában nem is kezeli azt.",
     "answer": true,
     "explanation": "Valóban mivel nem feltétlen kell foglalkozni vele",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2024 pluszpontos teszt (Kommunikáció és szinkronizáció); 2025 ZH; Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -3739,6 +4384,20 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2024 pluszpontos teszt (Kommunikáció és szinkronizáció)",
+        "exam": null,
+        "kind": "pluszpont",
+        "year": 2024,
+        "file": "2024/Kommunikáció és szinkronizáció - tesztkérdések pluszpontért.png"
+      },
+      {
+        "label": "2025 ZH",
+        "exam": "2025 ZH",
+        "kind": "zh",
+        "year": 2025,
+        "file": "2025/Beugró/2025-ZH-Beugro-4.png"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -3755,8 +4414,10 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2025 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-126",
@@ -3906,7 +4567,7 @@
     "statement": "A szál egy szekvenciális működésű taszk, amely egy folyamaton belül más szálakkal közös halmot (heap-et) használ.",
     "answer": true,
     "explanation": "közös halom, saját verem",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2024 ZH (19:45-ös turnus); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -3914,6 +4575,13 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2024 ZH (19:45-ös turnus)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/2024-19_45/teszt1.png"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -3930,8 +4598,10 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2024 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-131",
@@ -3976,7 +4646,7 @@
     "statement": "A szálaknak saját halma (heap) van.",
     "answer": false,
     "explanation": "egy halmot használ a többi folyamatbeli szállal",
-    "source": "Opre I-H 2025 (indoklásokkal)",
+    "source": "Opre I-H 2025 (indoklásokkal); 2025 ZH",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -3984,10 +4654,19 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2025 ZH",
+        "exam": "2025 ZH",
+        "kind": "zh",
+        "year": 2025,
+        "file": "2025/Beugró/2025-ZH-Beugro-1.png"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2025 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-133",
@@ -3997,7 +4676,7 @@
     "statement": "A szálaknak saját verme van.",
     "answer": true,
     "explanation": "-",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2022 ZH; Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -4005,6 +4684,13 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2022 ZH",
+        "exam": "2022 ZH",
+        "kind": "zh",
+        "year": 2022,
+        "file": "2022/teszt.png"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -4021,8 +4707,10 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2022 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-134",
@@ -4333,7 +5021,7 @@
     "statement": "A távoli eljáráshívás megvalósítása csak egy folyamaton belüli szálak között lehetséges, mivel azok férnek hozzá egymás memóriaterületéhez és eljáráshoz.",
     "answer": false,
     "explanation": "a távoli eljáráshívás (RPC) lényege éppen az, hogy folyamatokon vagy gépeken átívelően lehessen eljárásokat meghívni, nem csak egy folyamaton belül.",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2024 pluszpontos teszt (Kommunikáció és szinkronizáció); 2025 ZH; Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -4341,6 +5029,20 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2024 pluszpontos teszt (Kommunikáció és szinkronizáció)",
+        "exam": null,
+        "kind": "pluszpont",
+        "year": 2024,
+        "file": "2024/Kommunikáció és szinkronizáció - tesztkérdések pluszpontért.png"
+      },
+      {
+        "label": "2025 ZH",
+        "exam": "2025 ZH",
+        "kind": "zh",
+        "year": 2025,
+        "file": "2025/Beugró/2025-ZH-Beugro-4.png"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -4357,8 +5059,10 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2025 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-144",
@@ -4368,7 +5072,7 @@
     "statement": "A termelő-fogyasztó probléma teljes megoldásához több különálló szinkronizációs eszköz szükséges.",
     "answer": true,
     "explanation": "üres-e és teli-e bitek",
-    "source": "Opre I-H 2025 (indoklásokkal)",
+    "source": "Opre I-H 2025 (indoklásokkal); 2025 beugró (2025.12.18. képernyőkép)",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -4376,10 +5080,19 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2025 beugró (2025.12.18. képernyőkép)",
+        "exam": "2025 beugró (12.18.)",
+        "kind": "zh",
+        "year": 2025,
+        "file": "2025/Beugró/Screenshot 2025-12-18 222757.png"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2025 beugró (12.18.)"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-145",
@@ -4389,7 +5102,7 @@
     "statement": "A többszintű visszacsatolt sorok (MFQ) ütemező bemeneti szintválasztó algoritmusának konstans a komplexitása.",
     "answer": true,
     "explanation": "O(1) - Minden új taszk a legmagasabb prioritású sorba kerül",
-    "source": "Opre I-H 2025 (indoklásokkal)",
+    "source": "Opre I-H 2025 (indoklásokkal); 2024 ZH (19:05–19:15 turnus); 2025 ZH",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -4397,10 +5110,27 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2024 ZH (19:05–19:15 turnus)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/Beugró/19_05-19_15/5-8.jpg"
+      },
+      {
+        "label": "2025 ZH",
+        "exam": "2025 ZH",
+        "kind": "zh",
+        "year": 2025,
+        "file": "2025/Beugró/2025-ZH-Beugro-2.png"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2024 ZH",
+      "2025 ZH"
+    ],
+    "zhCount": 2
   },
   {
     "id": "ih-146",
@@ -4410,7 +5140,7 @@
     "statement": "A többszintű visszacsatolt sorok (MFQ) ütemező felfelé lépteti a taszkokat a szintek között, ha azok várakozó állapotból térnek vissza futásra készbe.",
     "answer": true,
     "explanation": "-",
-    "source": "Opre I-H 2025 (indoklásokkal)",
+    "source": "Opre I-H 2025 (indoklásokkal); 2023 ZH (05.08.)",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -4418,10 +5148,19 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2023 ZH (05.08.)",
+        "exam": "2023 ZH",
+        "kind": "zh",
+        "year": 2023,
+        "file": "2023/2023.05.08. 1 beugró.png"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2023 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-147",
@@ -4431,7 +5170,7 @@
     "statement": "A többszintű visszacsatolt sorok (MFQ) ütemező lefelé lépteti a taszkokat a szintek között, ha azok az adott szinten kihasználják a rendelkezésükre álló CPU-időt (pl. a RR időszeletet).",
     "answer": true,
     "explanation": "-",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2024 ZH (12.05.); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -4439,6 +5178,13 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2024 ZH (12.05.)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/2024.12.05. 1 beugró.png"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -4455,8 +5201,10 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2024 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-148",
@@ -4466,7 +5214,7 @@
     "statement": "A többszintű visszacsatolt sorok (MFQ) ütemező preemptív.",
     "answer": true,
     "explanation": "globális ütemezője RR",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2022 ZH; Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -4474,6 +5222,13 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2022 ZH",
+        "exam": "2022 ZH",
+        "kind": "zh",
+        "year": 2022,
+        "file": "2022/teszt.png"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -4490,8 +5245,10 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2022 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-149",
@@ -4676,7 +5433,7 @@
     "statement": "A UNIX jelzések a kommunikáció leggyorsabb formái közé tartoznak nagyon alacsony késleltetésük miatt.",
     "answer": false,
     "explanation": "LASSÚÚÚÚÚ, kétfázisú, kontextusváltást is előidézhet.... X",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2024 ZH (12.05.); 2024 pluszpontos teszt (Kommunikáció és szinkronizáció); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -4684,6 +5441,20 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2024 ZH (12.05.)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/2024. 12. 05. Zárthelyi - 1. rész - teszt.png"
+      },
+      {
+        "label": "2024 pluszpontos teszt (Kommunikáció és szinkronizáció)",
+        "exam": null,
+        "kind": "pluszpont",
+        "year": 2024,
+        "file": "2024/Kommunikáció és szinkronizáció - tesztkérdések pluszpontért.png"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -4700,8 +5471,10 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2024 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-155",
@@ -4865,7 +5638,7 @@
     "statement": "A valósidejű rendszer helyes működés esetén mindig egy adott időkorláton belül válaszol az eseményekre.",
     "answer": false,
     "explanation": "Hard real time esetén igen, soft real time esetén csak törekedik rá X",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2020 ZH; Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -4873,6 +5646,13 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2020 ZH",
+        "exam": "2020 ZH",
+        "kind": "zh",
+        "year": 2020,
+        "file": "2020/L1_test.png"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -4889,8 +5669,10 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2020 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-161",
@@ -4935,7 +5717,7 @@
     "statement": "A várakozási idő a taszk várakozó állapotban eltöltött összes ideje.",
     "answer": false,
     "explanation": "^^",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2022 ZH; 2023 ZH (05.08.); 2025 PZH; Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -4943,6 +5725,27 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2022 ZH",
+        "exam": "2022 ZH",
+        "kind": "zh",
+        "year": 2022,
+        "file": "2022/teszt.png"
+      },
+      {
+        "label": "2023 ZH (05.08.)",
+        "exam": "2023 ZH",
+        "kind": "zh",
+        "year": 2023,
+        "file": "2023/2023.05.08. 1 beugró.png"
+      },
+      {
+        "label": "2025 PZH",
+        "exam": "2025 PZH",
+        "kind": "pzh",
+        "year": 2025,
+        "file": "2025/Beugró/Opre_PZH-Beugro_10-12.jpg"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -4959,8 +5762,12 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2022 ZH",
+      "2023 ZH",
+      "2025 PZH"
+    ],
+    "zhCount": 3
   },
   {
     "id": "ih-163",
@@ -4970,7 +5777,7 @@
     "statement": "A vergődés a laphibák olyan mértékű gyakorisága, amely a rendszer teljesítményromlásával jár.",
     "answer": true,
     "explanation": "-",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2022 ZH; 2024 PZH; Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -4978,6 +5785,20 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2022 ZH",
+        "exam": "2022 ZH",
+        "kind": "zh",
+        "year": 2022,
+        "file": "2022/teszt.png"
+      },
+      {
+        "label": "2024 PZH",
+        "exam": "2024 PZH",
+        "kind": "pzh",
+        "year": 2024,
+        "file": "2024/Pót zh/Beugró/opre_pzh_5-8.jpg"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -4994,8 +5815,11 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2022 ZH",
+      "2024 PZH"
+    ],
+    "zhCount": 2
   },
   {
     "id": "ih-164",
@@ -5005,7 +5829,7 @@
     "statement": "A vergődés az a jelenség, amikor a keretek számának növelése a laphibák számát is növeli.",
     "answer": false,
     "explanation": "ez a bélády anomália",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2024 ZH (12.05.); 2024 ZH (19:45-ös turnus); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -5013,6 +5837,20 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2024 ZH (12.05.)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/2024.12.05. 1 beugró.png"
+      },
+      {
+        "label": "2024 ZH (19:45-ös turnus)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/2024-19_45/teszt3.png"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -5029,8 +5867,10 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2024 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-165",
@@ -5096,7 +5936,7 @@
     "statement": "A virtuális és fizika memóriacímek futásidejű transzformációja alapvetően szoftveres úton történik.",
     "answer": false,
     "explanation": "hardveresen: MMU végzi",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2024 ZH (12.05.); 2024 PZH; Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -5104,6 +5944,20 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2024 ZH (12.05.)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/2024. 12. 05. Zárthelyi - 1. rész - teszt.png"
+      },
+      {
+        "label": "2024 PZH",
+        "exam": "2024 PZH",
+        "kind": "pzh",
+        "year": 2024,
+        "file": "2024/Pót zh/Beugró/opre_pzh_9-12.jpg"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -5120,8 +5974,11 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2024 ZH",
+      "2024 PZH"
+    ],
+    "zhCount": 2
   },
   {
     "id": "ih-168",
@@ -5152,7 +6009,7 @@
     "statement": "A virtuális gép monitor neve “hosted” (2.) típusú virtualizáció esetén hypervisor.",
     "answer": false,
     "explanation": "bare-metal esetén nevezzük a VMM-et hypervisor-nak. H/I A virtuális memória és a virtuális processzor igénylését ugyanúgy kezelik az operációs rendszerek, hiszen együtt alkotnak egy absztrakt virtuális gépet, amellyel az OS a taszkokat kiszolgálja. más dolgok kezelik, memóriát hardver + kernel, a CPU szoftveresen kezelődik az OS részéről ugyanazt a célt szolgálja: egy absztrakt virtuális gépet biztosít a taszkok számára, még ha a mechanizmusok különböznek is.",
-    "source": "Opre I-H 2025 (indoklásokkal)",
+    "source": "Opre I-H 2025 (indoklásokkal); 2024 ZH (12.05.)",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -5160,10 +6017,19 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2024 ZH (12.05.)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/2024.12.05. 1 beugró.png"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2024 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-170",
@@ -5243,7 +6109,7 @@
     "statement": "A Windows felhasználói módban többszintű ütemezőt használ.",
     "answer": true,
     "explanation": "több, egymás fölött elhelyezkedő ütemezési réteg (GUI, COM, UMS",
-    "source": "Opre I-H 2025 (indoklásokkal)",
+    "source": "Opre I-H 2025 (indoklásokkal); 2023 ZH (05.08.)",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -5251,10 +6117,19 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2023 ZH (05.08.)",
+        "exam": "2023 ZH",
+        "kind": "zh",
+        "year": 2023,
+        "file": "2023/2023.05.08. 1 beugró.png"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2023 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-173",
@@ -5264,7 +6139,7 @@
     "statement": "A Windows nem rendelkezik programozható, karakteres parancsértelmezővel.",
     "answer": false,
     "explanation": "cmd/ powerShell",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2020 ZH; Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -5272,6 +6147,13 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2020 ZH",
+        "exam": "2020 ZH",
+        "kind": "zh",
+        "year": 2020,
+        "file": "2020/L1_test.png"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -5288,8 +6170,10 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2020 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-174",
@@ -5404,7 +6288,7 @@
     "statement": "A π (pi) szám kiszámítása sok számjegyre egy I/O intenzív feladat.",
     "answer": false,
     "explanation": "sokat számol, nem kell se olvasnia, se írnia -> CPU intenzív",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2020 ZH; Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -5412,6 +6296,13 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2020 ZH",
+        "exam": "2020 ZH",
+        "kind": "zh",
+        "year": 2020,
+        "file": "2020/L1_test.png"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -5428,8 +6319,10 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2020 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-178",
@@ -5537,7 +6430,7 @@
     "statement": "Az “újabb esély” lapcsere algoritmus sosem szabadít fel egy lapot első alkalommal, csak másodjára.",
     "answer": false,
     "explanation": "első hivatkozásnál lekerül a csillag X",
-    "source": "Opre I-H 2025 (indoklásokkal)",
+    "source": "Opre I-H 2025 (indoklásokkal); 2024 ZH (12.05.)",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -5545,10 +6438,19 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2024 ZH (12.05.)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/2024. 12. 05. Zárthelyi - 1. rész - teszt.png"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2024 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-183",
@@ -5852,7 +6754,7 @@
     "statement": "AZ IEEE POSIX egy szabvány, amely előírja a kernel belső felépítését.",
     "answer": false,
     "explanation": "POSIX = szabványos jogosultsági rendszer Portable Operating System Interface, milyen egységes programozói felületet (API-t) és parancskörnyezetet kell egy UNIX-szerű operációs rendszernek nyújtania.",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2020 ZH; Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -5860,6 +6762,13 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2020 ZH",
+        "exam": "2020 ZH",
+        "kind": "zh",
+        "year": 2020,
+        "file": "2020/L1_test.png"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -5876,8 +6785,10 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2020 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-194",
@@ -6048,7 +6959,7 @@
     "statement": "Az operációs rendszer elszeparálja (védi) egymástól a taszkokat, ezért azok védett módban futnak.",
     "answer": false,
     "explanation": "taszkok felhasználói módban futnak",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2020 ZH; Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -6056,6 +6967,13 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2020 ZH",
+        "exam": "2020 ZH",
+        "kind": "zh",
+        "year": 2020,
+        "file": "2020/L1_test.png"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -6072,8 +6990,10 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2020 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-200",
@@ -6083,7 +7003,7 @@
     "statement": "Az operációs rendszer kernele felügyeli a felhasználói módban futó taszkok működését.",
     "answer": true,
     "explanation": "a kernel feladata a felhasználói módú taszkok irányítása, korlátozása és felügyelete",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2020 ZH; 2024 PZH; Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -6091,6 +7011,20 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2020 ZH",
+        "exam": "2020 ZH",
+        "kind": "zh",
+        "year": 2020,
+        "file": "2020/L1_test.png"
+      },
+      {
+        "label": "2024 PZH",
+        "exam": "2024 PZH",
+        "kind": "pzh",
+        "year": 2024,
+        "file": "2024/Pót zh/Beugró/opre_pzh_9-12.jpg"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -6107,8 +7041,11 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2020 ZH",
+      "2024 PZH"
+    ],
+    "zhCount": 2
   },
   {
     "id": "ih-201",
@@ -6118,7 +7055,7 @@
     "statement": "Az óra és az újabb esély lapcsere ugyanazon múltbéli adatokra támaszkodva működik.",
     "answer": true,
     "explanation": "(kövinél magyarázva)",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2024 ZH (12.05.); Opre_ZH_Igaz-Hamis-uj gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -6128,6 +7065,13 @@
         "file": "Opre I-H 2025 indoklásokkal.pdf"
       },
       {
+        "label": "2024 ZH (12.05.)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/2024.12.05. 1 beugró.png"
+      },
+      {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
         "exam": null,
         "kind": "gyujtemeny",
@@ -6135,8 +7079,10 @@
         "file": "Opre_ZH_Igaz-Hamis-uj.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2024 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-202",
@@ -6146,7 +7092,7 @@
     "statement": "Az óra lapcsere algoritmus valójában az \"újabb esély\" algoritmus hatékonyabb megvalósítása.",
     "answer": true,
     "explanation": "körkörös listát használ FIFO helyett a tárolásra",
-    "source": "Opre I-H 2025 (indoklásokkal)",
+    "source": "Opre I-H 2025 (indoklásokkal); 2025 PZH",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -6154,10 +7100,19 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2025 PZH",
+        "exam": "2025 PZH",
+        "kind": "pzh",
+        "year": 2025,
+        "file": "2025/Beugró/Opre_PZH-Beugro_13-15.jpg"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2025 PZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-203",
@@ -6237,7 +7192,7 @@
     "statement": "Az osztott memória egy PRAM modell szerint működő kommunikációs eszköz.",
     "answer": true,
     "explanation": "-",
-    "source": "Opre I-H 2025 (indoklásokkal)",
+    "source": "Opre I-H 2025 (indoklásokkal); 2024 ZH (12.05.)",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -6245,10 +7200,19 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2024 ZH (12.05.)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/2024.12.05. 1 beugró.png"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2024 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-206",
@@ -6258,7 +7222,7 @@
     "statement": "A távoli eljáráshívás (RPC) számítógépek között is működik, nem csak egy gépen belül.",
     "answer": true,
     "explanation": "",
-    "source": "Opre I-H 2025 (indoklásokkal)",
+    "source": "Opre I-H 2025 (indoklásokkal); 2024 ZH (19:05–19:15 turnus); 2024 pluszpontos teszt (Kommunikáció és szinkronizáció); 2025 PZH",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -6266,10 +7230,34 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2024 ZH (19:05–19:15 turnus)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/Beugró/19_05-19_15/9-11.jpg"
+      },
+      {
+        "label": "2024 pluszpontos teszt (Kommunikáció és szinkronizáció)",
+        "exam": null,
+        "kind": "pluszpont",
+        "year": 2024,
+        "file": "2024/Kommunikáció és szinkronizáció - tesztkérdések pluszpontért.png"
+      },
+      {
+        "label": "2025 PZH",
+        "exam": "2025 PZH",
+        "kind": "pzh",
+        "year": 2025,
+        "file": "2025/Beugró/Opre_PZH-Beugro_13-15.jpg"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2024 ZH",
+      "2025 PZH"
+    ],
+    "zhCount": 2
   },
   {
     "id": "ih-207",
@@ -6279,7 +7267,7 @@
     "statement": "Az rpcgen egy kódgenerátor, amely RPC interfészleírásból bináris programkódot készít.",
     "answer": false,
     "explanation": "C kódot készít",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2024 pluszpontos teszt (Kommunikáció és szinkronizáció); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -6287,6 +7275,13 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2024 pluszpontos teszt (Kommunikáció és szinkronizáció)",
+        "exam": null,
+        "kind": "pluszpont",
+        "year": 2024,
+        "file": "2024/Kommunikáció és szinkronizáció - tesztkérdések pluszpontért.png"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -6531,7 +7526,7 @@
     "statement": "Az ütemező átbocsájtó képessége az egységnyi időszelet alatt átütemezett taszkok száma.",
     "answer": false,
     "explanation": "^^ X",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2025 PZH; Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -6539,6 +7534,13 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2025 PZH",
+        "exam": "2025 PZH",
+        "kind": "pzh",
+        "year": 2025,
+        "file": "2025/Beugró/Opre_PZH-Beugro_1-3.jpg"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -6555,8 +7557,10 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2025 PZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-216",
@@ -6566,7 +7570,7 @@
     "statement": "Az üzenetsor egy indirekt kommunikációs megoldás.",
     "answer": true,
     "explanation": "üzenet köztes tárolóba",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2025 PZH; Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -6574,6 +7578,13 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2025 PZH",
+        "exam": "2025 PZH",
+        "kind": "pzh",
+        "year": 2025,
+        "file": "2025/Beugró/Opre_PZH-Beugro_7-9.jpg"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -6590,8 +7601,10 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2025 PZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-217",
@@ -6636,7 +7649,7 @@
     "statement": "Egy alkalmazásban a lokálisan és globálisan lefoglalt memória ugyanolyan korlátokkal rendelkezik, mindegy melyiket használom.",
     "answer": false,
     "explanation": "nem azonos korlátok: Élettartam: lokális rövid, globális hosszú. Hozzáférhetőség: lokális csak lokális scope, globális bárhol. Memóriaterület: lokális stack, globális statikus szegmens → külön kezelhetők a memóriakezelő és OS szempontjából.",
-    "source": "Opre I-H 2025 (indoklásokkal)",
+    "source": "Opre I-H 2025 (indoklásokkal); 2024 ZH (12.05.)",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -6644,10 +7657,19 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2024 ZH (12.05.)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/2024.12.05. 1 beugró.png"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2024 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-219",
@@ -6657,7 +7679,7 @@
     "statement": "Egy általános célú operációs rendszerben jellemzően 1-2 kontextusváltás történik másodpercenként.",
     "answer": false,
     "explanation": "több (1000/10.000) X",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2023 ZH (05.08.); 2024 PZH; Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -6665,6 +7687,20 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2023 ZH (05.08.)",
+        "exam": "2023 ZH",
+        "kind": "zh",
+        "year": 2023,
+        "file": "2023/2023.05.08. 1 beugró.png"
+      },
+      {
+        "label": "2024 PZH",
+        "exam": "2024 PZH",
+        "kind": "pzh",
+        "year": 2024,
+        "file": "2024/Pót zh/Beugró/opre_pzh_1-4.jpg"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -6681,8 +7717,11 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2023 ZH",
+      "2024 PZH"
+    ],
+    "zhCount": 2
   },
   {
     "id": "ih-220",
@@ -6727,7 +7766,7 @@
     "statement": "Egy folyamaton belüli szálak a PRAM (pipelined RAM) modell szerint tudnak egymással kommunikálni.",
     "answer": true,
     "explanation": "-",
-    "source": "Opre I-H 2025 (indoklásokkal)",
+    "source": "Opre I-H 2025 (indoklásokkal); 2024 PZH",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -6735,10 +7774,19 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2024 PZH",
+        "exam": "2024 PZH",
+        "kind": "pzh",
+        "year": 2024,
+        "file": "2024/Pót zh/Beugró/opre_pzh_5-8.jpg"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2024 PZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-222",
@@ -6748,7 +7796,7 @@
     "statement": "Egy hibás memóriacímzési művelet laphibát eredményez.",
     "answer": false,
     "explanation": "védelmi hibát eredményez laphiba: ha a érvényes virtuális címre hivatkozik, de a címhez tartozó fizikai memória nincs a RAM-ban",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2023 ZH (05.08.); 2025 PZH; 2025 beugró (2025.12.18. képernyőkép); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -6756,6 +7804,27 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2023 ZH (05.08.)",
+        "exam": "2023 ZH",
+        "kind": "zh",
+        "year": 2023,
+        "file": "2023/2023.05.08. 1 beugró.png"
+      },
+      {
+        "label": "2025 PZH",
+        "exam": "2025 PZH",
+        "kind": "pzh",
+        "year": 2025,
+        "file": "2025/Beugró/Opre_PZH-Beugro_1-3.jpg"
+      },
+      {
+        "label": "2025 beugró (2025.12.18. képernyőkép)",
+        "exam": "2025 beugró (12.18.)",
+        "kind": "zh",
+        "year": 2025,
+        "file": "2025/Beugró/Screenshot 2025-12-18 222659.png"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -6772,8 +7841,12 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2023 ZH",
+      "2025 beugró (12.18.)",
+      "2025 PZH"
+    ],
+    "zhCount": 3
   },
   {
     "id": "ih-223",
@@ -6937,7 +8010,7 @@
     "statement": "Egy operációs rendszer forráskódja lehet néhány tízezer programsor, de akár sok millió is.",
     "answer": true,
     "explanation": "-",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2023 ZH (05.08.); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -6945,6 +8018,13 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2023 ZH (05.08.)",
+        "exam": "2023 ZH",
+        "kind": "zh",
+        "year": 2023,
+        "file": "2023/2023.05.08. 1 beugró.png"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -6961,8 +8041,10 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2023 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-228",
@@ -7007,7 +8089,7 @@
     "statement": "Egy operációs rendszerben nem lehet több működő taszk, mint ahány végrehajtó egység van.",
     "answer": false,
     "explanation": "tudnak a taszkok várakozni :))",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2024 ZH (12.05.); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -7015,6 +8097,20 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2024 ZH (12.05.)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/2024.12.05. 1 beugró.png"
+      },
+      {
+        "label": "2024 ZH (12.05.)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/2024. 12. 05. Zárthelyi - 1. rész - teszt.png"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -7031,8 +8127,10 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2024 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-230",
@@ -7042,7 +8140,7 @@
     "statement": "Egy párhuzamos végrehajtást (több konkurens taszk együttműködését) igénylő feladat egyetlen folyamaton belül is megvalósítható.",
     "answer": true,
     "explanation": "több szál vagy szinkronizáció X",
-    "source": "Opre I-H 2025 (indoklásokkal)",
+    "source": "Opre I-H 2025 (indoklásokkal); 2024 ZH (19:05–19:15 turnus)",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -7050,10 +8148,19 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2024 ZH (19:05–19:15 turnus)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/Beugró/19_05-19_15/1-4.jpg"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2024 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-231",
@@ -7098,7 +8205,7 @@
     "statement": "Egy rendszerben akkor is kialakulhat holtpont egy taszk utasításának eredményeképpen, ha egyetlen erőforrás sem foglalt.",
     "answer": false,
     "explanation": "nem, mert nincs foglalva várakozás, az meg kell",
-    "source": "Opre I-H 2025 (indoklásokkal)",
+    "source": "Opre I-H 2025 (indoklásokkal); 2024 ZH (I. turnus); 2024 pluszpontos teszt (Kommunikáció és szinkronizáció)",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -7106,10 +8213,26 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2024 ZH (I. turnus)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/2024-I.trunus/teszt4.png"
+      },
+      {
+        "label": "2024 pluszpontos teszt (Kommunikáció és szinkronizáció)",
+        "exam": null,
+        "kind": "pluszpont",
+        "year": 2024,
+        "file": "2024/Kommunikáció és szinkronizáció - tesztkérdések pluszpontért.png"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2024 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-233",
@@ -7189,7 +8312,7 @@
     "statement": "Egy taszk átkerülhet futó állapotból futásra kész állapotba.",
     "answer": true,
     "explanation": "preemtív ütemező esetén (OS kényszeríti)",
-    "source": "Opre I-H 2025 (indoklásokkal)",
+    "source": "Opre I-H 2025 (indoklásokkal); 2024 ZH (12.05.); 2025 ZH; 2025 beugró (2025.12.18. képernyőkép)",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -7197,10 +8320,35 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2024 ZH (12.05.)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/2024. 12. 05. Zárthelyi - 1. rész - teszt.png"
+      },
+      {
+        "label": "2025 ZH",
+        "exam": "2025 ZH",
+        "kind": "zh",
+        "year": 2025,
+        "file": "2025/Beugró/2025-ZH-Beugro-1.png"
+      },
+      {
+        "label": "2025 beugró (2025.12.18. képernyőkép)",
+        "exam": "2025 beugró (12.18.)",
+        "kind": "zh",
+        "year": 2025,
+        "file": "2025/Beugró/Screenshot 2025-12-18 222646.png"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2024 ZH",
+      "2025 ZH",
+      "2025 beugró (12.18.)"
+    ],
+    "zhCount": 3
   },
   {
     "id": "ih-236",
@@ -7210,7 +8358,7 @@
     "statement": "Egy taszk F állapotból FK állapotba csak preemptív ütemezés esetén kerülhet át.",
     "answer": false,
     "explanation": "kooperatív ütemező esetén: ha a taszk lemond a CPU-ról, yield(), sleep()",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2024 ZH (12.05.); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -7218,6 +8366,13 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2024 ZH (12.05.)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/2024.12.05. 1 beugró.png"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -7234,8 +8389,10 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2024 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-237",
@@ -7245,7 +8402,7 @@
     "statement": "Egy taszk futó állapotból futásra kész állapotba kooperatív ütemező esetén is átkerülhet.",
     "answer": true,
     "explanation": "^^",
-    "source": "Opre I-H 2025 (indoklásokkal)",
+    "source": "Opre I-H 2025 (indoklásokkal); 2024 ZH (19:45-ös turnus); 2025 beugró (2025.12.18. képernyőkép)",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -7253,10 +8410,27 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2024 ZH (19:45-ös turnus)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/2024-19_45/teszt1.png"
+      },
+      {
+        "label": "2025 beugró (2025.12.18. képernyőkép)",
+        "exam": "2025 beugró (12.18.)",
+        "kind": "zh",
+        "year": 2025,
+        "file": "2025/Beugró/Screenshot 2025-12-18 222659.png"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2024 ZH",
+      "2025 beugró (12.18.)"
+    ],
+    "zhCount": 2
   },
   {
     "id": "ih-238",
@@ -7266,7 +8440,7 @@
     "statement": "Egy taszk futásra kész állapotból várakozó állapotba is átkerülhet.",
     "answer": false,
     "explanation": "a boltban sem a kassza mellett mész be XDDDDDDDD",
-    "source": "Opre I-H 2025 (indoklásokkal)",
+    "source": "Opre I-H 2025 (indoklásokkal); 2023 ZH (05.08.); 2024 ZH (I. turnus)",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -7274,10 +8448,27 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2023 ZH (05.08.)",
+        "exam": "2023 ZH",
+        "kind": "zh",
+        "year": 2023,
+        "file": "2023/2023.05.08. 1 beugró.png"
+      },
+      {
+        "label": "2024 ZH (I. turnus)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/2024-I.trunus/teszt1.png"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2023 ZH",
+      "2024 ZH"
+    ],
+    "zhCount": 2
   },
   {
     "id": "ih-239",
@@ -7322,7 +8513,7 @@
     "statement": "Egy taszk várakozási ideje a futásra kész állapotban eltöltött összes ideje.",
     "answer": false,
     "explanation": "az összes idő amit NEM A CPU-n tölt: \"taszk teljes ideje - futási idő\"",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2022 ZH; Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -7330,6 +8521,13 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2022 ZH",
+        "exam": "2022 ZH",
+        "kind": "zh",
+        "year": 2022,
+        "file": "2022/teszt.png"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -7346,8 +8544,10 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2022 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-241",
@@ -7357,7 +8557,7 @@
     "statement": "Egy taszk várakozási ideje mindig kisebb, mint a körülfordulási ideje.",
     "answer": true,
     "explanation": "-",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2024 PZH; Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -7365,6 +8565,13 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2024 PZH",
+        "exam": "2024 PZH",
+        "kind": "pzh",
+        "year": 2024,
+        "file": "2024/Pót zh/Beugró/opre_pzh_13-15.jpg"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -7381,8 +8588,10 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2024 PZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-242",
@@ -7392,7 +8601,7 @@
     "statement": "Egy taszk várakozó állapotból futó állapotba is átkerülhet.",
     "answer": false,
     "explanation": "ha kijöttél az étteremből, akkor nem vissza még egy osztrigáért",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2022 ZH; Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -7400,6 +8609,13 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2022 ZH",
+        "exam": "2022 ZH",
+        "kind": "zh",
+        "year": 2022,
+        "file": "2022/teszt.png"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -7416,8 +8632,10 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2022 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-243",
@@ -7497,7 +8715,7 @@
     "statement": "Ha egy felhasználói program éppen rendszerhívást hajt végre, a CPU-utasításkészlete akkor is korlátozott marad, hogy ne okozzon gondot a kernelben.",
     "answer": false,
     "explanation": "a CPU átvált védett (kernel) módba X",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2022 ZH; Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -7505,6 +8723,13 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2022 ZH",
+        "exam": "2022 ZH",
+        "kind": "zh",
+        "year": 2022,
+        "file": "2022/teszt.png"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -7521,8 +8746,10 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2022 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-246",
@@ -7532,7 +8759,7 @@
     "statement": "Ha egy felhasználói program kernel módba vált (pl. rendszerhívással), a CPU- utasításkészlete akkor is korlátozott marad, hogy ne okozzon gondot a kernelben.",
     "answer": false,
     "explanation": "CPU átkapcsol védett módba és a kernel teljes utasításkészletet használhat.",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2025 ZH; Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -7540,6 +8767,13 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2025 ZH",
+        "exam": "2025 ZH",
+        "kind": "zh",
+        "year": 2025,
+        "file": "2025/Beugró/2025-ZH-Beugro-1.png"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -7556,8 +8790,10 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2025 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-247",
@@ -7567,7 +8803,7 @@
     "statement": "Ha egy memória-intenzív taszkokat futtató rendszerben alacsony a CPU-kihasználtság, akkor nincs elegendő memória a taszkok számára.",
     "answer": true,
     "explanation": "mem. intenzív taszok esetén ha nincs elég memória -> I/O intenzív taszkokká válnak",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2023 ZH (05.08.); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -7575,6 +8811,13 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2023 ZH (05.08.)",
+        "exam": "2023 ZH",
+        "kind": "zh",
+        "year": 2023,
+        "file": "2023/2023.05.08. 1 beugró.png"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -7591,8 +8834,10 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2023 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-248",
@@ -7602,7 +8847,7 @@
     "statement": "Ha egy rendszerben csak I/O-intenzív taszkok vannak, akkor az FCFS alkalmazása során nem léphet fel konvoj hatás.",
     "answer": true,
     "explanation": "I/O intenzív taszkoknak a CPU-löketideje kicsi",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2023 ZH (05.08.); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -7610,6 +8855,13 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2023 ZH (05.08.)",
+        "exam": "2023 ZH",
+        "kind": "zh",
+        "year": 2023,
+        "file": "2023/2023.05.08. 1 beugró.png"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -7626,8 +8878,10 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2023 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-249",
@@ -7672,7 +8926,7 @@
     "statement": "Ha egy taszk nem tud belépni a kritikus szakaszba, akkor futásra kész állapotba kerül.",
     "answer": false,
     "explanation": "Blokkolt állapotba kerül",
-    "source": "Opre I-H 2025 (indoklásokkal)",
+    "source": "Opre I-H 2025 (indoklásokkal); 2024 ZH (19:05–19:15 turnus); 2024 pluszpontos teszt (Kommunikáció és szinkronizáció)",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -7680,10 +8934,26 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2024 ZH (19:05–19:15 turnus)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/Beugró/19_05-19_15/12-15.jpg"
+      },
+      {
+        "label": "2024 pluszpontos teszt (Kommunikáció és szinkronizáció)",
+        "exam": null,
+        "kind": "pluszpont",
+        "year": 2024,
+        "file": "2024/Kommunikáció és szinkronizáció - tesztkérdések pluszpontért.png"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2024 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-251",
@@ -7693,7 +8963,7 @@
     "statement": "Ha egy taszk nem tud belépni a kritikus szakaszba, akkor jellemzően várakozó állapotba kerül.",
     "answer": true,
     "explanation": "blokkolt állapot = várakozó állapot",
-    "source": "Opre I-H 2025 (indoklásokkal)",
+    "source": "Opre I-H 2025 (indoklásokkal); 2024 ZH (12.05.); 2025 PZH",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -7701,10 +8971,27 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2024 ZH (12.05.)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/2024.12.05. 1 beugró.png"
+      },
+      {
+        "label": "2025 PZH",
+        "exam": "2025 PZH",
+        "kind": "pzh",
+        "year": 2025,
+        "file": "2025/Beugró/Opre_PZH-Beugro_4-6.jpg"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2024 ZH",
+      "2025 PZH"
+    ],
+    "zhCount": 2
   },
   {
     "id": "ih-252",
@@ -7714,7 +9001,7 @@
     "statement": "Ha növeljük egy rendszerben a fizikai memória méretét, akkor mindig csökkenni fog a laphibák száma, hiszen egyszerre több lapot tarthatunk bent a memóriában.",
     "answer": false,
     "explanation": "bélády anomália -> nő a laphibák száma",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2020 ZH; 2024 ZH (19:05–19:15 turnus); 2025 ZH; 2025 PZH; Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -7722,6 +9009,34 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2020 ZH",
+        "exam": "2020 ZH",
+        "kind": "zh",
+        "year": 2020,
+        "file": "2020/L1_test.png"
+      },
+      {
+        "label": "2024 ZH (19:05–19:15 turnus)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/Beugró/19_05-19_15/5-8.jpg"
+      },
+      {
+        "label": "2025 ZH",
+        "exam": "2025 ZH",
+        "kind": "zh",
+        "year": 2025,
+        "file": "2025/Beugró/2025-ZH-Beugro-3.png"
+      },
+      {
+        "label": "2025 PZH",
+        "exam": "2025 PZH",
+        "kind": "pzh",
+        "year": 2025,
+        "file": "2025/Beugró/Opre_PZH-Beugro_4-6.jpg"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -7738,8 +9053,13 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2020 ZH",
+      "2024 ZH",
+      "2025 ZH",
+      "2025 PZH"
+    ],
+    "zhCount": 4
   },
   {
     "id": "ih-253",
@@ -7784,7 +9104,7 @@
     "statement": "Két egymástól független taszk azonos virtuális címen általában eltérő adatot lát, de lehetnek olyan virtuális címeik, amelyeken azonos programkód található.",
     "answer": true,
     "explanation": "COW miatt",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2020 ZH; Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -7792,6 +9112,13 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2020 ZH",
+        "exam": "2020 ZH",
+        "kind": "zh",
+        "year": 2020,
+        "file": "2020/L1_test.png"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -7808,8 +9135,10 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2020 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-255",
@@ -7952,7 +9281,7 @@
     "statement": "Körforgó ütemezés során egy taszk csak akkor lép ki a futó állapotából, ha lejárt az időszelete.",
     "answer": false,
     "explanation": "mert kiléphet akkor is, ha véget ért / magától / kitúrják",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2024 ZH (I. turnus); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -7960,6 +9289,13 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2024 ZH (I. turnus)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/2024-I.trunus/teszt2.png"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -7976,8 +9312,10 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2024 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-260",
@@ -7987,7 +9325,7 @@
     "statement": "Különálló folyamatokban található szálak is kommunikálhatnak egymással PRAM modell szerint az OS szolgáltatásait felhasználva.",
     "answer": true,
     "explanation": "ha az OS biztosít osztott memóriaterületet X",
-    "source": "Opre I-H 2025 (indoklásokkal)",
+    "source": "Opre I-H 2025 (indoklásokkal); 2024 ZH (19:45-ös turnus); 2024 pluszpontos teszt (Kommunikáció és szinkronizáció)",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -7995,10 +9333,26 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2024 ZH (19:45-ös turnus)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/2024-19_45/teszt4.png"
+      },
+      {
+        "label": "2024 pluszpontos teszt (Kommunikáció és szinkronizáció)",
+        "exam": null,
+        "kind": "pluszpont",
+        "year": 2024,
+        "file": "2024/Kommunikáció és szinkronizáció - tesztkérdések pluszpontért.png"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2024 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-261",
@@ -8008,7 +9362,7 @@
     "statement": "Lehetséges várakozásmentes I/O műveletek alkalmazása a programjainkban.",
     "answer": true,
     "explanation": "A várakozásmentes I/O lehetséges, mert az OS támogatja a nem blokkoló vagy aszinkron I/O műveleteket, így a programok folytathatják a végrehajtást I/O alatt is. X",
-    "source": "Opre I-H 2025 (indoklásokkal)",
+    "source": "Opre I-H 2025 (indoklásokkal); 2025 PZH",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -8016,10 +9370,19 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2025 PZH",
+        "exam": "2025 PZH",
+        "kind": "pzh",
+        "year": 2025,
+        "file": "2025/Beugró/Opre_PZH-Beugro_1-3.jpg"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2025 PZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-262",
@@ -8155,7 +9518,7 @@
     "statement": "NUMA architektúrájú többprocesszoros rendszerben a taszkok nem érik el az összes fizikai memóriát.",
     "answer": false,
     "explanation": "elérik, csak az egyikhez direkt kapcsolata van, a másikat kommunikációs hálózaton át éri el",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2023 PZH (05.22.); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -8163,6 +9526,13 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2023 PZH (05.22.)",
+        "exam": "2023 PZH",
+        "kind": "pzh",
+        "year": 2023,
+        "file": "2023/Pót/2.png"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -8179,8 +9549,10 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2023 PZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-267",
@@ -8225,7 +9597,7 @@
     "statement": "Olyan rendszerben, ahol nem alakulhat ki versenyhelyzet, nincs szükség szinkronizációra.",
     "answer": false,
     "explanation": "^^",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2024 ZH (19:45-ös turnus); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -8233,6 +9605,13 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2024 ZH (19:45-ös turnus)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/2024-19_45/teszt4.png"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -8249,8 +9628,10 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2024 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-269",
@@ -8505,7 +9886,7 @@
     "statement": "Szerver platformon a Linux operációs rendszer részesedése 10% alatti.",
     "answer": false,
     "explanation": "Unix variánsok 40% aminek nagy része linux",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "source": "Opre I-H 2025 (indoklásokkal); 2023 ZH (05.08.); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -8513,6 +9894,13 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2023 ZH (05.08.)",
+        "exam": "2023 ZH",
+        "kind": "zh",
+        "year": 2023,
+        "file": "2023/2023.05.08. 1 beugró.png"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -8529,8 +9917,10 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2023 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-277",
@@ -8631,7 +10021,7 @@
     "statement": "Windows operációs rendszerben a Winlogon előbb fut, mint a második szintű rendszerbetöltő.",
     "answer": false,
     "explanation": "winlogon a bejelentkezést intézi, az az utolsó",
-    "source": "Opre I-H 2025 (indoklásokkal)",
+    "source": "Opre I-H 2025 (indoklásokkal); 2024 ZH (I. turnus)",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -8639,10 +10029,19 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2024 ZH (I. turnus)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/2024-I.trunus/teszt1.png"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2024 ZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-281",
@@ -8670,6 +10069,666 @@
     "type": "truefalse",
     "topic": "egyeb",
     "topicLabel": "Egyéb",
+    "statement": "A rendszerhívások jellemzően megszakítással járnak együtt.",
+    "answer": true,
+    "explanation": "",
+    "source": "2020 ZH; 2025 PZH; Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "sources": [
+      {
+        "label": "2020 ZH",
+        "exam": "2020 ZH",
+        "kind": "zh",
+        "year": 2020,
+        "file": "2020/L1_test.png"
+      },
+      {
+        "label": "2025 PZH",
+        "exam": "2025 PZH",
+        "kind": "pzh",
+        "year": 2025,
+        "file": "2025/Beugró/Opre_PZH-Beugro_10-12.jpg"
+      },
+      {
+        "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
+        "exam": null,
+        "kind": "gyujtemeny",
+        "year": null,
+        "file": "Opre_ZH_Igaz-Hamis-uj.pdf"
+      },
+      {
+        "label": "Opre_ZH_Igaz-Hamis gyűjtemény",
+        "exam": null,
+        "kind": "gyujtemeny",
+        "year": null,
+        "file": "Opre_ZH_Igaz-Hamis.pdf"
+      }
+    ],
+    "exams": [
+      "2020 ZH",
+      "2025 PZH"
+    ],
+    "zhCount": 2
+  },
+  {
+    "id": "ih-283",
+    "type": "truefalse",
+    "topic": "egyeb",
+    "topicLabel": "Egyéb",
+    "statement": "A mai operációs rendszerek jellemzően monolitikus felépítésűek és futásidőben modulárisan bővíthetők.",
+    "answer": true,
+    "explanation": "",
+    "source": "2022 ZH",
+    "sources": [
+      {
+        "label": "2022 ZH",
+        "exam": "2022 ZH",
+        "kind": "zh",
+        "year": 2022,
+        "file": "2022/teszt.png"
+      }
+    ],
+    "exams": [
+      "2022 ZH"
+    ],
+    "zhCount": 1
+  },
+  {
+    "id": "ih-284",
+    "type": "truefalse",
+    "topic": "egyeb",
+    "topicLabel": "Egyéb",
+    "statement": "A virtuális memória és a virtuális processzor igénylését ugyanúgy kezelik az operációs rendszerek, hiszen együtt alkotnak egy absztrakt virtuális gépet, amellyel az OS a taszkokat kiszolgálja.",
+    "answer": false,
+    "explanation": "",
+    "source": "2023 ZH (05.08.); 2024 ZH (12.05.)",
+    "sources": [
+      {
+        "label": "2023 ZH (05.08.)",
+        "exam": "2023 ZH",
+        "kind": "zh",
+        "year": 2023,
+        "file": "2023/2023.05.08. 1 beugró.png"
+      },
+      {
+        "label": "2024 ZH (12.05.)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/2024. 12. 05. Zárthelyi - 1. rész - teszt.png"
+      }
+    ],
+    "exams": [
+      "2023 ZH",
+      "2024 ZH"
+    ],
+    "zhCount": 2,
+    "uncertain": true
+  },
+  {
+    "id": "ih-285",
+    "type": "truefalse",
+    "topic": "egyeb",
+    "topicLabel": "Egyéb",
+    "statement": "Egy taszk akár úgy is futó állapotba kerülhet, hogy egyetlen hozzá rendelt memóriakerete sincs.",
+    "answer": true,
+    "explanation": "Futni csak olyan taszk tud, amelynek legalább egy lapja jelen van a memóriában (kód + stack). Laphibák persze előfordulhatnak, de null kerettel nem tudna értelmesen futni.",
+    "source": "2023 PZH (05.22.); FEHER tesztfeladatok (2020–2024)",
+    "sources": [
+      {
+        "label": "2023 PZH (05.22.)",
+        "exam": "2023 PZH",
+        "kind": "pzh",
+        "year": 2023,
+        "file": "2023/Pót/3.png"
+      },
+      {
+        "label": "FEHER tesztfeladatok (2020–2024)",
+        "exam": null,
+        "kind": "gyujtemeny",
+        "year": null,
+        "file": "FEHER-Tesztfeladat_nem_szamolosai(2020-2024).pdf"
+      }
+    ],
+    "exams": [
+      "2023 PZH"
+    ],
+    "zhCount": 1
+  },
+  {
+    "id": "ih-286",
+    "type": "truefalse",
+    "topic": "egyeb",
+    "topicLabel": "Egyéb",
+    "statement": "A kooperatív ütemezők nem veszik el a futó taszktól a processzort.",
+    "answer": true,
+    "explanation": "",
+    "source": "2024 ZH (12.05.)",
+    "sources": [
+      {
+        "label": "2024 ZH (12.05.)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/2024.12.05. 1 beugró.png"
+      }
+    ],
+    "exams": [
+      "2024 ZH"
+    ],
+    "zhCount": 1
+  },
+  {
+    "id": "ih-287",
+    "type": "truefalse",
+    "topic": "egyeb",
+    "topicLabel": "Egyéb",
+    "statement": "A virtuális és a fizikai címek összerendelése időnként a kernel közreműködésével történik.",
+    "answer": true,
+    "explanation": "",
+    "source": "2024 ZH (12.05.); 2025 ZH",
+    "sources": [
+      {
+        "label": "2024 ZH (12.05.)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/2024.12.05. 1 beugró.png"
+      },
+      {
+        "label": "2025 ZH",
+        "exam": "2025 ZH",
+        "kind": "zh",
+        "year": 2025,
+        "file": "2025/Beugró/2025-ZH-Beugro-3.png"
+      }
+    ],
+    "exams": [
+      "2024 ZH",
+      "2025 ZH"
+    ],
+    "zhCount": 2
+  },
+  {
+    "id": "ih-288",
+    "type": "truefalse",
+    "topic": "egyeb",
+    "topicLabel": "Egyéb",
+    "statement": "A RAID10 megbízhatósága jobb, de teljesítménye gyengébb a RAID1-nél.",
+    "answer": false,
+    "explanation": "",
+    "source": "2024 ZH (12.05.); 2024 ZH (19:05–19:15 turnus)",
+    "sources": [
+      {
+        "label": "2024 ZH (12.05.)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/2024.12.05. 1 beugró.png"
+      },
+      {
+        "label": "2024 ZH (19:05–19:15 turnus)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/Beugró/19_05-19_15/12-15.jpg"
+      }
+    ],
+    "exams": [
+      "2024 ZH"
+    ],
+    "zhCount": 1
+  },
+  {
+    "id": "ih-289",
+    "type": "truefalse",
+    "topic": "egyeb",
+    "topicLabel": "Egyéb",
+    "statement": "Az iSCSI (internet SCSI) fájlokon elvégzett műveletek hálózati átviteli protokollja.",
+    "answer": false,
+    "explanation": "",
+    "source": "2024 ZH (12.05.)",
+    "sources": [
+      {
+        "label": "2024 ZH (12.05.)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/2024.12.05. 1 beugró.png"
+      }
+    ],
+    "exams": [
+      "2024 ZH"
+    ],
+    "zhCount": 1,
+    "uncertain": true
+  },
+  {
+    "id": "ih-290",
+    "type": "truefalse",
+    "topic": "egyeb",
+    "topicLabel": "Egyéb",
+    "statement": "Ha letörlök egy szimbolikus link által hivatkozott fájlrendszeri bejegyzést, akkor az adat elvész. Ha magát a szimbolikus linket törlöm le, akkor nem.",
+    "answer": true,
+    "explanation": "",
+    "source": "2024 ZH (12.05.)",
+    "sources": [
+      {
+        "label": "2024 ZH (12.05.)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/2024. 12. 05. Zárthelyi - 1. rész - teszt.png"
+      }
+    ],
+    "exams": [
+      "2024 ZH"
+    ],
+    "zhCount": 1
+  },
+  {
+    "id": "ih-291",
+    "type": "truefalse",
+    "topic": "egyeb",
+    "topicLabel": "Egyéb",
+    "statement": "Rendszerhívások esetén az üzemmódváltást megszakítás idézi elő.",
+    "answer": false,
+    "explanation": "",
+    "source": "2024 ZH (19:45-ös turnus)",
+    "sources": [
+      {
+        "label": "2024 ZH (19:45-ös turnus)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/2024-19_45/teszt1.png"
+      }
+    ],
+    "exams": [
+      "2024 ZH"
+    ],
+    "zhCount": 1,
+    "uncertain": true
+  },
+  {
+    "id": "ih-292",
+    "type": "truefalse",
+    "topic": "egyeb",
+    "topicLabel": "Egyéb",
+    "statement": "A többszintű visszacsatolt sorok (MFQ) ütemezőrendszer a kimenetén prioritásos ütemezőt használ.",
+    "answer": false,
+    "explanation": "",
+    "source": "2024 ZH (19:45-ös turnus)",
+    "sources": [
+      {
+        "label": "2024 ZH (19:45-ös turnus)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/2024-19_45/teszt2.png"
+      }
+    ],
+    "exams": [
+      "2024 ZH"
+    ],
+    "zhCount": 1,
+    "uncertain": true
+  },
+  {
+    "id": "ih-293",
+    "type": "truefalse",
+    "topic": "egyeb",
+    "topicLabel": "Egyéb",
+    "statement": "A π (pi) szám kiszámítása sok számjegyre egy CPU-intenzív feladat.",
+    "answer": true,
+    "explanation": "",
+    "source": "2024 ZH (I. turnus)",
+    "sources": [
+      {
+        "label": "2024 ZH (I. turnus)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/2024-I.trunus/teszt1.png"
+      }
+    ],
+    "exams": [
+      "2024 ZH"
+    ],
+    "zhCount": 1
+  },
+  {
+    "id": "ih-294",
+    "type": "truefalse",
+    "topic": "egyeb",
+    "topicLabel": "Egyéb",
+    "statement": "A védelmi hiba egy taszk hibás címzésekor keletkezik, és szoftveres címleképezéssel kezelhető.",
+    "answer": false,
+    "explanation": "",
+    "source": "2024 ZH (19:05–19:15 turnus)",
+    "sources": [
+      {
+        "label": "2024 ZH (19:05–19:15 turnus)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/Beugró/19_05-19_15/5-8.jpg"
+      }
+    ],
+    "exams": [
+      "2024 ZH"
+    ],
+    "zhCount": 1
+  },
+  {
+    "id": "ih-295",
+    "type": "truefalse",
+    "topic": "egyeb",
+    "topicLabel": "Egyéb",
+    "statement": "A RAID6 megbízhatósága és írási teljesítménye is jobb a RAID5-nél.",
+    "answer": false,
+    "explanation": "",
+    "source": "2024 ZH (19:05–19:15 turnus)",
+    "sources": [
+      {
+        "label": "2024 ZH (19:05–19:15 turnus)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/Beugró/19_05-19_15/12-15.jpg"
+      }
+    ],
+    "exams": [
+      "2024 ZH"
+    ],
+    "zhCount": 1
+  },
+  {
+    "id": "ih-296",
+    "type": "truefalse",
+    "topic": "egyeb",
+    "topicLabel": "Egyéb",
+    "statement": "A BME cloud rendszerei SaaS (Software as a Service) virtualizációt valósítanak meg.",
+    "answer": false,
+    "explanation": "",
+    "source": "2024 ZH (19:05–19:15 turnus); 2024 PZH; 2025 beugró (2025.12.18. képernyőkép)",
+    "sources": [
+      {
+        "label": "2024 ZH (19:05–19:15 turnus)",
+        "exam": "2024 ZH",
+        "kind": "zh",
+        "year": 2024,
+        "file": "2024/Beugró/19_05-19_15/12-15.jpg"
+      },
+      {
+        "label": "2024 PZH",
+        "exam": "2024 PZH",
+        "kind": "pzh",
+        "year": 2024,
+        "file": "2024/Pót zh/Beugró/opre_pzh_1-4.jpg"
+      },
+      {
+        "label": "2025 beugró (2025.12.18. képernyőkép)",
+        "exam": "2025 beugró (12.18.)",
+        "kind": "zh",
+        "year": 2025,
+        "file": "2025/Beugró/Screenshot 2025-12-18 222757.png"
+      }
+    ],
+    "exams": [
+      "2024 ZH",
+      "2024 PZH",
+      "2025 beugró (12.18.)"
+    ],
+    "zhCount": 3
+  },
+  {
+    "id": "ih-297",
+    "type": "truefalse",
+    "topic": "egyeb",
+    "topicLabel": "Egyéb",
+    "statement": "A hálózati kommunikációban van címzés, de csak a számítógépet tudjuk vele kijelölni, az azon belül futó taszkot már nem.",
+    "answer": false,
+    "explanation": "",
+    "source": "2024 pluszpontos teszt (Kommunikáció és szinkronizáció); 2024 PZH",
+    "sources": [
+      {
+        "label": "2024 pluszpontos teszt (Kommunikáció és szinkronizáció)",
+        "exam": null,
+        "kind": "pluszpont",
+        "year": 2024,
+        "file": "2024/Kommunikáció és szinkronizáció - tesztkérdések pluszpontért.png"
+      },
+      {
+        "label": "2024 PZH",
+        "exam": "2024 PZH",
+        "kind": "pzh",
+        "year": 2024,
+        "file": "2024/Pót zh/Beugró/opre_pzh_13-15.jpg"
+      }
+    ],
+    "exams": [
+      "2024 PZH"
+    ],
+    "zhCount": 1
+  },
+  {
+    "id": "ih-298",
+    "type": "truefalse",
+    "topic": "egyeb",
+    "topicLabel": "Egyéb",
+    "statement": "Egypéldányos erőforrások esetén a holtpont az erőforrás-allokációs gráfban detektálható.",
+    "answer": true,
+    "explanation": "",
+    "source": "2024 pluszpontos teszt (Kommunikáció és szinkronizáció)",
+    "sources": [
+      {
+        "label": "2024 pluszpontos teszt (Kommunikáció és szinkronizáció)",
+        "exam": null,
+        "kind": "pluszpont",
+        "year": 2024,
+        "file": "2024/Kommunikáció és szinkronizáció - tesztkérdések pluszpontért.png"
+      }
+    ],
+    "exams": [],
+    "zhCount": 0
+  },
+  {
+    "id": "ih-299",
+    "type": "truefalse",
+    "topic": "egyeb",
+    "topicLabel": "Egyéb",
+    "statement": "Sok olvasó és kevés író esetén a szemafor nem a legalkalmasabb szinkronizációs eszköz.",
+    "answer": true,
+    "explanation": "",
+    "source": "2024 pluszpontos teszt (Kommunikáció és szinkronizáció)",
+    "sources": [
+      {
+        "label": "2024 pluszpontos teszt (Kommunikáció és szinkronizáció)",
+        "exam": null,
+        "kind": "pluszpont",
+        "year": 2024,
+        "file": "2024/Kommunikáció és szinkronizáció - tesztkérdések pluszpontért.png"
+      }
+    ],
+    "exams": [],
+    "zhCount": 0
+  },
+  {
+    "id": "ih-300",
+    "type": "truefalse",
+    "topic": "egyeb",
+    "topicLabel": "Egyéb",
+    "statement": "A taszkok már elindulásukkor lefoglalják a számukra szükséges teljes memóriatartományt.",
+    "answer": false,
+    "explanation": "",
+    "source": "2024 PZH; 2025 beugró (2025.12.18. képernyőkép)",
+    "sources": [
+      {
+        "label": "2024 PZH",
+        "exam": "2024 PZH",
+        "kind": "pzh",
+        "year": 2024,
+        "file": "2024/Pót zh/Beugró/opre_pzh_1-4.jpg"
+      },
+      {
+        "label": "2025 beugró (2025.12.18. képernyőkép)",
+        "exam": "2025 beugró (12.18.)",
+        "kind": "zh",
+        "year": 2025,
+        "file": "2025/Beugró/Screenshot 2025-12-18 222646.png"
+      }
+    ],
+    "exams": [
+      "2024 PZH",
+      "2025 beugró (12.18.)"
+    ],
+    "zhCount": 2
+  },
+  {
+    "id": "ih-301",
+    "type": "truefalse",
+    "topic": "egyeb",
+    "topicLabel": "Egyéb",
+    "statement": "A Legrövidebb löketidejűt előre (SJF) ütemező esetén a futásra késszé vált taszk beillesztésének művelete O(1) konstans komplexitású.",
+    "answer": false,
+    "explanation": "",
+    "source": "2024 PZH",
+    "sources": [
+      {
+        "label": "2024 PZH",
+        "exam": "2024 PZH",
+        "kind": "pzh",
+        "year": 2024,
+        "file": "2024/Pót zh/Beugró/opre_pzh_9-12.jpg"
+      }
+    ],
+    "exams": [
+      "2024 PZH"
+    ],
+    "zhCount": 1
+  },
+  {
+    "id": "ih-302",
+    "type": "truefalse",
+    "topic": "egyeb",
+    "topicLabel": "Egyéb",
+    "statement": "Az \"újabb esély\" lapcsere-algoritmus a lapok használatát is figyelembe veszi.",
+    "answer": true,
+    "explanation": "",
+    "source": "2025 ZH",
+    "sources": [
+      {
+        "label": "2025 ZH",
+        "exam": "2025 ZH",
+        "kind": "zh",
+        "year": 2025,
+        "file": "2025/Beugró/2025-ZH-Beugro-4.png"
+      }
+    ],
+    "exams": [
+      "2025 ZH"
+    ],
+    "zhCount": 1
+  },
+  {
+    "id": "ih-303",
+    "type": "truefalse",
+    "topic": "egyeb",
+    "topicLabel": "Egyéb",
+    "statement": "Az IaaS (Infrastructure as a Service) egy teljes hardverkörnyezetet virtualizál, amire telepíthetünk egy operációs rendszert.",
+    "answer": true,
+    "explanation": "",
+    "source": "2025 ZH",
+    "sources": [
+      {
+        "label": "2025 ZH",
+        "exam": "2025 ZH",
+        "kind": "zh",
+        "year": 2025,
+        "file": "2025/Beugró/2025-ZH-Beugro-5.png"
+      }
+    ],
+    "exams": [
+      "2025 ZH"
+    ],
+    "zhCount": 1
+  },
+  {
+    "id": "ih-304",
+    "type": "truefalse",
+    "topic": "egyeb",
+    "topicLabel": "Egyéb",
+    "statement": "A dinamikus többszintű ütemezők algoritmikus komplexitása általában rosszabb a statikusakénál.",
+    "answer": true,
+    "explanation": "",
+    "source": "2025 PZH",
+    "sources": [
+      {
+        "label": "2025 PZH",
+        "exam": "2025 PZH",
+        "kind": "pzh",
+        "year": 2025,
+        "file": "2025/Beugró/Opre_PZH-Beugro_7-9.jpg"
+      }
+    ],
+    "exams": [
+      "2025 PZH"
+    ],
+    "zhCount": 1
+  },
+  {
+    "id": "ih-305",
+    "type": "truefalse",
+    "topic": "egyeb",
+    "topicLabel": "Egyéb",
+    "statement": "Üzenetváltásos kommunikációban a Küldés és a Fogadás szinkron műveletek.",
+    "answer": false,
+    "explanation": "",
+    "source": "2025 beugró (2025.12.18. képernyőkép)",
+    "sources": [
+      {
+        "label": "2025 beugró (2025.12.18. képernyőkép)",
+        "exam": "2025 beugró (12.18.)",
+        "kind": "zh",
+        "year": 2025,
+        "file": "2025/Beugró/Screenshot 2025-12-18 222716.png"
+      }
+    ],
+    "exams": [
+      "2025 beugró (12.18.)"
+    ],
+    "zhCount": 1,
+    "uncertain": true
+  },
+  {
+    "id": "ih-306",
+    "type": "truefalse",
+    "topic": "egyeb",
+    "topicLabel": "Egyéb",
+    "statement": "A RAID6 tudja kezelni a néma hibát (silent error), míg a RAID5 nem.",
+    "answer": false,
+    "explanation": "",
+    "source": "2025 beugró (2025.12.18. képernyőkép)",
+    "sources": [
+      {
+        "label": "2025 beugró (2025.12.18. képernyőkép)",
+        "exam": "2025 beugró (12.18.)",
+        "kind": "zh",
+        "year": 2025,
+        "file": "2025/Beugró/Screenshot 2025-12-18 222716.png"
+      }
+    ],
+    "exams": [
+      "2025 beugró (12.18.)"
+    ],
+    "zhCount": 1,
+    "uncertain": true
+  },
+  {
+    "id": "ih-307",
+    "type": "truefalse",
+    "topic": "egyeb",
+    "topicLabel": "Egyéb",
     "statement": "A FreeBSD egy Unix disztribúció.",
     "answer": true,
     "explanation": "Történetileg a BSD rendszerek a klasszikus Unix leszármazottai, ezért a FreeBSD-t Unix-szerű rendszernek tekintjük. A „disztribúció” itt tág értelemben használt: a rendszer felépítése és API-i kompatibilisek a Unix hagyománnyal.",
@@ -8687,7 +10746,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-283",
+    "id": "ih-308",
     "type": "truefalse",
     "topic": "egyeb",
     "topicLabel": "Egyéb",
@@ -8708,7 +10767,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-284",
+    "id": "ih-309",
     "type": "truefalse",
     "topic": "egyeb",
     "topicLabel": "Egyéb",
@@ -8729,7 +10788,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-285",
+    "id": "ih-310",
     "type": "truefalse",
     "topic": "egyeb",
     "topicLabel": "Egyéb",
@@ -8750,7 +10809,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-286",
+    "id": "ih-311",
     "type": "truefalse",
     "topic": "egyeb",
     "topicLabel": "Egyéb",
@@ -8771,7 +10830,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-287",
+    "id": "ih-312",
     "type": "truefalse",
     "topic": "egyeb",
     "topicLabel": "Egyéb",
@@ -8792,7 +10851,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-288",
+    "id": "ih-313",
     "type": "truefalse",
     "topic": "egyeb",
     "topicLabel": "Egyéb",
@@ -8813,7 +10872,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-289",
+    "id": "ih-314",
     "type": "truefalse",
     "topic": "egyeb",
     "topicLabel": "Egyéb",
@@ -8834,7 +10893,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-290",
+    "id": "ih-315",
     "type": "truefalse",
     "topic": "egyeb",
     "topicLabel": "Egyéb",
@@ -8855,7 +10914,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-291",
+    "id": "ih-316",
     "type": "truefalse",
     "topic": "egyeb",
     "topicLabel": "Egyéb",
@@ -8876,7 +10935,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-292",
+    "id": "ih-317",
     "type": "truefalse",
     "topic": "egyeb",
     "topicLabel": "Egyéb",
@@ -8897,7 +10956,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-293",
+    "id": "ih-318",
     "type": "truefalse",
     "topic": "egyeb",
     "topicLabel": "Egyéb",
@@ -8918,7 +10977,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-294",
+    "id": "ih-319",
     "type": "truefalse",
     "topic": "egyeb",
     "topicLabel": "Egyéb",
@@ -8939,28 +10998,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-295",
-    "type": "truefalse",
-    "topic": "egyeb",
-    "topicLabel": "Egyéb",
-    "statement": "Egy taszk akár úgy is futó állapotba kerülhet, hogy egyetlen hozzá rendelt memóriakerete sincs.",
-    "answer": false,
-    "explanation": "Futni csak olyan taszk tud, amelynek legalább egy lapja jelen van a memóriában (kód + stack). Laphibák persze előfordulhatnak, de null kerettel nem tudna értelmesen futni.",
-    "source": "FEHER tesztfeladatok (2020–2024)",
-    "sources": [
-      {
-        "label": "FEHER tesztfeladatok (2020–2024)",
-        "exam": null,
-        "kind": "gyujtemeny",
-        "year": null,
-        "file": "FEHER-Tesztfeladat_nem_szamolosai(2020-2024).pdf"
-      }
-    ],
-    "exams": [],
-    "zhCount": 0
-  },
-  {
-    "id": "ih-296",
+    "id": "ih-320",
     "type": "truefalse",
     "topic": "egyeb",
     "topicLabel": "Egyéb",
@@ -8981,7 +11019,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-297",
+    "id": "ih-321",
     "type": "truefalse",
     "topic": "egyeb",
     "topicLabel": "Egyéb",
@@ -9002,7 +11040,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-298",
+    "id": "ih-322",
     "type": "truefalse",
     "topic": "egyeb",
     "topicLabel": "Egyéb",
@@ -9023,7 +11061,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-299",
+    "id": "ih-323",
     "type": "truefalse",
     "topic": "egyeb",
     "topicLabel": "Egyéb",
@@ -9044,7 +11082,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-300",
+    "id": "ih-324",
     "type": "truefalse",
     "topic": "egyeb",
     "topicLabel": "Egyéb",
@@ -9065,7 +11103,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-301",
+    "id": "ih-325",
     "type": "truefalse",
     "topic": "egyeb",
     "topicLabel": "Egyéb",
@@ -9086,7 +11124,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-302",
+    "id": "ih-326",
     "type": "truefalse",
     "topic": "egyeb",
     "topicLabel": "Egyéb",
@@ -9107,7 +11145,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-303",
+    "id": "ih-327",
     "type": "truefalse",
     "topic": "egyeb",
     "topicLabel": "Egyéb",
@@ -9128,7 +11166,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-304",
+    "id": "ih-328",
     "type": "truefalse",
     "topic": "egyeb",
     "topicLabel": "Egyéb",
@@ -9149,7 +11187,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-305",
+    "id": "ih-329",
     "type": "truefalse",
     "topic": "egyeb",
     "topicLabel": "Egyéb",
@@ -9170,35 +11208,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-306",
-    "type": "truefalse",
-    "topic": "egyeb",
-    "topicLabel": "Egyéb",
-    "statement": "A rendszerhívások jellemzően megszakítással járnak együtt.",
-    "answer": true,
-    "explanation": "",
-    "source": "Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
-    "sources": [
-      {
-        "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
-        "exam": null,
-        "kind": "gyujtemeny",
-        "year": null,
-        "file": "Opre_ZH_Igaz-Hamis-uj.pdf"
-      },
-      {
-        "label": "Opre_ZH_Igaz-Hamis gyűjtemény",
-        "exam": null,
-        "kind": "gyujtemeny",
-        "year": null,
-        "file": "Opre_ZH_Igaz-Hamis.pdf"
-      }
-    ],
-    "exams": [],
-    "zhCount": 0
-  },
-  {
-    "id": "ih-307",
+    "id": "ih-330",
     "type": "truefalse",
     "topic": "egyeb",
     "topicLabel": "Egyéb",
@@ -9226,7 +11236,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-308",
+    "id": "ih-331",
     "type": "truefalse",
     "topic": "egyeb",
     "topicLabel": "Egyéb",
@@ -9254,7 +11264,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-309",
+    "id": "ih-332",
     "type": "truefalse",
     "topic": "egyeb",
     "topicLabel": "Egyéb",
@@ -9282,7 +11292,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-310",
+    "id": "ih-333",
     "type": "truefalse",
     "topic": "egyeb",
     "topicLabel": "Egyéb",
@@ -9310,7 +11320,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-311",
+    "id": "ih-334",
     "type": "truefalse",
     "topic": "egyeb",
     "topicLabel": "Egyéb",
@@ -9339,7 +11349,7 @@
     "uncertain": true
   },
   {
-    "id": "ih-312",
+    "id": "ih-335",
     "type": "truefalse",
     "topic": "egyeb",
     "topicLabel": "Egyéb",
@@ -9367,7 +11377,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-313",
+    "id": "ih-336",
     "type": "truefalse",
     "topic": "egyeb",
     "topicLabel": "Egyéb",
@@ -9395,7 +11405,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-314",
+    "id": "ih-337",
     "type": "truefalse",
     "topic": "egyeb",
     "topicLabel": "Egyéb",
@@ -9423,7 +11433,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-315",
+    "id": "ih-338",
     "type": "truefalse",
     "topic": "egyeb",
     "topicLabel": "Egyéb",
@@ -9451,7 +11461,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-316",
+    "id": "ih-339",
     "type": "truefalse",
     "topic": "egyeb",
     "topicLabel": "Egyéb",
@@ -9479,7 +11489,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-317",
+    "id": "ih-340",
     "type": "truefalse",
     "topic": "egyeb",
     "topicLabel": "Egyéb",
@@ -9500,7 +11510,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-318",
+    "id": "ih-341",
     "type": "truefalse",
     "topic": "egyeb",
     "topicLabel": "Egyéb",
@@ -9521,7 +11531,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-319",
+    "id": "ih-342",
     "type": "truefalse",
     "topic": "egyeb",
     "topicLabel": "Egyéb",
@@ -9542,7 +11552,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-320",
+    "id": "ih-343",
     "type": "truefalse",
     "topic": "egyeb",
     "topicLabel": "Egyéb",

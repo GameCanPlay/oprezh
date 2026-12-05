@@ -114,7 +114,7 @@
     "type": "truefalse",
     "topic": "memoria",
     "topicLabel": "Memóriakezelés",
-    "statement": "A copy-on-write memóriakezelési technika lényege, hogy egy taszk lapjait tranzakciókezelés alá vonjuk, és az írást először egy másolaton hajtjuk végre, amit a lezárása (commit) után az eredeti lap helyére illesztünk.",
+    "statement": "A copy-on-write memóriakezelési technika lényege, hogy egy taszk lapjait tranzakciókezelés alá vonjuk, és az írást először egy másolaton hajtjuk végre, amit a lezárása (commit) után az eredeti lap helyére illesztünk a laptáblában.",
     "answer": false,
     "explanation": "Nem: a CoW-nál íráskor a taszk egy új keretbe másolt saját lapot kap, és azt használja tovább; a másolat nem kerül vissza az eredeti lap helyére.",
     "source": "Opre I-H 2025 (indoklásokkal)"
