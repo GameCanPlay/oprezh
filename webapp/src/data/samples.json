@@ -376,6 +376,225 @@
       "note": "Ugyanez a feladat a 2024-es I. turnus 8. kérdése is. Az affinitás típusára és a futásra kész lista típusára vonatkozó alkérdés nem számolós, ezért kimaradt."
     }
   ],
-  "paging": [],
+  "paging": [
+    {
+      "id": "2023-pzh-14",
+      "source": { "year": 2023, "exam": "pót ZH", "question": 14, "file": "anyagok/korabbi_zhk/2023/Pót/5.png" },
+      "otherSources": [{ "year": 2022, "exam": "ZH", "question": 13, "file": "anyagok/korabbi_zhk/2022/feladatok.png" }],
+      "title": "„Egybites” LRU, majd tárba fagyasztással",
+      "text": "Egy rendszerben 3 üres memóriakeret (A, B és C) van, és egy olyan „legrégebben nem használt” (LRU) lapcsere működik, amely csak egyetlen biten tárolja a használati gyakoriságot; egyforma gyakoriság esetén a FIFO algoritmus alapján dönt. Írja le, melyik keretbe tölti be a lapot a kernel! Jelölés: „-”: nem volt laphiba, „*”: a kérés nem szolgálható ki (a következőre lép a rendszer). Második rész: ugyanez tárba fagyasztással; a fagyasztás maximális időtartama behozás után 3 lapkérés, a lapbehozás lépése nem számít hivatkozásnak. Az első három betöltést (A, B, C) a feladat megadta.",
+      "algorithm": "lru",
+      "frames": 3,
+      "options": { "lockSteps": 0 },
+      "refs": [1, 2, 3, 1, 4, 2, 5, 3, 1, 2],
+      "questions": [
+        {
+          "id": "actions",
+          "type": "actions",
+          "prefilled": 3,
+          "prompt": "Melyik keretbe tölti be a lapot a kernel az egyes hivatkozásoknál?",
+          "moodle": [
+            { "index": 3, "given": "-", "correct": true, "from": "2023 pót ZH" },
+            { "index": 4, "given": "B", "correct": true, "from": "2023 pót ZH" },
+            { "index": 5, "given": "C", "correct": true, "from": "2023 pót ZH" },
+            { "index": 6, "given": "A", "correct": true, "from": "2023 pót ZH" },
+            { "index": 7, "given": "B", "correct": true, "from": "2023 pót ZH" },
+            { "index": 8, "given": "C", "correct": true, "from": "2023 pót ZH" },
+            { "index": 9, "given": "A", "correct": true, "from": "2023 pót ZH" },
+            { "index": 3, "given": "C", "correct": false, "from": "2022 ZH" },
+            { "index": 4, "given": "-", "correct": false, "from": "2022 ZH" },
+            { "index": 5, "given": "B", "correct": false, "from": "2022 ZH" },
+            { "index": 6, "given": "C", "correct": false, "from": "2022 ZH" },
+            { "index": 7, "given": "A", "correct": false, "from": "2022 ZH" },
+            { "index": 8, "given": "B", "correct": false, "from": "2022 ZH" },
+            { "index": 9, "given": "C", "correct": false, "from": "2022 ZH" }
+          ]
+        },
+        {
+          "id": "actions-lock",
+          "type": "actions",
+          "prefilled": 3,
+          "options": { "lockSteps": 3 },
+          "prompt": "Tárba fagyasztással (behozás után 3 lapkérés): melyik keretbe tölti be a lapot a kernel?",
+          "moodle": [
+            { "index": 3, "given": "-", "correct": true, "from": "2023 pót ZH" },
+            { "index": 4, "given": "A", "correct": true, "from": "2023 pót ZH" },
+            { "index": 5, "given": "-", "correct": true, "from": "2023 pót ZH" },
+            { "index": 6, "given": "C", "correct": true, "from": "2023 pót ZH" },
+            { "index": 7, "given": "B", "correct": true, "from": "2023 pót ZH" },
+            { "index": 8, "given": "A", "correct": true, "from": "2023 pót ZH" },
+            { "index": 9, "given": "*", "correct": true, "from": "2023 pót ZH" },
+            { "index": 3, "given": "C", "correct": false, "from": "2022 ZH" },
+            { "index": 4, "given": "-", "correct": false, "from": "2022 ZH" },
+            { "index": 5, "given": "B", "correct": false, "from": "2022 ZH" },
+            { "index": 6, "given": "C", "correct": true, "from": "2022 ZH" },
+            { "index": 7, "given": "A", "correct": false, "from": "2022 ZH" },
+            { "index": 8, "given": "B", "correct": false, "from": "2022 ZH" },
+            { "index": 9, "given": "C", "correct": false, "from": "2022 ZH" }
+          ]
+        },
+        { "id": "faults", "type": "faults", "prompt": "Hány laphiba történik fagyasztás nélkül? (A ZH nem kérdezte.)" },
+        { "id": "faults-lock", "type": "faults", "options": { "lockSteps": 3 }, "prompt": "Hány laphiba történik tárba fagyasztással? (A „*” is laphiba; a ZH nem kérdezte.)" }
+      ],
+      "moodleStatus": "2023 pót ZH: helyes (9,00/9,00 pont); 2022 ZH: ugyanez a feladat, a beadott válaszból csak a fagyasztásos sor 7. hivatkozása (C) helyes",
+      "knownDiscrepancy": null,
+      "note": "Az „egybites LRU, egyenlőségnél FIFO” leírás eredménye minden Moodle-jellel a szokásos LRU-val egyezik, ezért a gyakorló a meglévő LRU-t használja."
+    },
+    {
+      "id": "2024-pzh-10",
+      "source": { "year": 2024, "exam": "pót ZH", "question": 10, "file": "anyagok/korabbi_zhk/2024/Pót zh/Feladatsor/opre_pzh_feladat_10-11.jpg" },
+      "otherSources": [{ "year": 2024, "exam": "pót ZH", "question": 10, "file": "anyagok/korabbi_zhk/2024/Pót zh/Feladatsor/10-11.jpg" }],
+      "title": "„Egybites” LRU, majd tárba fagyasztással",
+      "text": "Egy rendszerben 3 üres memóriakeret (A, B és C) van, és egy olyan „legrégebben nem használt” (LRU) lapcsere működik, amely csak egyetlen biten tárolja a használati gyakoriságot; egyforma gyakoriság esetén a FIFO algoritmus alapján dönt. Írja le, melyik keretbe tölti be a lapot a kernel! Jelölés: „-”: nem volt laphiba, „*”: a kérés nem szolgálható ki. Második rész: ugyanez tárba fagyasztással; a fagyasztás maximális időtartama behozás után 3 lapkérés, a lapbehozás lépése nem számít hivatkozásnak. Az első három betöltést (A, B, C) a feladat megadta.",
+      "algorithm": "lru",
+      "frames": 3,
+      "options": { "lockSteps": 0 },
+      "refs": [1, 2, 3, 3, 5, 2, 4, 3, 1, 2],
+      "questions": [
+        {
+          "id": "actions",
+          "type": "actions",
+          "prefilled": 3,
+          "prompt": "Melyik keretbe tölti be a lapot a kernel az egyes hivatkozásoknál?",
+          "moodle": [
+            { "index": 3, "given": "-", "correct": true },
+            { "index": 4, "given": "A", "correct": true },
+            { "index": 5, "given": "-", "correct": true }
+          ]
+        },
+        {
+          "id": "actions-lock",
+          "type": "actions",
+          "prefilled": 3,
+          "options": { "lockSteps": 3 },
+          "prompt": "Tárba fagyasztással (behozás után 3 lapkérés): melyik keretbe tölti be a lapot a kernel?",
+          "moodle": [
+            { "index": 3, "given": "-", "correct": true },
+            { "index": 4, "given": "A", "correct": true },
+            { "index": 5, "given": "-", "correct": true }
+          ]
+        },
+        { "id": "faults", "type": "faults", "prompt": "Hány laphiba történik fagyasztás nélkül? (A ZH nem kérdezte.)" },
+        { "id": "faults-lock", "type": "faults", "options": { "lockSteps": 3 }, "prompt": "Hány laphiba történik tárba fagyasztással? (A „*” is laphiba; a ZH nem kérdezte.)" }
+      ],
+      "moodleStatus": "Helyes (15,0/15,0 pont); a képen csak a 4–6. hivatkozás Moodle-mezője látszik",
+      "knownDiscrepancy": null,
+      "note": "A képernyőkép a 7. hivatkozás után le van vágva; az utolsó három hivatkozás (3 1 2) és a hozzájuk tartozó válasz (C A B C, ill. C B A *) kézírásos kiegészítés a képen, nem Moodle-adat. A megoldó ezzel a kézírással egyezik, de Moodle-bejegyzésként csak a 4–6. hely szerepel."
+    },
+    {
+      "id": "2025-zh-13",
+      "source": { "year": 2025, "exam": "ZH", "question": 13, "file": "anyagok/korabbi_zhk/2025/Feladatsor/2025-ZH-Feladatsor-6.png" },
+      "title": "„Egybites” LRU, keret + lap zsetonokkal",
+      "text": "Egy rendszerben 3 üres memóriakeret (A, B és C) van, és egy olyan „legrégebben nem használt” (LRU) lapcsere működik, amely csak egyetlen biten tárolja a használati gyakoriságot; egyforma gyakoriság esetén a FIFO algoritmus alapján dönt. Írja le, mit csinál a kernel az alábbi laphivatkozások esetén! Pl. az 1. lap betöltése az A keretbe => A1; „-”: nem volt laphiba. Az első három betöltést (A1, B2, C3) a feladat megadta.",
+      "algorithm": "lru",
+      "frames": 3,
+      "options": { "lockSteps": 0 },
+      "refs": [1, 2, 3, 1, 4, 2, 5, 1, 2, 3],
+      "questions": [
+        {
+          "id": "actions",
+          "type": "actions",
+          "prefilled": 3,
+          "withPage": true,
+          "prompt": "Mit csinál a kernel az egyes hivatkozásoknál? (keret + betöltött lap, vagy „-”)",
+          "moodle": [
+            { "index": 3, "given": "-", "correct": true },
+            { "index": 4, "given": "A4", "correct": false },
+            { "index": 5, "given": "-", "correct": false },
+            { "index": 6, "given": "B5", "correct": false },
+            { "index": 7, "given": "C1", "correct": false },
+            { "index": 8, "given": "A2", "correct": false },
+            { "index": 9, "given": "B3", "correct": false }
+          ]
+        },
+        { "id": "faults", "type": "faults", "prompt": "Hány laphiba történik összesen? (A ZH nem kérdezte.)" }
+      ],
+      "moodleStatus": "Részben helyes (1,0/7,0 pont, jól kiválasztott: 1)",
+      "knownDiscrepancy": null,
+      "note": null
+    },
+    {
+      "id": "2023-zh1-14",
+      "source": { "year": 2023, "exam": "ZH (máj. 8., 1. csoport)", "question": 14, "file": "anyagok/korabbi_zhk/2023/2023.05.08. 1 feladatok.png" },
+      "title": "Óra (clock) tárba fagyasztással",
+      "text": "Mutassa meg, hogy óra (clock) lapcsere algoritmus és tárba fagyasztás (page locking) használata esetén az alábbi laphivatkozások kiszolgálása hogyan történik! A kereteket betűkkel (A, B és C), a lapokat számokkal jelöljük. A tárba fagyasztás a behozás után maximum 5 lépésig tart. A lapbehozás lépése nem számít hivatkozásnak. Ha nincs szükség új keret lefoglalására: „-”; ha egy kérés nem szolgálható ki (mert minden lap fagyasztott): „*”, és a kérést nem kell megismételni. Az első három hivatkozás válaszát (AB-) a feladat megadta.",
+      "algorithm": "clock",
+      "frames": 3,
+      "options": { "lockSteps": 5, "loadSetsRefBit": false },
+      "refs": [2, 1, 1, 3, 4, 3, 5, 1, 2, 3, 4],
+      "questions": [
+        {
+          "id": "actions",
+          "type": "actions",
+          "prefilled": 3,
+          "format": "text",
+          "prompt": "A hivatkozásokra lefoglalt keretek azonosítói sorrendben (Moodle-ben egybeírva).",
+          "moodle": [{ "given": "AB-CB-AC**-", "correct": true }]
+        },
+        { "id": "faults", "type": "faults", "prompt": "Hány laphiba történik összesen? (A „*” is laphiba; a ZH nem kérdezte.)" }
+      ],
+      "moodleStatus": "Helyes (8,00/8,00 pont)",
+      "knownDiscrepancy": null,
+      "note": "A Moodle-ben a beadott szöveg a megadott „AB-” utáni rész (CB-AC**-); a Moodle-bejegyzés a teljes sort tartalmazza. Ez a feladat igazolja a ZH-szabályt: betöltéskor a használt bit 0, a fagyasztás az első találatnál felenged."
+    },
+    {
+      "id": "2023-zh2-14",
+      "source": { "year": 2023, "exam": "ZH (máj. 8., 2. csoport)", "question": 14, "file": "anyagok/korabbi_zhk/2023/ZH feladatok/2023.05.08._ZH_2.pdf" },
+      "otherSources": [{ "year": 2025, "exam": "pót ZH", "question": 7, "file": "anyagok/korabbi_zhk/2025/Feladatsor/Opre_PZH-Feladatsor_7.jpg" }],
+      "title": "Óra (clock) tárba fagyasztással",
+      "text": "Mutassa meg, hogy óra (clock) lapcsere algoritmus és tárba fagyasztás (page locking) használata esetén az alábbi laphivatkozások kiszolgálása hogyan történik! A kereteket betűkkel (A, B és C), a lapokat számokkal jelöljük. A tárba fagyasztás a behozás után maximum 5 lépésig tart. A lapbehozás lépése nem számít hivatkozásnak. Ha nincs szükség új keret lefoglalására: „-”; ha egy kérés nem szolgálható ki (mert minden lap fagyasztott): „*”, és a kérést nem kell megismételni. Az első három hivatkozás válaszát (ABC) a feladat megadta.",
+      "algorithm": "clock",
+      "frames": 3,
+      "options": { "lockSteps": 5, "loadSetsRefBit": false },
+      "refs": [1, 2, 3, 3, 3, 4, 1, 2, 3, 4, 2],
+      "questions": [
+        {
+          "id": "actions",
+          "type": "actions",
+          "prefilled": 3,
+          "format": "text",
+          "prompt": "A hivatkozásokra lefoglalt keretek azonosítói sorrendben (Moodle-ben egybeírva).",
+          "moodle": [{ "given": "ABC--ABC*--", "correct": false, "from": "2023 ZH" }]
+        },
+        { "id": "faults", "type": "faults", "prompt": "Hány laphiba történik összesen? (A „*” is laphiba; a ZH nem kérdezte.)" }
+      ],
+      "moodleStatus": "2023 ZH: hibás (beadott: --ABC*--); 2025 pót ZH 7.: hibás, a beadott válasz kitakarva. A helyes válasz egyik képen sem látható.",
+      "knownDiscrepancy": null,
+      "note": "A helyes válasz a képekből nem dönthető el; a megoldó eredményét a 2023 ZH 1. csoport (8/8 pont) azonos szabályú feladata igazolja. A 2025-ös kép sötét magyarázó doboza (--*---A-) nem Moodle-adat: a fix 5 lépéses fagyasztást feltételezi (a 6. hivatkozásnál minden lapot fagyasztottnak vesz), ami a 2023 ZH 1. csoportjának 5. hivatkozásánál hibás eredményt adna."
+    },
+    {
+      "id": "2020-zh-13",
+      "source": { "year": 2020, "exam": "ZH", "question": 13, "file": "anyagok/korabbi_zhk/2020/L1_feladatok.png" },
+      "title": "Óra (clock) lapcsere, keret + lap zsetonokkal",
+      "text": "Egy rendszerben „óra” (Clock) lapcsere működik, és 3 memóriakeret (A, B és C) van. Kezdetben minden keret üres. Írja le, mit csinál a szoftveres címleképezés az alábbi laphivatkozások esetén! Pl. az 1. lap betöltése az A keretbe => A1; „-”: nem volt laphiba.",
+      "algorithm": "clock",
+      "frames": 3,
+      "options": { "loadSetsRefBit": false },
+      "refs": [1, 2, 3, 4, 3, 2, 1, 2, 4],
+      "questions": [
+        {
+          "id": "actions",
+          "type": "actions",
+          "withPage": true,
+          "prompt": "Mit csinál a címleképezés az egyes hivatkozásoknál? (keret + betöltött lap, vagy „-”)",
+          "moodle": [
+            { "index": 0, "given": "A1", "correct": true },
+            { "index": 1, "given": "B2", "correct": true },
+            { "index": 2, "given": "C3", "correct": true },
+            { "index": 3, "given": "A4", "correct": true },
+            { "index": 4, "given": "-", "correct": true },
+            { "index": 5, "given": "-", "correct": true },
+            { "index": 6, "given": "B2", "correct": false },
+            { "index": 7, "given": "C2", "correct": false },
+            { "index": 8, "given": "-", "correct": false }
+          ]
+        },
+        { "id": "faults", "type": "faults", "prompt": "Hány laphiba történik összesen? (A ZH nem kérdezte.)" }
+      ],
+      "moodleStatus": "Részben helyes (jól kiválasztott: 6 a 9-ből); a képen nem látszik, melyik mező helyes, a megoldó szerint az első 6",
+      "knownDiscrepancy": null,
+      "note": "A ZH-konvenció szerint betöltéskor a használt bit 0. A mostani alapbeállítás (betöltéskor 1) a beadott válasszal 8 egyezést adna, a Moodle szerint 6 van, ezért a minta a ZH-konvenciót állítja be."
+    }
+  ],
   "deadlock": []
 }

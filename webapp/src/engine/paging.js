@@ -1,91 +1,150 @@
 // Lapcsere-algoritmusok megoldói.
 //
 // Bemenet:
-//   refs   – hivatkozási sorozat, számok tömbje, pl. [7,0,1,2,0,3,0,4,2,3]
-//   frames – keretek száma (egész)
+//   refs    – hivatkozási sorozat, számok tömbje, pl. [7,0,1,2,0,3,0,4,2,3]
+//   frames  – keretek száma (egész)
+//   options – (fifo, lru, clock) { lockSteps = 0, loadSetsRefBit = true }
+//     lockSteps: tárba fagyasztás. Az i. hivatkozásnál behozott lap az i+1..i+N. hivatkozásnál
+//       fagyasztott (nem lehet áldozat), de az első rá eső találatnál felenged. Ha minden keret
+//       fagyasztott, a kérés kiszolgálatlan ('*'): a memória és az óramutató nem változik,
+//       a rendszer a következő hivatkozásra lép. 0 = nincs fagyasztás.
+//     loadSetsRefBit: (óra) betöltéskor 1 lesz-e a használt bit. A ZH-konvenció: false
+//       (betöltéskor 0, csak a találat állítja 1-re).
+//   Options nélkül a mostani (fagyasztás nélküli) viselkedés.
 //
 // Kimenet:
-//   steps  – lépésenkénti állapot: { ref, fault, frames:[...], victim|null, note }
-//   faults – összes laphiba száma
-//   hits   – találatok száma
+//   steps    – lépésenkénti állapot: { ref, fault, frames:[...], victim|null, frameIndex|null,
+//              blocked, frozen:[bool keretenként, a lépés UTÁNI állapot] } (+ hand órában)
+//   faults   – összes laphiba száma (a kiszolgálatlan kérések is)
+//   unserved – kiszolgálatlan ('*') kérések száma
+//   hits     – találatok száma
 
 function emptyFrames(n) {
   return new Array(n).fill(null);
 }
 
+export const frameLetter = (i) => String.fromCharCode(65 + i);
+
+// Fagyasztás-nyilvántartás keretenként: mikor töltöttük be, használták-e azóta.
+function makeLocks(frameCount, lockSteps) {
+  const loadedAt = new Array(frameCount).fill(-Infinity);
+  const used = new Array(frameCount).fill(true);
+  // fagyasztott-e az f keret a j. hivatkozás kiszolgálásakor
+  const isFrozen = (f, j) => lockSteps > 0 && !used[f] && j <= loadedAt[f] + lockSteps;
+  return {
+    isFrozen,
+    load(f, i) {
+      loadedAt[f] = i;
+      used[f] = false;
+    },
+    hit(f) {
+      used[f] = true;
+    },
+    snapshot: (i) => Array.from({ length: frameCount }, (_, f) => isFrozen(f, i + 1)),
+  };
+}
+
+function finish(algorithm, refs, steps) {
+  const faults = steps.filter((s) => s.fault).length;
+  const unserved = steps.filter((s) => s.blocked).length;
+  return { algorithm, steps, faults, unserved, hits: refs.length - faults };
+}
+
 // ---- FIFO ----
-export function fifo(refs, frameCount) {
+export function fifo(refs, frameCount, options = {}) {
+  const { lockSteps = 0 } = options;
   const frames = emptyFrames(frameCount);
+  const locks = makeLocks(frameCount, lockSteps);
   const queue = []; // belépési sorrend (lapszámok)
   const steps = [];
-  let faults = 0;
-  for (const ref of refs) {
-    const inMem = frames.includes(ref);
+  refs.forEach((ref, i) => {
+    const idx = frames.indexOf(ref);
     let victim = null;
-    if (!inMem) {
-      faults += 1;
+    let frameIndex = null;
+    let blocked = false;
+    if (idx !== -1) {
+      locks.hit(idx);
+    } else {
       const free = frames.indexOf(null);
       if (free !== -1) {
-        frames[free] = ref;
+        frameIndex = free;
       } else {
-        victim = queue.shift();
-        const vi = frames.indexOf(victim);
-        frames[vi] = ref;
+        // a legrégebben betöltött, nem fagyasztott lap
+        const qi = queue.findIndex((p) => !locks.isFrozen(frames.indexOf(p), i));
+        if (qi === -1) {
+          blocked = true;
+        } else {
+          victim = queue.splice(qi, 1)[0];
+          frameIndex = frames.indexOf(victim);
+        }
       }
-      queue.push(ref);
+      if (!blocked) {
+        frames[frameIndex] = ref;
+        locks.load(frameIndex, i);
+        queue.push(ref);
+      }
     }
-    steps.push({ ref, fault: !inMem, frames: [...frames], victim });
-  }
-  return { algorithm: 'FIFO', steps, faults, hits: refs.length - faults };
+    steps.push({ ref, fault: idx === -1, frames: [...frames], victim, frameIndex, blocked, frozen: locks.snapshot(i) });
+  });
+  return finish('FIFO', refs, steps);
 }
 
 // ---- LRU: Least Recently Used ----
-export function lru(refs, frameCount) {
+export function lru(refs, frameCount, options = {}) {
+  const { lockSteps = 0 } = options;
   const frames = emptyFrames(frameCount);
+  const locks = makeLocks(frameCount, lockSteps);
   const lastUsed = new Map(); // lap -> utolsó használat indexe
   const steps = [];
-  let faults = 0;
   refs.forEach((ref, i) => {
-    const inMem = frames.includes(ref);
+    const idx = frames.indexOf(ref);
     let victim = null;
-    if (!inMem) {
-      faults += 1;
+    let frameIndex = null;
+    let blocked = false;
+    if (idx !== -1) {
+      locks.hit(idx);
+    } else {
       const free = frames.indexOf(null);
       if (free !== -1) {
-        frames[free] = ref;
+        frameIndex = free;
       } else {
-        // a legrégebben használt lap kiválasztása
+        // a legrégebben használt, nem fagyasztott lap kiválasztása
         let oldest = Infinity;
-        for (const p of frames) {
+        frames.forEach((p, f) => {
+          if (locks.isFrozen(f, i)) return;
           const u = lastUsed.get(p) ?? -1;
           if (u < oldest) {
             oldest = u;
             victim = p;
+            frameIndex = f;
           }
-        }
-        frames[frames.indexOf(victim)] = ref;
+        });
+        if (frameIndex === null) blocked = true;
+      }
+      if (!blocked) {
+        frames[frameIndex] = ref;
+        locks.load(frameIndex, i);
       }
     }
-    lastUsed.set(ref, i);
-    steps.push({ ref, fault: !inMem, frames: [...frames], victim });
+    if (!blocked) lastUsed.set(ref, i);
+    steps.push({ ref, fault: idx === -1, frames: [...frames], victim, frameIndex, blocked, frozen: locks.snapshot(i) });
   });
-  return { algorithm: 'LRU', steps, faults, hits: refs.length - faults };
+  return finish('LRU', refs, steps);
 }
 
 // ---- OPT: Optimális (Bélády) – a legtávolabb hivatkozott lapot dobja ----
 export function opt(refs, frameCount) {
   const frames = emptyFrames(frameCount);
   const steps = [];
-  let faults = 0;
   for (let i = 0; i < refs.length; i++) {
     const ref = refs[i];
     const inMem = frames.includes(ref);
     let victim = null;
+    let frameIndex = null;
     if (!inMem) {
-      faults += 1;
       const free = frames.indexOf(null);
       if (free !== -1) {
-        frames[free] = ref;
+        frameIndex = free;
       } else {
         // minden bent lévő laphoz megnézzük, mikor hivatkoznak rá legközelebb
         let farthest = -1;
@@ -101,57 +160,71 @@ export function opt(refs, frameCount) {
             victim = p;
           }
         }
-        frames[frames.indexOf(victim)] = ref;
+        frameIndex = frames.indexOf(victim);
       }
+      frames[frameIndex] = ref;
     }
-    steps.push({ ref, fault: !inMem, frames: [...frames], victim });
+    steps.push({ ref, fault: !inMem, frames: [...frames], victim, frameIndex, blocked: false, frozen: frames.map(() => false) });
   }
-  return { algorithm: 'OPT (optimális)', steps, faults, hits: refs.length - faults };
+  return finish('OPT (optimális)', refs, steps);
 }
 
 // ---- Second Chance / Clock (óra) ----
 // Körkörös lista + hivatkozás-bit. Áldozatkeresésnél a ref-bit=1 lapoknak
 // második esélyt adunk (ref-bit 0-ra, mutató tovább), a ref-bit=0 lapot dobjuk.
-export function clock(refs, frameCount) {
+// A fagyasztott keretet a mutató érintetlenül átugorja.
+export function clock(refs, frameCount, options = {}) {
+  const { lockSteps = 0, loadSetsRefBit = true } = options;
+  const loadBit = loadSetsRefBit ? 1 : 0;
   const frames = emptyFrames(frameCount);
   const refBit = emptyFrames(frameCount).map(() => 0);
+  const locks = makeLocks(frameCount, lockSteps);
   const steps = [];
   let hand = 0;
-  let faults = 0;
-  for (const ref of refs) {
+  refs.forEach((ref, i) => {
     const idx = frames.indexOf(ref);
     let victim = null;
+    let frameIndex = null;
+    let blocked = false;
     if (idx !== -1) {
       // találat -> hivatkozás-bit beállítása
       refBit[idx] = 1;
-      steps.push({ ref, fault: false, frames: [...frames], victim, hand });
-      continue;
-    }
-    faults += 1;
-    const free = frames.indexOf(null);
-    if (free !== -1) {
-      frames[free] = ref;
-      refBit[free] = 1;
-      hand = (free + 1) % frameCount;
+      locks.hit(idx);
     } else {
-      // óramutató: keress ref-bit=0 lapot, közben 1->0
-      while (refBit[hand] === 1) {
-        refBit[hand] = 0;
-        hand = (hand + 1) % frameCount;
+      const free = frames.indexOf(null);
+      if (free !== -1) {
+        frameIndex = free;
+      } else if (frames.every((_, f) => locks.isFrozen(f, i))) {
+        blocked = true;
+      } else {
+        // óramutató: keress nem fagyasztott, ref-bit=0 lapot, közben 1->0
+        while (locks.isFrozen(hand, i) || refBit[hand] === 1) {
+          if (!locks.isFrozen(hand, i)) refBit[hand] = 0;
+          hand = (hand + 1) % frameCount;
+        }
+        victim = frames[hand];
+        frameIndex = hand;
       }
-      victim = frames[hand];
-      frames[hand] = ref;
-      refBit[hand] = 1;
-      hand = (hand + 1) % frameCount;
+      if (!blocked) {
+        frames[frameIndex] = ref;
+        refBit[frameIndex] = loadBit;
+        locks.load(frameIndex, i);
+        hand = (frameIndex + 1) % frameCount;
+      }
     }
-    steps.push({ ref, fault: true, frames: [...frames], victim, hand });
-  }
-  return { algorithm: 'Óra (Second Chance)', steps, faults, hits: refs.length - faults };
+    steps.push({ ref, fault: idx === -1, frames: [...frames], victim, frameIndex, blocked, frozen: locks.snapshot(i), hand });
+  });
+  return finish('Óra (Second Chance)', refs, steps);
+}
+
+// Hivatkozásonkénti kód (a ZH „Betöltés:” sora): '-' nincs laphiba, keretbetű, '*' kiszolgálatlan.
+export function actionCodes(steps) {
+  return steps.map((s) => (s.blocked ? '*' : s.fault ? frameLetter(s.frameIndex) : '-'));
 }
 
 export const PAGERS = {
-  fifo: { label: 'FIFO', fn: fifo },
-  lru: { label: 'LRU', fn: lru },
-  opt: { label: 'OPT (optimális)', fn: opt },
-  clock: { label: 'Óra / Second Chance', fn: clock },
+  fifo: { label: 'FIFO', fn: fifo, supportsLock: true },
+  lru: { label: 'LRU', fn: lru, supportsLock: true },
+  opt: { label: 'OPT (optimális)', fn: opt, supportsLock: false },
+  clock: { label: 'Óra / Second Chance', fn: clock, supportsLock: true, hasRefBit: true },
 };

@@ -10,6 +10,7 @@
 // a válasz alakját a KINDS tábla adja.
 
 import { runScheduler, runSequence, eventResponse, levelAt } from './scheduling.js';
+import { PAGERS, actionCodes } from './paging.js';
 
 // Kérdéstípus -> a válasz alakja.
 //   sequence: tömb (elemenként hasonlítunk; `format: 'text'` esetén egybeírt szövegként, egy mezőben)
@@ -98,8 +99,37 @@ const schedulingAnswers = {
   },
 };
 
+// ---- Lapcsere ----
+// A minta: { algorithm, frames, options, refs }; a kérdés `options`-a felülírja a mintáét
+// (pl. a fagyasztásos második sorhoz). `withPage: true` kérdésnél a betöltés kódja a lap számát
+// is tartalmazza (Moodle-zseton, pl. 'A4').
+
+export function pagingOptions(sample, question) {
+  return { ...(sample.options || {}), ...(question?.options || {}) };
+}
+
+export function solvePaging(sample, question) {
+  const pager = PAGERS[sample.algorithm];
+  if (!pager) throw new Error(`Ismeretlen lapcsere-algoritmus: ${sample.algorithm}`);
+  return pager.fn(sample.refs.map(Number), Number(sample.frames), pagingOptions(sample, question));
+}
+
+const pagingResult = (sample, q, result) => (q.options ? solvePaging(sample, q) : result);
+
+const pagingAnswers = {
+  actions(sample, q, result) {
+    const r = pagingResult(sample, q, result);
+    const codes = actionCodes(r.steps);
+    return q.withPage ? codes.map((c, i) => (/^[A-Z]$/.test(c) ? `${c}${r.steps[i].ref}` : c)) : codes;
+  },
+  faults(sample, q, result) {
+    return pagingResult(sample, q, result).faults;
+  },
+};
+
 export const PRACTICES = {
   scheduling: { solve: solveScheduling, answer: schedulingAnswers },
+  paging: { solve: (sample) => solvePaging(sample), answer: pagingAnswers },
 };
 
 export function solveSample(practice, sample) {
@@ -131,6 +161,12 @@ export function defaultQuestions(practice, opts = {}) {
       ...orders,
       { id: 'waiting', type: 'metric', metric: 'waiting', prompt: 'Mennyi az egyes taszkok várakozási ideje?' },
       { id: 'avg-waiting', type: 'avgMetric', metric: 'waiting', prompt: 'Mennyi az átlagos várakozási idő?' },
+    ];
+  }
+  if (practice === 'paging') {
+    return [
+      { id: 'actions', type: 'actions', prompt: 'Melyik keretbe tölti be a lapot a kernel az egyes hivatkozásoknál?' },
+      { id: 'faults', type: 'faults', prompt: 'Hány laphiba történik összesen? (A kiszolgálatlan „*” kérés is laphiba.)' },
     ];
   }
   return [];
@@ -187,11 +223,16 @@ export function compareAnswer(question, expected, given) {
       const giv = Array.isArray(given) ? joinSeq(given) : given;
       return [{ key: 'all', expected: exp, given: giv, skipped: isBlank(giv), ok: !isBlank(giv) && norm(exp) === norm(giv) }];
     }
+    // `prefilled`: az első ennyi elemet a feladat megadta, nem kell kitölteni, nem pontozzuk.
+    const from = question.prefilled ?? 0;
     const exp = expected || [];
     const giv = Array.isArray(given) ? given : [];
-    if (giv.length === 0) return exp.map((e, i) => ({ key: i, expected: e, given: undefined, skipped: true, ok: false }));
     const n = Math.max(exp.length, giv.length);
-    return Array.from({ length: n }, (_, i) => ({
+    const keys = Array.from({ length: Math.max(n - from, 0) }, (_, k) => k + from);
+    if (keys.every((i) => isBlank(giv[i]))) {
+      return keys.map((i) => ({ key: i, expected: exp[i], given: undefined, skipped: true, ok: false }));
+    }
+    return keys.map((i) => ({
       key: i,
       expected: exp[i],
       given: giv[i],
