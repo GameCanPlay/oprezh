@@ -207,6 +207,45 @@ table { border-collapse: collapse; width: 100%; }
 .gantt-axis span { text-align: left; }
 .gantt-end { position: absolute; right: 0; }
 
+.gantt-label { overflow: hidden; white-space: nowrap; max-width: 100%; padding: 0 2px; }
+.gantt-cpu + .gantt-cpu { margin-top: 10px; }
+.gantt-cpu-label { font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 3px; }
+.table-scroll { overflow-x: auto; }
+
+/* Számolós gyakorlók: mód, minták, „Oldd meg magad” */
+.sample-picker select { max-width: 100%; }
+.sample-info { border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: 8px; padding: 12px 14px; margin: 10px 0 4px; }
+.sample-head { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.sample-text { margin: 8px 0; font-size: 14px; }
+.sample-info p.small { margin: 4px 0; }
+.sample-warn { color: var(--warn); }
+.level-config { margin-top: 0; }
+.practice { margin-top: 18px; display: flex; flex-direction: column; gap: 14px; }
+.question-block { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.question-prompt { font-weight: 600; margin-bottom: 10px; font-size: 15px; }
+.token-input { display: flex; flex-direction: column; gap: 8px; }
+.token-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.token-answer { min-height: 38px; padding: 6px; border: 1px dashed var(--line); border-radius: 8px; background: var(--bg); }
+.token { display: inline-block; border: 1px solid var(--line); border-radius: 6px; padding: 4px 9px; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; background: var(--panel); color: var(--ink); }
+.token.good { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); }
+.token.bad { border-color: var(--bad); background: var(--bad-bg); color: var(--bad); }
+.token-btn { cursor: pointer; background: var(--chip-bg); }
+.token-btn:hover { border-color: var(--brand); }
+.token-tool { padding: 4px 10px; }
+.field-line { margin-top: 8px; }
+.field-ok { color: var(--ok); font-weight: 700; }
+.field-bad { color: var(--bad); font-weight: 700; }
+.field-skip { color: var(--muted); font-size: 13px; font-style: italic; }
+.field-expected { font-weight: 600; }
+.field-grid { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+.field-cell { display: flex; align-items: center; gap: 6px; padding: 4px 6px; border-radius: 8px; border: 1px solid transparent; }
+.field-cell.is-ok { background: var(--ok-bg); border-color: var(--ok); }
+.field-cell.is-bad { background: var(--bad-bg); border-color: var(--bad); }
+.field-name { font-weight: 700; }
+.moodle-entries { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
+.moodle-entry { background: var(--bg); border-radius: 6px; padding: 1px 7px; }
+.moodle-entry.mismatch { background: var(--bad-bg); color: var(--bad); }
+
 /* Paging */
 .paging-summary { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
 .badge { background: var(--bg); border: 1px solid var(--line); border-radius: 20px; padding: 4px 12px; font-size: 13px; font-weight: 600; }
@@ -291,4 +330,8 @@ input[type='number'], input[type='text'], input[type='search'], select { backgro
   .content { padding: 16px 12px; }
   .panel { padding: 16px; }
   .quiz-bar { top: 0; }
+  .token { padding: 3px 7px; font-size: 13px; }
+  .field-grid { flex-direction: column; align-items: flex-start; }
+  .sample-picker, .sample-picker select { width: 100%; }
+  .task-table input[type='number'] { width: 60px; }
 }
