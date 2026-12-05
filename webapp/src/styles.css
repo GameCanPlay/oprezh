@@ -558,5 +558,8 @@ ol.fs-parts { list-style: decimal inside; }
   .okt-stepper-range { flex-wrap: wrap; }
   .okt-textarea { max-width: 100%; font-size: 16px; }
   .okt-lines { font-size: 14px; }
+  .okt-dl-table { font-size: 13px; }
+  .okt-dl-table th, .okt-dl-table td { padding: 4px 6px; }
+  .okt-dl-table th { white-space: normal; }
 }
 /* === Oktatófelület vége === */
