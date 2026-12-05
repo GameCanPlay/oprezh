@@ -69,9 +69,18 @@ nagyítás, keresés a szövegben).
 
 - `webapp/src/engine/`: a számítási feladatok megoldói, UI nélkül
   (`scheduling.js` ütemezés, `paging.js` lapcsere, `deadlock.js` holtpont).
+  Az `answers.js` a megoldó eredményéből kiszámítja egy kérdés helyes válaszát, és mezőnként
+  összeveti a felhasználó válaszával (ezt használja az „Oldd meg magad” mód és az ellenőrző szkript).
 - `webapp/src/components/`: a nézetek (kezdőlap, igaz-hamis teszt, ütemezés, lapcsere, holtpont,
-  tananyagok). A `Materials.jsx` a PDF-nézegető; csak megnyitáskor töltődik le.
+  tananyagok). A `Materials.jsx` a PDF-nézegető; csak megnyitáskor töltődik le. A
+  `PracticeShared.jsx` a három számolós gyakorló közös elemei (módváltó, mintaválasztó,
+  zsetonsor-bevitel, ellenőrzés eredménye).
 - `webapp/src/data/questions.json`: az igaz-hamis kérdésbank.
+- `webapp/src/data/samples.json`: a korábbi ZH-k számolós feladatai (ütemezés, lapcsere, holtpont)
+  mintafeladatként, forrással (év, ZH vagy pót ZH, kérdésszám) és a Moodle-képernyőképeken beadott
+  válaszokkal.
+- `webapp/scripts/check-solvers.mjs` (`npm run check:solvers`): ellenőrzi a megoldók
+  referenciaértékeit, és hogy minden mintafeladat Moodle-válasza egyezik a megoldó kimenetével.
 - `webapp/src/theme.js`: sötét/világos téma (a sötét az alapértelmezett).
 - `webapp/vite.config.js`: itt van beállítva, hogy a build a `../docs` mappába kerüljön, és hogy
   az oldal a `/oprezh/` útvonal alatt fusson.

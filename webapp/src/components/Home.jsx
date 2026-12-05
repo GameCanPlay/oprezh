@@ -10,19 +10,19 @@ const CARDS = [
   {
     key: 'scheduling',
     title: 'Ütemezés',
-    desc: 'FCFS, SJF, SRTF, Round-Robin, prioritásos. Gantt-diagram, várakozási és körülfordulási idő.',
+    desc: 'FCFS, SJF, SRTF, Round-Robin, prioritásos, többszintű, MFQ, 2 CPU. Gantt-diagram, időjellemzők; „oldd meg magad” mód és korábbi ZH-feladatok.',
     tag: 'számítás',
   },
   {
     key: 'paging',
     title: 'Lapcsere',
-    desc: 'FIFO, LRU, OPT és Óra (Second Chance). Hivatkozási sorozat lépésenként, laphibaszám.',
+    desc: 'FIFO, LRU, OPT és Óra (Second Chance), tárba fagyasztással. Lépésenkénti tábla, laphibaszám; „oldd meg magad” mód és korábbi ZH-feladatok.',
     tag: 'számítás',
   },
   {
     key: 'deadlock',
     title: 'Holtpont',
-    desc: 'Erőforrás-allokációs gráf lépésenkénti szimulációja, körkörös várakozás detektálása.',
+    desc: 'Erőforrás-allokációs gráf lépésenkénti szimulációja, körkörös várakozás detektálása; „oldd meg magad” mód és korábbi ZH-feladatok.',
     tag: 'számítás',
   },
   {
