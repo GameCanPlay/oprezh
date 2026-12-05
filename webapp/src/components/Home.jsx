@@ -8,6 +8,12 @@ const CARDS = [
     tag: '1. rész',
   },
   {
+    key: 'questions',
+    title: 'Kérdésbank',
+    desc: 'Az összes igaz-hamis kérdés egy listában, a válasszal. Kereshető, szűrhető, a válaszok elrejthetők.',
+    tag: '1. rész',
+  },
+  {
     key: 'scheduling',
     title: 'Ütemezés',
     desc: 'FCFS, SJF, SRTF, Round-Robin, prioritásos, többszintű, MFQ, 2 CPU. Gantt-diagram, időjellemzők; „oldd meg magad” mód és korábbi ZH-feladatok.',
