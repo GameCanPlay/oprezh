@@ -187,6 +187,26 @@
     [
       "A Legrövidebb löketidejűt előre (SJF) ütemező esetén a futásra késszé vált taszk beillesztésének művelete O(1) konstans komplexitású.",
       "SJF esetén az FK-vá vált taszk beillesztésének művelete O(I) konstans komplexitású."
+    ],
+    [
+      "A modern mikrokernelek (pl. L4) nagyon lassú üzenetalapú kommunikációval működnek.",
+      "A modern mikrokernelek (pl. L4) fő gyengesége a lassú üzenetalapú kommunikáció."
+    ],
+    [
+      "A kernel jellemzően akkor szabadít fel egy használatban levő fizikai memóriakeretet, amikor arra egy új igény teljesítése miatt (az éppen futó taszk számára) szüksége van.",
+      "A kernel jellemzően akkor szabadít fel egy használatban lévő fizikai memóriakeretet, amikor arra egy új igény teljesítése miatt (az éppen futó taszk) számára szükség van."
+    ],
+    [
+      "Előfordulhat, hogy különböző taszkokhoz tartozó, eltérő virtuális memóriacímek ugyanarra a fizikai címre képződnek le.",
+      "Előfordulhat, hogy különböző taszkokhoz tartozó, eltérő virtuális memóriacímek ugyanarra a fizikai címre képeződnek le."
+    ],
+    [
+      "A mikrokernelek hibaizolációja jobb a monolitikus kerneleknél.",
+      "A mikrokernel(-es rendszerek) hibaizolációja jobb a monolitikus kerneleknél."
+    ],
+    [
+      "A malloc() rendszerhívás kiadása nem jelenti azt, hogy a kernel memóriakezelője azonnal allokál akár csak egyetlen további keretet is a taszk számára.",
+      "A malloc() rendszerhívás kiadása nem jelenti azt, hogy a kernel memóriakezelője azonnal foglal egy további keretet a taszk számára."
     ]
   ],
   "different": [
