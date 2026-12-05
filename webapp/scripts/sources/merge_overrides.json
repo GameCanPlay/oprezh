@@ -179,6 +179,14 @@
     [
       "A PRAM (pipelined RAM) modell nem biztosít kölcsönös kizárást a közösen használt memóriaterületre.",
       "A PRAM modell nem biztosít kölcsönös kizárást a közösen használt memóriaterületre."
+    ],
+    [
+      "Az SRTF preemptív.",
+      "A legrövidebb hátralévő löketidejű (SRTF) ütemező preemptív."
+    ],
+    [
+      "A Legrövidebb löketidejűt előre (SJF) ütemező esetén a futásra késszé vált taszk beillesztésének művelete O(1) konstans komplexitású.",
+      "SJF esetén az FK-vá vált taszk beillesztésének művelete O(I) konstans komplexitású."
     ]
   ],
   "different": [

@@ -425,7 +425,7 @@
     "topicLabel": "Memóriakezelés",
     "statement": "A CPU nem tudja végrehajtani a programok cserehelyen (swap) levő utasításait.",
     "answer": true,
-    "explanation": "^",
+    "explanation": "Igaz: a cserehelyen lévő lapok a háttértáron vannak; a CPU csak a fizikai memóriából tud utasítást lehívni, ezért a lapot előbb laphiba-kezeléssel be kell tölteni a memóriába.",
     "source": "Opre I-H 2025 (indoklásokkal); 2025 beugró (2025.12.18. képernyőkép); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
@@ -1658,7 +1658,7 @@
     "topicLabel": "Ütemezés",
     "statement": "A körforgó ütemezés nem kooperatív, és elkerüli a kiéheztetést.",
     "answer": true,
-    "explanation": "^",
+    "explanation": "Igaz: a körforgó (RR) ütemező preemptív, az időszelet lejártakor elveszi a CPU-t, és mivel minden taszk sorra kerül, nincs kiéheztetés.",
     "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
@@ -1728,7 +1728,7 @@
     "topicLabel": "Ütemezés",
     "statement": "A körülfordulási idő egyenlő a várakozási és a futási idők összegével.",
     "answer": true,
-    "explanation": "^",
+    "explanation": "Igaz: a körülfordulási idő a taszk érkezésétől a befejezéséig tart, ez a futással és a várakozással töltött idők összege.",
     "source": "Opre I-H 2025 (indoklásokkal); 2020 ZH; Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
@@ -2040,7 +2040,7 @@
     "topicLabel": "Memóriakezelés",
     "statement": "A laphiba kezelése általában taszkok közötti átütemezéssel is jár.",
     "answer": true,
-    "explanation": "^",
+    "explanation": "Igaz: a hiányzó lap háttértárról való betöltése lassú, ezért a taszk várakozó állapotba kerül, és az ütemező közben egy másik taszkot futtat.",
     "source": "Opre I-H 2025 (indoklásokkal)",
     "sources": [
       {
@@ -3448,7 +3448,7 @@
     "topicLabel": "Felépítés és alapműködés",
     "statement": "A memóriakezelés során fellépő védelmi hiba hardver megszakítást okoz.",
     "answer": true,
-    "explanation": "A MMU észleli -> jelzi a processzornak -> hardver megszakítást vált ki X",
+    "explanation": "A MMU észleli -> jelzi a processzornak -> hardver megszakítást vált ki",
     "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
@@ -3560,7 +3560,7 @@
     "topicLabel": "Memóriakezelés",
     "statement": "A modern mikrokernelek (pl. L4) fő gyengesége a lassú üzenetalapú kommunikáció.",
     "answer": false,
-    "explanation": "A modern mikrokernelek már sokkal gyorsabbak X",
+    "explanation": "A modern mikrokernelek már sokkal gyorsabbak",
     "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
@@ -3716,7 +3716,7 @@
     "topicLabel": "Memóriakezelés",
     "statement": "A POSIX ACL egy szerepalapú hozzáférés-szabályozási rendszer.",
     "answer": false,
-    "explanation": "A POSIX ACL direkt a felhasználóknak ad jogosultságot, nem szerepeknek X",
+    "explanation": "A POSIX ACL direkt a felhasználóknak ad jogosultságot, nem szerepeknek",
     "source": "Opre I-H 2025 (indoklásokkal); 2025 ZH",
     "sources": [
       {
@@ -3837,7 +3837,7 @@
     "topicLabel": "Szinkronizáció",
     "statement": "A PRAM modell nem biztosít kölcsönös kizárást a közösen használt memóriaterületre.",
     "answer": true,
-    "explanation": "Közös memóriát használnak de ÜTKÖZHETNEK is X",
+    "explanation": "Közös memóriát használnak de ÜTKÖZHETNEK is",
     "source": "Opre I-H 2025 (indoklásokkal); 2025 beugró (2025.12.18. képernyőkép); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
@@ -4030,7 +4030,7 @@
     "topicLabel": "Fájl- és tárolórendszerek",
     "statement": "A RAID5 egy kijelölt paritástárolót (partíciót, diszket) használ a redundáns tárolás céljára.",
     "answer": false,
-    "explanation": "Nem, elosztva tárolja a paritásbiteket ^ opre után így fogunk eldőlni",
+    "explanation": "Hamis: a RAID5 nem kijelölt paritásdiszket használ, hanem a paritásblokkokat elosztva tárolja az összes diszken (kijelölt paritásdiszke a RAID4-nek van).",
     "source": "Opre I-H 2025 (indoklásokkal)",
     "sources": [
       {
@@ -4177,7 +4177,7 @@
     "topicLabel": "Fájl- és tárolórendszerek",
     "statement": "A rendszerkönyvtárak olyan eljárásokat tartalmaznak, amelyek sokféle feladatban előfordulnak, így nem kell minden programban külön-külön megvalósítanunk azokat, hanem támaszkodhatunk egy közös implementációra.",
     "answer": true,
-    "explanation": "^",
+    "explanation": "Igaz: a rendszerkönyvtárak (pl. libc) gyakran használt, általános eljárásokat adnak, amelyeket a programok újraírás helyett közösen használnak.",
     "source": "Opre I-H 2025 (indoklásokkal); 2024 ZH (19:05–19:15 turnus)",
     "sources": [
       {
@@ -4454,7 +4454,7 @@
     "topicLabel": "Feladatkezelés",
     "statement": "A szál a taszk egy olyan megvalósítása, amely önálló memóriaterülettel rendelkezik.",
     "answer": false,
-    "explanation": "Folyamaton belüli szálaknak közös memóriaterülete van X",
+    "explanation": "Folyamaton belüli szálaknak közös memóriaterülete van",
     "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
@@ -4638,7 +4638,7 @@
     "topicLabel": "Feladatkezelés",
     "statement": "A szál egy szekvenciális működésű taszk, amely egy folyamaton belül más szálakkal közös virtuális memóriát használ, de saját verme van.",
     "answer": true,
-    "explanation": "^ X",
+    "explanation": "Igaz: a szál a folyamaton belül fut, a folyamat virtuális címterén (kód, adat, halom) a többi szállal osztozik, de saját verme és regiszterkészlete van.",
     "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
@@ -4929,7 +4929,7 @@
     "topicLabel": "Feladatkezelés",
     "statement": "A taszkok adminisztratív adatait védelmi okokból mindig a kernel címterében tároljuk.",
     "answer": false,
-    "explanation": "Nem feltétlen csak itt ^^ X",
+    "explanation": "Hamis: az adminisztratív adatok egy része a kernel címterében van, más része a folyamat saját címterében, így nem mindig csak a kernelben tároljuk őket.",
     "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
@@ -5481,7 +5481,7 @@
     "topicLabel": "Memóriakezelés",
     "statement": "A UNIX jelzések a kommunikáció leggyorsabb formái közé tartoznak nagyon alacsony késleltetésük miatt.",
     "answer": false,
-    "explanation": "LASSÚÚÚÚÚ, kétfázisú, kontextusváltást is előidézhet.... X",
+    "explanation": "LASSÚÚÚÚÚ, kétfázisú, kontextusváltást is előidézhet....",
     "source": "Opre I-H 2025 (indoklásokkal); 2024 ZH (12.05.); 2024 pluszpontos teszt (Kommunikáció és szinkronizáció); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
@@ -5532,7 +5532,7 @@
     "topicLabel": "Bevezetés",
     "statement": "A Unix operációs rendszer első változata az AT&T Bell Lab kommerciális termékeként jelent meg, amelyet számos cég és egyetem vásárolt meg.",
     "answer": false,
-    "explanation": "nem kommerciális termék volt, hanem kutatási célú X",
+    "explanation": "nem kommerciális termék volt, hanem kutatási célú",
     "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
@@ -5602,7 +5602,7 @@
     "topicLabel": "Kommunikáció",
     "statement": "A Unix-programokban mindenféle jelzésre szabadon beállíthatunk jelzéskezelő eljárásokat.",
     "answer": false,
-    "explanation": "nem mindre: SIGKILL, SIGSTOP jelekre nem lehet X",
+    "explanation": "nem mindre: SIGKILL, SIGSTOP jelekre nem lehet",
     "source": "Opre I-H 2025 (indoklásokkal)",
     "sources": [
       {
@@ -5623,7 +5623,7 @@
     "topicLabel": "Ütemezés",
     "statement": "A válaszidő azt fejezi ki, hogy a felhasználónak mennyit kellett várnia egy program első válaszára (kimenetére) annak elindításától számítva.",
     "answer": false,
-    "explanation": "meddig kell várnia amíg a feladat először CPU-t kap, nem kell kimenetnek lennie X",
+    "explanation": "meddig kell várnia amíg a feladat először CPU-t kap, nem kell kimenetnek lennie",
     "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
@@ -5693,7 +5693,7 @@
     "topicLabel": "Felépítés és alapműködés",
     "statement": "A valósidejű rendszer helyes működés esetén mindig egy adott időkorláton belül válaszol az eseményekre.",
     "answer": false,
-    "explanation": "Hard real time esetén igen, soft real time esetén csak törekedik rá X",
+    "explanation": "Hard real time esetén igen, soft real time esetén csak törekedik rá",
     "source": "Opre I-H 2025 (indoklásokkal); 2020 ZH; Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
@@ -5772,7 +5772,7 @@
     "topicLabel": "Feladatkezelés",
     "statement": "A várakozási idő a taszk várakozó állapotban eltöltött összes ideje.",
     "answer": false,
-    "explanation": "^^",
+    "explanation": "Hamis: a várakozási idő a taszk minden olyan ideje, amikor nem fut, vagyis a futásra kész és a várakozó állapotban töltött idő együtt, nem csak a várakozó állapotban töltött.",
     "source": "Opre I-H 2025 (indoklásokkal); 2022 ZH; 2023 ZH (05.08.); 2025 PZH; Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
@@ -6308,7 +6308,7 @@
     "topicLabel": "Feladatkezelés",
     "statement": "A zombi állapot célja megvárni, hogy a szülő folyamat nyugtázza a gyerek leállását.",
     "answer": true,
-    "explanation": "egy Unix folyamat állapot, ami akkor lép fel, amikor egy gyermekfolyamat befejezte a futását, de a szülő folyamat még nem olvasta ki a kilépési státuszát. X",
+    "explanation": "egy Unix folyamat állapot, ami akkor lép fel, amikor egy gyermekfolyamat befejezte a futását, de a szülő folyamat még nem olvasta ki a kilépési státuszát.",
     "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
@@ -6408,7 +6408,7 @@
     "topicLabel": "Memóriakezelés",
     "statement": "Aszinkron üzenetváltásos kommunikáció során a küldés művelet befejezése megelőzi fogadás művelet elindítását.",
     "answer": false,
-    "explanation": "a fogadás elindítása triggereli a küldést X",
+    "explanation": "a fogadás elindítása triggereli a küldést",
     "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
@@ -6485,7 +6485,7 @@
     "topicLabel": "Memóriakezelés",
     "statement": "Az “újabb esély” lapcsere algoritmus sosem szabadít fel egy lapot első alkalommal, csak másodjára.",
     "answer": false,
-    "explanation": "első hivatkozásnál lekerül a csillag X",
+    "explanation": "első hivatkozásnál lekerül a csillag",
     "source": "Opre I-H 2025 (indoklásokkal); 2024 ZH (12.05.)",
     "sources": [
       {
@@ -6627,7 +6627,7 @@
     "topicLabel": "Fájl- és tárolórendszerek",
     "statement": "Az első szintű (RAM, MBR) betöltő már ismeri a fájlrendszerek felépítését, hiszen onnan tölti be a második szintű betöltőt.",
     "answer": false,
-    "explanation": "csak a háttértár felépítését ismeri, a partíciókat. X",
+    "explanation": "csak a háttértár felépítését ismeri, a partíciókat.",
     "source": "Opre I-H 2025 (indoklásokkal)",
     "sources": [
       {
@@ -6753,7 +6753,7 @@
     "topicLabel": "Bevezetés",
     "statement": "Az időosztásos operációs rendszer alkalmazása csökkenti a rendszer válaszidejét a klasszikus multiprogramozott rendszerekhez képest.",
     "answer": true,
-    "explanation": "RR miatt előbb kap minden cpu-t X",
+    "explanation": "RR miatt előbb kap minden cpu-t",
     "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
@@ -7198,7 +7198,7 @@
     "topicLabel": "Felépítés és alapműködés",
     "statement": "Az OS kernelek minden része/eljárása védett módban van.",
     "answer": false,
-    "explanation": "a felhasználói könyvtárak és előkészítő kódok például felhasználói módban futnak. X",
+    "explanation": "a felhasználói könyvtárak és előkészítő kódok például felhasználói módban futnak.",
     "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
@@ -7233,7 +7233,7 @@
     "topicLabel": "Felépítés és alapműködés",
     "statement": "Az OS X XNU kernel egy hibrid kernel.",
     "answer": true,
-    "explanation": "Mach mikrokernel + BSD Unix hibrid kernel (az Apple kernele) X",
+    "explanation": "Mach mikrokernel + BSD Unix hibrid kernel (az Apple kernele)",
     "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
@@ -7441,7 +7441,7 @@
     "topicLabel": "Ütemezés",
     "statement": "Az SRTF végrehajthat F->FK állapotátmenetet egy taszkon, míg például az FCFS nem. F->V állapotátmenetet egyetlen ütemező sem hajt végre taszkon.",
     "answer": true,
-    "explanation": "ha valamelyik taszk kilök egy másikat a CPU-ból, vagy lemond a CPU idejéről akkor futásra kész állapotba kerül. FCFS-ben végigfut a taszk. Várakozó állapotban akkor lesz taszk, ha I/O műveletre vár X",
+    "explanation": "ha valamelyik taszk kilök egy másikat a CPU-ból, vagy lemond a CPU idejéről akkor futásra kész állapotba kerül. FCFS-ben végigfut a taszk. Várakozó állapotban akkor lesz taszk, ha I/O műveletre vár",
     "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
@@ -7567,7 +7567,7 @@
     "topicLabel": "Ütemezés",
     "statement": "Az ütemező átbocsájtó képessége a taszkok által időegység alatt átvitt adatok mennyisége.",
     "answer": false,
-    "explanation": "a befejezett taszkok száma egységnyi idő alatt X",
+    "explanation": "a befejezett taszkok száma egységnyi idő alatt",
     "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
@@ -7602,7 +7602,7 @@
     "topicLabel": "Ütemezés",
     "statement": "Az ütemező átbocsájtó képessége az egységnyi időszelet alatt átütemezett taszkok száma.",
     "answer": false,
-    "explanation": "^^ X",
+    "explanation": "Hamis: az átbocsátó képesség az egységnyi idő alatt befejezett (elvégzett) taszkok száma, nem az átütemezett taszkoké.",
     "source": "Opre I-H 2025 (indoklásokkal); 2025 PZH; Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
@@ -7755,7 +7755,7 @@
     "topicLabel": "Bevezetés",
     "statement": "Egy általános célú operációs rendszerben jellemzően 1-2 kontextusváltás történik másodpercenként.",
     "answer": false,
-    "explanation": "több (1000/10.000) X",
+    "explanation": "több (1000/10.000)",
     "source": "Opre I-H 2025 (indoklásokkal); 2023 ZH (05.08.); 2024 PZH; Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
@@ -7932,7 +7932,7 @@
     "topicLabel": "Memóriakezelés",
     "statement": "Egy írásvédett lap írásakor keletkezett megszakítás minden esetben az alkalmazás hibás működésének a következménye.",
     "answer": false,
-    "explanation": "COW - a lapok írásvédettek és megszakítást generál ha írni próbálunk, de ez nem az alkalmazás hibás működése X",
+    "explanation": "COW - a lapok írásvédettek és megszakítást generál ha írni próbálunk, de ez nem az alkalmazás hibás működése",
     "source": "Opre I-H 2025 (indoklásokkal); FEHER tesztfeladatok (2020–2024); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
@@ -8130,7 +8130,7 @@
     "topicLabel": "Felépítés és alapműködés",
     "statement": "Egy operációs rendszer nem lehet egyszerre monolitikus és moduláris felépítésű.",
     "answer": false,
-    "explanation": "linux kernel is ilyen X",
+    "explanation": "linux kernel is ilyen",
     "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
@@ -8216,7 +8216,7 @@
     "topicLabel": "Feladatkezelés",
     "statement": "Egy párhuzamos végrehajtást (több konkurens taszk együttműködését) igénylő feladat egyetlen folyamaton belül is megvalósítható.",
     "answer": true,
-    "explanation": "több szál vagy szinkronizáció X",
+    "explanation": "több szál vagy szinkronizáció",
     "source": "Opre I-H 2025 (indoklásokkal); 2024 ZH (19:05–19:15 turnus)",
     "sources": [
       {
@@ -8353,7 +8353,7 @@
     "topicLabel": "Ütemezés",
     "statement": "Egy statikus többszintű ütemező kimeneti szintválasztó algoritmusa lehet körforgó (RR) ütemező, ha azt az adott alkalmazási környezet megkívánja.",
     "answer": true,
-    "explanation": "kimeneti szintválasztó: szinten belül a taszkok sorrendjét választja ki FCFS, RR, SJF X",
+    "explanation": "kimeneti szintválasztó: szinten belül a taszkok sorrendjét választja ki FCFS, RR, SJF",
     "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
@@ -8478,7 +8478,7 @@
     "topicLabel": "Feladatkezelés",
     "statement": "Egy taszk futó állapotból futásra kész állapotba kooperatív ütemező esetén is átkerülhet.",
     "answer": true,
-    "explanation": "^^",
+    "explanation": "Igaz: kooperatív ütemezésnél a taszk önként lemondhat a CPU-ról (pl. yield()), ekkor futó állapotból futásra kész állapotba kerül.",
     "source": "Opre I-H 2025 (indoklásokkal); 2024 ZH (19:45-ös turnus); 2025 beugró (2025.12.18. képernyőkép)",
     "sources": [
       {
@@ -8791,7 +8791,7 @@
     "topicLabel": "Felépítés és alapműködés",
     "statement": "Ha egy felhasználói program éppen rendszerhívást hajt végre, a CPU-utasításkészlete akkor is korlátozott marad, hogy ne okozzon gondot a kernelben.",
     "answer": false,
-    "explanation": "a CPU átvált védett (kernel) módba X",
+    "explanation": "a CPU átvált védett (kernel) módba",
     "source": "Opre I-H 2025 (indoklásokkal); 2022 ZH; Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
@@ -9224,7 +9224,7 @@
     "topicLabel": "Feladatkezelés",
     "statement": "Két folyamat azonos virtuális címen általában eltérő adatot lát, de lehetnek olyan virtuális címeik, amelyeken azonos programkód található.",
     "answer": true,
-    "explanation": "^^ X",
+    "explanation": "Igaz: a folyamatok virtuális címterei függetlenek, így ugyanaz a cím általában más fizikai lapra mutat; a megosztott programkód lapjai viszont több folyamatban ugyanarra a fizikai keretre képeződhetnek le.",
     "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
@@ -9408,7 +9408,7 @@
     "topicLabel": "Feladatkezelés",
     "statement": "Különálló folyamatokban található szálak is kommunikálhatnak egymással PRAM modell szerint az OS szolgáltatásait felhasználva.",
     "answer": true,
-    "explanation": "ha az OS biztosít osztott memóriaterületet X",
+    "explanation": "ha az OS biztosít osztott memóriaterületet",
     "source": "Opre I-H 2025 (indoklásokkal); 2024 ZH (19:45-ös turnus); 2024 pluszpontos teszt (Kommunikáció és szinkronizáció)",
     "sources": [
       {
@@ -9445,7 +9445,7 @@
     "topicLabel": "Egyéb",
     "statement": "Lehetséges várakozásmentes I/O műveletek alkalmazása a programjainkban.",
     "answer": true,
-    "explanation": "A várakozásmentes I/O lehetséges, mert az OS támogatja a nem blokkoló vagy aszinkron I/O műveleteket, így a programok folytathatják a végrehajtást I/O alatt is. X",
+    "explanation": "A várakozásmentes I/O lehetséges, mert az OS támogatja a nem blokkoló vagy aszinkron I/O műveleteket, így a programok folytathatják a végrehajtást I/O alatt is.",
     "source": "Opre I-H 2025 (indoklásokkal); 2025 PZH",
     "sources": [
       {
@@ -9566,7 +9566,7 @@
     "topicLabel": "Ütemezés",
     "statement": "Nem preemptív ütemező esetén egy taszk kizárólag önszántából veszítheti el a CPU-t.",
     "answer": false,
-    "explanation": "csak önszántából -> kooperatív X",
+    "explanation": "csak önszántából -> kooperatív",
     "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
@@ -9645,7 +9645,7 @@
     "topicLabel": "Szinkronizáció",
     "statement": "Olyan rendszerben is szükség lehet szinkronizációra, ahol nem alakulhat ki versenyhelyzet.",
     "answer": true,
-    "explanation": "a szinkronizáció sorrendiség, erőforrás-kezelés vagy kommunikációs szabályok betartását biztosítja. X",
+    "explanation": "a szinkronizáció sorrendiség, erőforrás-kezelés vagy kommunikációs szabályok betartását biztosítja.",
     "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
@@ -9680,7 +9680,7 @@
     "topicLabel": "Szinkronizáció",
     "statement": "Olyan rendszerben, ahol nem alakulhat ki versenyhelyzet, nincs szükség szinkronizációra.",
     "answer": false,
-    "explanation": "^^",
+    "explanation": "Hamis: a szinkronizáció nem csak a kölcsönös kizárást szolgálja, hanem a sorrendiséget (precedencia) és az együttműködést (randevú) is, ezekre versenyhelyzet nélkül is szükség lehet.",
     "source": "Opre I-H 2025 (indoklásokkal); 2024 ZH (19:45-ös turnus); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
@@ -9899,8 +9899,8 @@
     "topicLabel": "Ütemezés",
     "statement": "SJF esetén az FK-vá vált taszk beillesztésének művelete O(I) konstans komplexitású.",
     "answer": false,
-    "explanation": "^",
-    "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
+    "explanation": "Hamis: az SJF a futásra kész taszkokat löketidő szerint rendezve tartja, ezért az új taszkot a helyére kell beszúrni, ami O(N); az O(1) beillesztés az FCFS-re jellemző.",
+    "source": "Opre I-H 2025 (indoklásokkal); 2024 PZH; Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
         "label": "Opre I-H 2025 (indoklásokkal)",
@@ -9908,6 +9908,13 @@
         "kind": "gyujtemeny",
         "year": null,
         "file": "Opre I-H 2025 indoklásokkal.pdf"
+      },
+      {
+        "label": "2024 PZH",
+        "exam": "2024 PZH",
+        "kind": "pzh",
+        "year": 2024,
+        "file": "2024/Pót zh/Beugró/opre_pzh_9-12.jpg"
       },
       {
         "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
@@ -9924,8 +9931,10 @@
         "file": "Opre_ZH_Igaz-Hamis.pdf"
       }
     ],
-    "exams": [],
-    "zhCount": 0
+    "exams": [
+      "2024 PZH"
+    ],
+    "zhCount": 1
   },
   {
     "id": "ih-275",
@@ -10034,7 +10043,7 @@
     "topicLabel": "Feladatkezelés",
     "statement": "Taszkok adminisztratív adatai a kernel és a taszkok címterében is elhelyezhetők.",
     "answer": true,
-    "explanation": "egy része itt, egy része ott X",
+    "explanation": "egy része itt, egy része ott",
     "source": "Opre I-H 2025 (indoklásokkal); Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
@@ -10671,29 +10680,6 @@
   {
     "id": "ih-301",
     "type": "truefalse",
-    "topic": "utemezes",
-    "topicLabel": "Ütemezés",
-    "statement": "A Legrövidebb löketidejűt előre (SJF) ütemező esetén a futásra késszé vált taszk beillesztésének művelete O(1) konstans komplexitású.",
-    "answer": false,
-    "explanation": "Hamis: az SJF a futásra kész taszkokat löketidő szerint rendezve tartja, ezért az új taszkot a helyére kell beszúrni, ami O(N); az O(1) beillesztés az FCFS-re jellemző.",
-    "source": "2024 PZH",
-    "sources": [
-      {
-        "label": "2024 PZH",
-        "exam": "2024 PZH",
-        "kind": "pzh",
-        "year": 2024,
-        "file": "2024/Pót zh/Beugró/opre_pzh_9-12.jpg"
-      }
-    ],
-    "exams": [
-      "2024 PZH"
-    ],
-    "zhCount": 1
-  },
-  {
-    "id": "ih-302",
-    "type": "truefalse",
     "topic": "memoria",
     "topicLabel": "Memóriakezelés",
     "statement": "Az \"újabb esély\" lapcsere-algoritmus a lapok használatát is figyelembe veszi.",
@@ -10715,7 +10701,7 @@
     "zhCount": 1
   },
   {
-    "id": "ih-303",
+    "id": "ih-302",
     "type": "truefalse",
     "topic": "bevezetes",
     "topicLabel": "Bevezetés",
@@ -10738,7 +10724,7 @@
     "zhCount": 1
   },
   {
-    "id": "ih-304",
+    "id": "ih-303",
     "type": "truefalse",
     "topic": "utemezes",
     "topicLabel": "Ütemezés",
@@ -10761,7 +10747,7 @@
     "zhCount": 1
   },
   {
-    "id": "ih-305",
+    "id": "ih-304",
     "type": "truefalse",
     "topic": "kommunikacio",
     "topicLabel": "Kommunikáció",
@@ -10785,7 +10771,7 @@
     "uncertain": true
   },
   {
-    "id": "ih-306",
+    "id": "ih-305",
     "type": "truefalse",
     "topic": "fajlrendszer",
     "topicLabel": "Fájl- és tárolórendszerek",
@@ -10809,7 +10795,7 @@
     "uncertain": true
   },
   {
-    "id": "ih-307",
+    "id": "ih-306",
     "type": "truefalse",
     "topic": "bevezetes",
     "topicLabel": "Bevezetés",
@@ -10830,7 +10816,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-308",
+    "id": "ih-307",
     "type": "truefalse",
     "topic": "egyeb",
     "topicLabel": "Egyéb",
@@ -10851,7 +10837,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-309",
+    "id": "ih-308",
     "type": "truefalse",
     "topic": "utemezes",
     "topicLabel": "Ütemezés",
@@ -10872,7 +10858,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-310",
+    "id": "ih-309",
     "type": "truefalse",
     "topic": "utemezes",
     "topicLabel": "Ütemezés",
@@ -10893,7 +10879,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-311",
+    "id": "ih-310",
     "type": "truefalse",
     "topic": "utemezes",
     "topicLabel": "Ütemezés",
@@ -10914,7 +10900,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-312",
+    "id": "ih-311",
     "type": "truefalse",
     "topic": "egyeb",
     "topicLabel": "Egyéb",
@@ -10935,7 +10921,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-313",
+    "id": "ih-312",
     "type": "truefalse",
     "topic": "szinkronizacio",
     "topicLabel": "Szinkronizáció",
@@ -10956,7 +10942,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-314",
+    "id": "ih-313",
     "type": "truefalse",
     "topic": "szinkronizacio",
     "topicLabel": "Szinkronizáció",
@@ -10977,7 +10963,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-315",
+    "id": "ih-314",
     "type": "truefalse",
     "topic": "memoria",
     "topicLabel": "Memóriakezelés",
@@ -10998,7 +10984,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-316",
+    "id": "ih-315",
     "type": "truefalse",
     "topic": "memoria",
     "topicLabel": "Memóriakezelés",
@@ -11019,7 +11005,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-317",
+    "id": "ih-316",
     "type": "truefalse",
     "topic": "memoria",
     "topicLabel": "Memóriakezelés",
@@ -11040,7 +11026,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-318",
+    "id": "ih-317",
     "type": "truefalse",
     "topic": "memoria",
     "topicLabel": "Memóriakezelés",
@@ -11061,7 +11047,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-319",
+    "id": "ih-318",
     "type": "truefalse",
     "topic": "felepites",
     "topicLabel": "Felépítés és alapműködés",
@@ -11082,7 +11068,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-320",
+    "id": "ih-319",
     "type": "truefalse",
     "topic": "utemezes",
     "topicLabel": "Ütemezés",
@@ -11103,7 +11089,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-321",
+    "id": "ih-320",
     "type": "truefalse",
     "topic": "utemezes",
     "topicLabel": "Ütemezés",
@@ -11124,7 +11110,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-322",
+    "id": "ih-321",
     "type": "truefalse",
     "topic": "utemezes",
     "topicLabel": "Ütemezés",
@@ -11145,7 +11131,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-323",
+    "id": "ih-322",
     "type": "truefalse",
     "topic": "felepites",
     "topicLabel": "Felépítés és alapműködés",
@@ -11166,7 +11152,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-324",
+    "id": "ih-323",
     "type": "truefalse",
     "topic": "felepites",
     "topicLabel": "Felépítés és alapműködés",
@@ -11187,7 +11173,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-325",
+    "id": "ih-324",
     "type": "truefalse",
     "topic": "felepites",
     "topicLabel": "Felépítés és alapműködés",
@@ -11208,7 +11194,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-326",
+    "id": "ih-325",
     "type": "truefalse",
     "topic": "feladatkezeles",
     "topicLabel": "Feladatkezelés",
@@ -11229,7 +11215,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-327",
+    "id": "ih-326",
     "type": "truefalse",
     "topic": "memoria",
     "topicLabel": "Memóriakezelés",
@@ -11250,7 +11236,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-328",
+    "id": "ih-327",
     "type": "truefalse",
     "topic": "memoria",
     "topicLabel": "Memóriakezelés",
@@ -11271,7 +11257,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-329",
+    "id": "ih-328",
     "type": "truefalse",
     "topic": "utemezes",
     "topicLabel": "Ütemezés",
@@ -11292,7 +11278,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-330",
+    "id": "ih-329",
     "type": "truefalse",
     "topic": "felepites",
     "topicLabel": "Felépítés és alapműködés",
@@ -11320,7 +11306,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-331",
+    "id": "ih-330",
     "type": "truefalse",
     "topic": "felepites",
     "topicLabel": "Felépítés és alapműködés",
@@ -11348,7 +11334,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-332",
+    "id": "ih-331",
     "type": "truefalse",
     "topic": "felepites",
     "topicLabel": "Felépítés és alapműködés",
@@ -11376,7 +11362,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-333",
+    "id": "ih-332",
     "type": "truefalse",
     "topic": "utemezes",
     "topicLabel": "Ütemezés",
@@ -11405,35 +11391,7 @@
     "uncertain": true
   },
   {
-    "id": "ih-334",
-    "type": "truefalse",
-    "topic": "utemezes",
-    "topicLabel": "Ütemezés",
-    "statement": "Az SRTF preemptív.",
-    "answer": true,
-    "explanation": "Igaz: az SRTF az SJF preemptív változata: ha rövidebb hátralévő löketidejű taszk érkezik, elveszi a processzort a futótól.",
-    "source": "Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
-    "sources": [
-      {
-        "label": "Opre_ZH_Igaz-Hamis-uj gyűjtemény",
-        "exam": null,
-        "kind": "gyujtemeny",
-        "year": null,
-        "file": "Opre_ZH_Igaz-Hamis-uj.pdf"
-      },
-      {
-        "label": "Opre_ZH_Igaz-Hamis gyűjtemény",
-        "exam": null,
-        "kind": "gyujtemeny",
-        "year": null,
-        "file": "Opre_ZH_Igaz-Hamis.pdf"
-      }
-    ],
-    "exams": [],
-    "zhCount": 0
-  },
-  {
-    "id": "ih-335",
+    "id": "ih-333",
     "type": "truefalse",
     "topic": "feladatkezeles",
     "topicLabel": "Feladatkezelés",
@@ -11461,7 +11419,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-336",
+    "id": "ih-334",
     "type": "truefalse",
     "topic": "utemezes",
     "topicLabel": "Ütemezés",
@@ -11489,7 +11447,7 @@
     "zhCount": 0
   },
   {
-    "id": "ih-337",
+    "id": "ih-335",
     "type": "truefalse",
     "topic": "memoria",
     "topicLabel": "Memóriakezelés",

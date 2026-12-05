@@ -14,8 +14,10 @@ Bemenetek (scripts/sources/):
   3. különben difflib-arány >= 0.80 -> jelölt pár, amelyről a merge_overrides.json dönt
   4. alap-tételek egymással sosem vonódnak össze
   5. válasz-prioritás: Moodle > alap > FEHER > -uj > régi gyűjtemény
-  6. kanonikus szöveg: alap > első Moodle > FEHER > -uj > régi; magyarázat: alap > FEHER (ha a válasza
-     egyezik a végső válasszal) > item_meta
+  6. kanonikus szöveg: alap > első Moodle > FEHER > -uj > régi; magyarázat: alap-tételnél item_meta
+     'existing' > alap (sor végi ' X' nélkül; a '^'/'^^' helyőrző üresnek számít); új tételnél
+     FEHER (ha a válasza egyezik a végső válasszal) > item_meta
+  A 0.80 alatti párokat a szkript nem jelzi; azokat csak a merge_overrides.json 'same' listája vonja össze.
   7. új id-k ih-282-től, első előfordulás sorrendjében
 
 Használat: python3 scripts/build_bank.py [--strict] [--stats STATS.json]
@@ -82,6 +84,13 @@ def load(name, default):
 
 def has_text(s):
     return isinstance(s, str) and s.strip() not in ('', '-')
+
+
+def clean_base_expl(s):
+    """A PDF jelöléseinek eltávolítása: a sor végi ' X' pipa-jel, és a '^'/'^^' ('mint fent')
+    helyőrző üresnek számít."""
+    s = re.sub(r'\s+X\s*$', '', s)
+    return '' if re.fullmatch(r'[\s^]*', s) else s
 
 
 def rank(occ):
@@ -211,14 +220,17 @@ def main():
         # a FEHER-indoklás csak akkor használható, ha a FEHER-válasz egyezik a végső válasszal
         feher_expl = next((o['explanation'] for o in occs if o['file'] == FEHER_FILE and has_text(o['explanation'])
                            and o['answer'] in (None, answer)), None)
-        if c.base and has_text(c.base['explanation']):
-            explanation = c.base['explanation']
+        base_expl = clean_base_expl(c.base['explanation']) if c.base else ''
+        if c.base and has_text(m.get('explanation')):
+            explanation = m['explanation']
+        elif has_text(base_expl):
+            explanation = base_expl
         elif feher_expl:
             explanation = feher_expl
         elif has_text(m.get('explanation')):
             explanation = m['explanation']
         else:
-            explanation = c.base['explanation'] if c.base else ''
+            explanation = base_expl
         if (not c.base and (m.get('topic') not in TOPICS or not has_text(explanation))) or \
                 (c.base and not has_text(explanation)):
             missing_meta.append({'id': c.id, 'statement': statement,
