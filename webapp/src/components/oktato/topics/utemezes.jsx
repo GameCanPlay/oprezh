@@ -526,7 +526,9 @@ const topic = {
       </ul>
       <p className="small muted">
         Egy lépés egy döntési időpont: ekkor érkezik, fejeződik be, szakad meg vagy indul el egy
-        taszk. A részleges Gantt azt mutatja, ami a döntés pillanatáig megtörtént.
+        taszk. A nem preemptív és az RR ütemezőknél a két döntés között érkező taszkokat a
+        következő lépés sorolja fel, a saját érkezési idejükkel. A részleges Gantt azt mutatja, ami
+        a döntés pillanatáig megtörtént.
       </p>
     </div>
   ),

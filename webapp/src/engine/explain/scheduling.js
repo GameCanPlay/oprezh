@@ -26,6 +26,15 @@ function quantumOf(result, level) {
   return m ? m[1] : null;
 }
 
+// Névelő: „az” magánhangzóval kezdődő kiejtés előtt (1., 5., SJF, RR, FCFS, SRTF), egyébként „a”.
+function article(word) {
+  const w = String(word);
+  if (/^\d/.test(w)) return /^(1|5|5\d)$/.test(w) ? 'az' : 'a';
+  return /^[AEFILMNORSUXYÁÉÍÓÖŐÚÜŰ]/.test(w) ? 'az' : 'a';
+}
+
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
 function isSrtfLike(result, level) {
   const lv = result.levels?.[level];
   return lv ? lv === 'SRTF' : (result.algorithm || '').startsWith('SRTF');
@@ -51,20 +60,30 @@ export function explainScheduling(tasks, result, { labels = {} } = {}) {
     for (const id of ev.completed) lines.push(`${L(id)} befejeződött.`);
     for (const id of ev.arrivals) {
       const t = byId[id];
-      lines.push(`${L(id)} érkezik (löket ${t ? t.burst : '?'}${t?.priority !== undefined ? `, prioritás ${t.priority}` : ''}).`);
+      const info = `löket ${t ? t.burst : '?'}${t?.priority !== undefined ? `, prioritás ${t.priority}` : ''}`;
+      // A nem preemptív és az RR ütemezőknél esemény csak döntéskor van: a közben érkezőket
+      // a saját érkezési idejükkel írjuk ki.
+      if (t && t.arrival < ev.time) lines.push(`${L(id)} közben megérkezett (t=${t.arrival}, ${info}).`);
+      else lines.push(`${L(id)} érkezik (${info}).`);
     }
 
     for (const e of ev.expired) {
       const q = quantumOf(result, e.level);
-      const where = levelName(e.level) ? ` a ${levelName(e.level)} szinten` : '';
+      const where = levelName(e.level) ? ` ${article(levelName(e.level))} ${levelName(e.level)} szinten` : '';
       if (e.toLevel !== e.level) {
         lines.push(
           `${L(e.id)} kihasználta a teljes időszeletét${where}${q ? ` (q=${q})` : ''}, ezért lejjebb lép ${levelName(e.toLevel)}-re, a sor végére.`,
         );
       } else {
         const queue = seq([...ev.picks.map((p) => p.id), ...(ev.queues[e.level] || []).map((x) => x.id)]);
+        // RR: az időszelet alatt (vagy a végén) érkezők a kifutó taszk elé kerülnek a sorba.
+        const arrivedIds = levelName(e.level) ? [] : ev.arrivals;
+        const atEnd = arrivedIds.some((id) => byId[id] && byId[id].arrival === ev.time);
+        const behind = arrivedIds.length
+          ? `, ${atEnd ? 'az időszelet alatt vagy a végén' : 'a közben'} érkezett ${arrivedIds.map(L).join(', ')} mögé`
+          : '';
         lines.push(
-          `${L(e.id)} időszelete${q ? ` (q=${q})` : ''} lejárt, a sor végére kerül${queue ? ` (sor: ${queue})` : ''}.`,
+          `${L(e.id)} időszelete${q ? ` (q=${q})` : ''} lejárt, a sor végére kerül${behind}${queue ? ` (sor: ${queue})` : ''}.`,
         );
       }
     }
@@ -86,24 +105,36 @@ export function explainScheduling(tasks, result, { labels = {} } = {}) {
     }
 
     for (const p of ev.picks) {
-      const where = levelName(p.level) ? ` a ${levelName(p.level)} szintről` : '';
-      const cpu = multiCpu ? `A ${p.cpu + 1}. CPU szabad, ` : '';
-      const cands = p.candidates.map((c) => `${L(c.id)} ${c.value}`).join(', ');
+      const where = levelName(p.level) ? ` ${article(levelName(p.level))} ${levelName(p.level)} szintről` : '';
+      const n = p.cpu + 1;
+      const freedBy = multiCpu ? ev.preempted.find((x) => x.cpu === p.cpu) : null;
+      const cpu = !multiCpu
+        ? ''
+        : freedBy
+          ? `${cap(article(n))} ${n}. CPU-ról ${L(p.id)} kiszorította ${L(freedBy.id)} taszkot: `
+          : `${cap(article(n))} ${n}. CPU szabad, `;
+      // Több CPU-nál az ebben a lépésben már másik CPU-ra került taszk nem jelölt.
+      const takenBefore = new Set(ev.picks.slice(0, ev.picks.indexOf(p)).map((x) => x.id));
+      const cands = p.candidates
+        .filter((c) => !takenBefore.has(c.id))
+        .map((c) => `${L(c.id)} ${c.value}`)
+        .join(', ');
+      const push = (body) => lines.push(cpu ? cpu + body : cap(body));
       if (p.rule === 'fcfs') {
-        lines.push(`${cpu}${L(p.id)} áll a sor elején${where}, ezért ő kerül a CPU-ra (sor: ${seq(p.candidates.map((c) => c.id))}).`);
+        push(`${L(p.id)} áll a sor elején${where}, ezért ő kerül a CPU-ra (sor: ${seq(p.candidates.map((c) => c.id))}).`);
       } else if (p.rule === 'rr') {
         const q = quantumOf(result, p.level);
-        lines.push(
-          `${cpu}${L(p.id)} áll a sor elején${where}, ezért ő kerül a CPU-ra${q ? `, legfeljebb q=${q} ideig` : ''} (sor: ${seq(p.candidates.map((c) => c.id))}).`,
+        push(
+          `${L(p.id)} áll a sor elején${where}, ezért ő kerül a CPU-ra${q ? `, legfeljebb q=${q} ideig` : ''} (sor: ${seq(p.candidates.map((c) => c.id))}).`,
         );
       } else if (p.rule === 'sjf') {
-        lines.push(`${cpu}a legrövidebb löketű futásra kész taszk${where} ${L(p.id)}, ezért ő fut (löketek: ${cands}).`);
+        push(`a legrövidebb löketű futásra kész taszk${where} ${L(p.id)}, ezért ő fut (löketek: ${cands}).`);
       } else if (p.rule === 'srtf') {
-        lines.push(`${cpu}a legrövidebb hátralévő idejű taszk${where} ${L(p.id)}, ezért ő fut (hátralévő idők: ${cands}).`);
+        push(`a legrövidebb hátralévő idejű taszk${where} ${L(p.id)}, ezért ő fut (hátralévő idők: ${cands}).`);
       } else if (p.rule === 'priority') {
-        lines.push(`${cpu}a legfontosabb (legkisebb számú) prioritású taszk ${L(p.id)}, ezért ő fut (prioritások: ${cands}).`);
+        push(`a legfontosabb (legkisebb számú) prioritású taszk ${L(p.id)}, ezért ő fut (prioritások: ${cands}).`);
       } else {
-        lines.push(`${cpu}${L(p.id)} kerül a CPU-ra${where}.`);
+        push(`${L(p.id)} kerül a CPU-ra${where}.`);
       }
     }
 
