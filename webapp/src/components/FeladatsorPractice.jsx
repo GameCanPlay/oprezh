@@ -1,6 +1,7 @@
 import { useState, useMemo } from 'react';
 import bank from '../data/feladatsor.json';
 import QuestionBody from './feladatsor/QuestionBody.jsx';
+import PageTableFigure from './PageTableFigure.jsx';
 import { hasInlineSlots, renderTemplate, splitCode } from './feladatsor/template.jsx';
 import { gradeQuestion, isAnswered, formatPoints } from '../engine/feladatsor.js';
 
@@ -189,7 +190,9 @@ function ReviewText({ q }) {
       <div className="review-statement fs-text">
         {hasInlineSlots(q.text) ? renderTemplate(q.text, mark) : q.text}
       </div>
-      {q.figure && (
+      {q.figureData ? (
+        <PageTableFigure figure={q.figureData} />
+      ) : q.figure && (
         <div className="fs-figure">
           <span className="fs-figure-label">Ábra (szövegesen):</span> {q.figure}
         </div>

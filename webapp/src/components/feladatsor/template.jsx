@@ -1,5 +1,7 @@
 // A kérdésszöveg {1}…{n} helyeinek feldolgozása (válaszadás és kiértékelés közös része).
 
+import PageTableFigure from '../PageTableFigure.jsx';
+
 const SLOT_RE = /\{(\d+)\}/g;
 
 export function hasInlineSlots(text) {
@@ -33,7 +35,9 @@ export function splitCode(text) {
 // a szöveg után a sorok jönnek, a renderRows() adja őket.
 export function QuestionText({ q, renderSlot, renderRows }) {
   const inline = hasInlineSlots(q.text);
-  const figure = q.figure && (
+  const figure = q.figureData ? (
+    <PageTableFigure figure={q.figureData} />
+  ) : q.figure && (
     <div className="fs-figure">
       <span className="fs-figure-label">Ábra (szövegesen):</span> {q.figure}
     </div>

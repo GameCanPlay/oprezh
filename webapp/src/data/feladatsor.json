@@ -1605,6 +1605,117 @@
     "topicLabel": "Memóriakezelés",
     "text": "Válaszolja meg a lenti kérdéseket az alábbi ábra alapján!",
     "figure": "Laptábla és diszk blokk leíró (lap: keret, valid, eszköz, blokk): 1: 43 N swap 5; 2: 43 I swap 3; 3: - N ZF; 4: - N ZF; 5: 57 N swap 36; 6: 22 I swap 13; 7: 65 N swap 5; 8: 13 N (üres) 3; 9: 62 N swap 6. Kerettábla (keret: állapot, acc, dirty): 13 szabad 0 0; 22 foglalt 1 0; 43 foglalt 2 1; 55 szabad 0 0; 56 szabad 0 0; 57 foglalt 1 0; 62 foglalt 2 1.",
+    "figureData": {
+      "pages": [
+        {
+          "page": 1,
+          "frame": 43,
+          "valid": false,
+          "device": "swap",
+          "block": 5
+        },
+        {
+          "page": 2,
+          "frame": 43,
+          "valid": true,
+          "device": "swap",
+          "block": 3
+        },
+        {
+          "page": 3,
+          "frame": null,
+          "valid": false,
+          "device": "ZF",
+          "block": null
+        },
+        {
+          "page": 4,
+          "frame": null,
+          "valid": false,
+          "device": "ZF",
+          "block": null
+        },
+        {
+          "page": 5,
+          "frame": 57,
+          "valid": false,
+          "device": "swap",
+          "block": 36
+        },
+        {
+          "page": 6,
+          "frame": 22,
+          "valid": true,
+          "device": "swap",
+          "block": 13
+        },
+        {
+          "page": 7,
+          "frame": 65,
+          "valid": false,
+          "device": "swap",
+          "block": 5
+        },
+        {
+          "page": 8,
+          "frame": 13,
+          "valid": false,
+          "device": null,
+          "block": 3
+        },
+        {
+          "page": 9,
+          "frame": 62,
+          "valid": false,
+          "device": "swap",
+          "block": 6
+        }
+      ],
+      "frames": [
+        {
+          "frame": 13,
+          "state": "szabad",
+          "acc": 0,
+          "dirty": false
+        },
+        {
+          "frame": 22,
+          "state": "foglalt",
+          "acc": 1,
+          "dirty": false
+        },
+        {
+          "frame": 43,
+          "state": "foglalt",
+          "acc": 2,
+          "dirty": true
+        },
+        {
+          "frame": 55,
+          "state": "szabad",
+          "acc": 0,
+          "dirty": false
+        },
+        {
+          "frame": 56,
+          "state": "szabad",
+          "acc": 0,
+          "dirty": false
+        },
+        {
+          "frame": 57,
+          "state": "foglalt",
+          "acc": 1,
+          "dirty": false
+        },
+        {
+          "frame": 62,
+          "state": "foglalt",
+          "acc": 2,
+          "dirty": true
+        }
+      ]
+    },
     "blanks": [
       {
         "prompt": "Hol van a taszk 6. lapja?",
@@ -1704,6 +1815,117 @@
     "topicLabel": "Memóriakezelés",
     "text": "Válaszolja meg a lenti kérdéseket az alábbi ábra alapján!",
     "figure": "Laptábla és diszk blokk leíró (lap: keret, valid, eszköz, blokk): 1: 43 N swap 5; 2: 43 I swap 3; 3: - N ZF; 4: - N ZF; 5: 57 N swap 36; 6: 13 N swap 13; 7: 65 N swap 5; 8: 13 N (üres) 3; 9: 62 N swap 6. Kerettábla (keret: állapot, acc, dirty): 13 szabad 0 0; 22 foglalt 1 0; 43 foglalt 2 1; 55 szabad 0 0; 56 szabad 0 0; 57 foglalt 1 0; 62 foglalt 2 1.",
+    "figureData": {
+      "pages": [
+        {
+          "page": 1,
+          "frame": 43,
+          "valid": false,
+          "device": "swap",
+          "block": 5
+        },
+        {
+          "page": 2,
+          "frame": 43,
+          "valid": true,
+          "device": "swap",
+          "block": 3
+        },
+        {
+          "page": 3,
+          "frame": null,
+          "valid": false,
+          "device": "ZF",
+          "block": null
+        },
+        {
+          "page": 4,
+          "frame": null,
+          "valid": false,
+          "device": "ZF",
+          "block": null
+        },
+        {
+          "page": 5,
+          "frame": 57,
+          "valid": false,
+          "device": "swap",
+          "block": 36
+        },
+        {
+          "page": 6,
+          "frame": 13,
+          "valid": false,
+          "device": "swap",
+          "block": 13
+        },
+        {
+          "page": 7,
+          "frame": 65,
+          "valid": false,
+          "device": "swap",
+          "block": 5
+        },
+        {
+          "page": 8,
+          "frame": 13,
+          "valid": false,
+          "device": null,
+          "block": 3
+        },
+        {
+          "page": 9,
+          "frame": 62,
+          "valid": false,
+          "device": "swap",
+          "block": 6
+        }
+      ],
+      "frames": [
+        {
+          "frame": 13,
+          "state": "szabad",
+          "acc": 0,
+          "dirty": false
+        },
+        {
+          "frame": 22,
+          "state": "foglalt",
+          "acc": 1,
+          "dirty": false
+        },
+        {
+          "frame": 43,
+          "state": "foglalt",
+          "acc": 2,
+          "dirty": true
+        },
+        {
+          "frame": 55,
+          "state": "szabad",
+          "acc": 0,
+          "dirty": false
+        },
+        {
+          "frame": 56,
+          "state": "szabad",
+          "acc": 0,
+          "dirty": false
+        },
+        {
+          "frame": 57,
+          "state": "foglalt",
+          "acc": 1,
+          "dirty": false
+        },
+        {
+          "frame": 62,
+          "state": "foglalt",
+          "acc": 2,
+          "dirty": true
+        }
+      ]
+    },
     "blanks": [
       {
         "prompt": "Hol van a taszk 1. lapja?",
@@ -2086,6 +2308,117 @@
     "topicLabel": "Memóriakezelés",
     "text": "Válaszolja meg a lenti kérdéseket az alábbi ábra alapján!",
     "figure": "Laptábla és diszk blokk leíró (lap: keret, valid, eszköz, blokk): 1: 43 N swap 5; 2: 43 I swap 3; 3: - N ZF; 4: - N ZF; 5: 57 N swap 36; 6: 22 I swap 13; 7: 65 N swap 5; 8: 13 N (üres) 3; 9: 62 N swap 6. Kerettábla (keret: állapot, acc, dirty): 13 szabad 0 0; 22 foglalt 1 0; 43 foglalt 2 1; 55 szabad 0 0; 56 szabad 0 0; 57 foglalt 1 0; 62 foglalt 2 1.",
+    "figureData": {
+      "pages": [
+        {
+          "page": 1,
+          "frame": 43,
+          "valid": false,
+          "device": "swap",
+          "block": 5
+        },
+        {
+          "page": 2,
+          "frame": 43,
+          "valid": true,
+          "device": "swap",
+          "block": 3
+        },
+        {
+          "page": 3,
+          "frame": null,
+          "valid": false,
+          "device": "ZF",
+          "block": null
+        },
+        {
+          "page": 4,
+          "frame": null,
+          "valid": false,
+          "device": "ZF",
+          "block": null
+        },
+        {
+          "page": 5,
+          "frame": 57,
+          "valid": false,
+          "device": "swap",
+          "block": 36
+        },
+        {
+          "page": 6,
+          "frame": 22,
+          "valid": true,
+          "device": "swap",
+          "block": 13
+        },
+        {
+          "page": 7,
+          "frame": 65,
+          "valid": false,
+          "device": "swap",
+          "block": 5
+        },
+        {
+          "page": 8,
+          "frame": 13,
+          "valid": false,
+          "device": null,
+          "block": 3
+        },
+        {
+          "page": 9,
+          "frame": 62,
+          "valid": false,
+          "device": "swap",
+          "block": 6
+        }
+      ],
+      "frames": [
+        {
+          "frame": 13,
+          "state": "szabad",
+          "acc": 0,
+          "dirty": false
+        },
+        {
+          "frame": 22,
+          "state": "foglalt",
+          "acc": 1,
+          "dirty": false
+        },
+        {
+          "frame": 43,
+          "state": "foglalt",
+          "acc": 2,
+          "dirty": true
+        },
+        {
+          "frame": 55,
+          "state": "szabad",
+          "acc": 0,
+          "dirty": false
+        },
+        {
+          "frame": 56,
+          "state": "szabad",
+          "acc": 0,
+          "dirty": false
+        },
+        {
+          "frame": 57,
+          "state": "foglalt",
+          "acc": 1,
+          "dirty": false
+        },
+        {
+          "frame": 62,
+          "state": "foglalt",
+          "acc": 2,
+          "dirty": true
+        }
+      ]
+    },
     "blanks": [
       {
         "prompt": "Mit csinál a memóriakezelő, amikor a 3. lapra hivatkozik a taszk?",
