@@ -20,6 +20,9 @@ export const PART1_SIZE = 15;
 export const PART1_GATE = 8; // az egészre kerekített 1. rész-pont ez alatt: a 2. rész nem kezdhető el
 export const PART1_PASS_RATIO = 0.6;
 export const TOTAL_PASS_RATIO = 0.4;
+// A mostani ZH 2. része 45 pontos. Az összeállított feladatsor nyers maximuma a régi feladatok
+// saját pontszámai miatt eltérhet; az eredményt ezért 45 pontra skálázzuk.
+export const PART2_SCALE_MAX = 45;
 export const MIN_TEMPLATE_YEAR = 2024;
 
 export const CALC_SLOTS = ['scheduling', 'paging', 'deadlock', 'laptabla'];
@@ -295,12 +298,20 @@ export function pickPart1(tfBank, seed, excludeStatements = []) {
   return shuffle(tfBank.filter((q) => !ex.has(normalizeText(q.statement)))).slice(0, PART1_SIZE);
 }
 
+// A 2. rész nyers pontja 45 pontos skálára (a nyers maximum 45 pontnak felel meg).
+export function scalePart2(earned, rawMax) {
+  return rawMax > 0 ? round2((earned * PART2_SCALE_MAX) / rawMax) : 0;
+}
+
 // A kari szabály: az 1. részben az egészre kerekített 8 pont alatt a 2. rész nem kezdhető el;
-// megfelelt: az 1. rész min. 60%-a és a teljes ZH min. 40%-a (a két rész pontjainak nyers összege).
+// megfelelt: az 1. rész min. 60%-a és a teljes ZH min. 40%-a. A teljes ZH 15 + 45 = 60 pontos:
+// a 2. rész nyers pontját (p2 a p2max-ból) 45 pontra skálázzuk, és a két részt összeadjuk.
 export function zhVerdict(p1, p2, p2max) {
   const gateOk = Math.round(p1) >= PART1_GATE;
   const part1Ok = p1 >= PART1_PASS_RATIO * PART1_SIZE;
-  const totalMax = PART1_SIZE + p2max;
-  const totalOk = gateOk && p1 + p2 >= TOTAL_PASS_RATIO * totalMax;
-  return { gateOk, part1Ok, totalOk, passed: gateOk && part1Ok && totalOk, total: round2(p1 + p2), totalMax };
+  const p2Scaled = scalePart2(p2, p2max);
+  const totalMax = PART1_SIZE + PART2_SCALE_MAX;
+  const total = round2(p1 + p2Scaled);
+  const totalOk = gateOk && total >= TOTAL_PASS_RATIO * totalMax;
+  return { gateOk, part1Ok, totalOk, passed: gateOk && part1Ok && totalOk, p2Scaled, total, totalMax };
 }

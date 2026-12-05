@@ -18,6 +18,8 @@ import {
   PART1_GATE,
   PART1_PASS_RATIO,
   TOTAL_PASS_RATIO,
+  PART2_SCALE_MAX,
+  scalePart2,
 } from '../engine/zh2.js';
 import { isAnswered, formatPoints } from '../engine/feladatsor.js';
 import useCountdown, { formatTime } from './zh/useCountdown.js';
@@ -217,7 +219,8 @@ export default function ZhSimulation() {
           </button>
         </div>
         <p className="muted small zh-template">
-          Összetétel: {exam.template.label} feladatsora · {exam.items.length} feladat · max. {pts(exam.maxPoints)} pont
+          Összetétel: {exam.template.label} feladatsora · {exam.items.length} feladat · a feladatok pontjainak
+          összege {pts(exam.maxPoints)}, az eredményt a végén {PART2_SCALE_MAX} pontra skálázzuk
         </p>
         <div className="quiz-list">
           {exam.items.map((it) => (
@@ -239,6 +242,7 @@ export default function ZhSimulation() {
   // result
   const { earned, max } = grades;
   const pct = max ? (earned / max) * 100 : 0;
+  const scaled = scalePart2(earned, max);
   const counts = { helyes: 0, reszben: 0, hibas: 0, 'nincs-valasz': 0 };
   grades.grades.forEach((g) => counts[g.status]++);
   const full = s.mode === 'full';
@@ -264,7 +268,8 @@ export default function ZhSimulation() {
               <tr>
                 <th>2. rész</th>
                 <td>
-                  {pts(earned)} / {pts(max)}
+                  {pts(v.p2Scaled)} / {PART2_SCALE_MAX}
+                  <div className="muted small">nyers: {pts(earned)} / {pts(max)}</div>
                 </td>
                 <td className="muted">nincs külön küszöb</td>
               </tr>
@@ -288,7 +293,10 @@ export default function ZhSimulation() {
       )}
       <div className="result-banner fs-banner zh-part2-banner">
         <div className="result-score">
-          2. rész: {pts(earned)} / {pts(max)} pont ({pct.toFixed(0)}%)
+          2. rész: {pts(scaled)} / {PART2_SCALE_MAX} pont ({pct.toFixed(0)}%)
+        </div>
+        <div className="muted small">
+          A feladatok nyers pontja {pts(earned)} / {pts(max)}; ez {PART2_SCALE_MAX} pontos skálán {pts(scaled)}.
         </div>
         <div>
           Helyes: {counts.helyes} · Részben helyes: {counts.reszben} · Helytelen: {counts.hibas} · Nincs megválaszolva:{' '}

@@ -99,8 +99,10 @@ nagyítás, keresés a szövegben).
   nem számolós helyekre a `feladatsor.json` valódi ZH-tételeit, az igaz-hamis helyekre a korábbi
   feladatsorok igaz-hamis kérdéseit, a számolós és laptábla-helyekre a `samples.json` mintáit vagy
   (kapcsolhatóan, a helyek felén) generált feladatot. Nincs negatív pont; a több mezőből álló
-  feladat arányos részpontot kap (számolósnál: pont × jó mezők / összes mező). Teljes ZH-nál a két
-  rész pontja összeadódik; megfelelt: az 1. rész min. 60%-a és az összeg min. 40%-a.
+  feladat arányos részpontot kap (számolósnál: pont × jó mezők / összes mező). A 2. rész eredményét
+  45 pontra skálázzuk (a mostani ZH 2. része 45 pontos; az összeállítás nyers maximuma a régi
+  feladatok saját pontszámai miatt 32–60 pont is lehet). Teljes ZH-nál a 15 + 45 = 60 pontos
+  összegből számolunk; megfelelt: az 1. rész min. 60%-a és az összeg min. 40%-a (24 pont).
 - `webapp/src/engine/zhgen.js`: seedelt, ZH-szerű számolós feladatok (ütemezés, lapcsere, holtpont
   a ZH-szabályokkal, laptábla) a samples.json mintáinak szövegével és kérdéseivel.
 - `webapp/src/data/questions.json`: az igaz-hamis kérdésbank.
