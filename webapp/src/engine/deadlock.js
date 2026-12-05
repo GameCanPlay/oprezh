@@ -81,9 +81,10 @@ function detectCycle(tasks, waitingFor, owner) {
   return cyclePath;
 }
 
+// A felsorolás sorrendje a választólista sorrendje; a gyakorló alapértelmezése a 'zh'.
 export const DEADLOCK_RULES = {
-  egyszeru: { label: 'Egyszerű' },
   zh: { label: 'ZH: FIFO-sor, azonnali átadás' },
+  egyszeru: { label: 'Egyszerű' },
 };
 
 export function simulateDeadlock(tasks, { rules = 'egyszeru' } = {}) {

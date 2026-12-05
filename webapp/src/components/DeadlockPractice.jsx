@@ -157,7 +157,8 @@ function DeadlockQuestion({ q, tasks, resources, value, onChange, fields, round,
 
 export default function DeadlockPractice() {
   const [text, setText] = useState(EXAMPLE_DEADLOCK);
-  const [rules, setRules] = useState('egyszeru');
+  // A gyakorló a ZH-ra készít, ezért a ZH-szabályok az alapértelmezettek.
+  const [rules, setRules] = useState('zh');
   const [solved, setSolved] = useState(false);
   const [mode, setMode] = useState('solution');
   const [sampleId, setSampleId] = useState('');

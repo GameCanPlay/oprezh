@@ -72,6 +72,9 @@ nagyítás, keresés a szövegben).
   (`scheduling.js` ütemezés, `paging.js` lapcsere, `deadlock.js` holtpont).
   Az `answers.js` a megoldó eredményéből kiszámítja egy kérdés helyes válaszát, és mezőnként
   összeveti a felhasználó válaszával (ezt használja az „Oldd meg magad” mód és az ellenőrző szkript).
+  A gyakorlókban a ZH-szabályok az alapértelmezettek (holtpont: „ZH” szabályok; óra-lapcsere:
+  betöltéskor a használt bit 0). A megoldó-függvények paraméter nélküli alapértéke viszont a
+  tankönyvi viselkedés marad, így a referenciaértékek nem változnak.
 - `webapp/src/components/`: a nézetek (kezdőlap, igaz-hamis teszt, ütemezés, lapcsere, holtpont,
   tananyagok). A `Materials.jsx` a PDF-nézegető; csak megnyitáskor töltődik le. A
   `PracticeShared.jsx` a három számolós gyakorló közös elemei (módváltó, mintaválasztó,

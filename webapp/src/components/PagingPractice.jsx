@@ -180,7 +180,8 @@ export default function PagingPractice() {
   const [frames, setFrames] = useState(3);
   const [algo, setAlgo] = useState('fifo');
   const [lockSteps, setLockSteps] = useState(0);
-  const [zeroBit, setZeroBit] = useState(false);
+  // ZH-konvenció alapból: betöltéskor a használt bit 0.
+  const [zeroBit, setZeroBit] = useState(true);
   const [solved, setSolved] = useState(false);
   const [mode, setMode] = useState('solution');
   const [sampleId, setSampleId] = useState('');
