@@ -14,8 +14,9 @@ A felhasználói felület, a kommentek és a commitüzenetek nyelve magyar.
 ## Környezet
 
 - Node.js 22.13 vagy újabb (a `pdfjs-dist` ezt kéri), npm.
-- Python 3 csak a kérdésbank-szkriptekhez. A `build_bank.py` és a `validate_bank.py` csak a
-  standard könyvtárat használja; az `extract_pdfs.py` és a `parse_ih.py` a `pymupdf` csomagot kéri.
+- Python 3 csak a kérdésbank-szkriptekhez. A `build_bank.py`, `validate_bank.py`,
+  `build_feladatsor.py` és `validate_feladatsor.py` csak a standard könyvtárat használja; az
+  `extract_pdfs.py`, az `extract_feher.py` és a `parse_ih.py` a `pymupdf` csomagot kéri.
 
 ## Parancsok
 
@@ -35,6 +36,9 @@ Kérdésbank (csak ha a `webapp/scripts/sources/` vagy a forrás-PDF-ek változt
 cd webapp
 python3 scripts/build_bank.py --strict --stats /tmp/bank_stats.json
 python3 scripts/validate_bank.py --strict src/data/questions.json
+# feladatsor-gyakorló (2. rész, nem igaz-hamis típusok):
+python3 scripts/build_feladatsor.py --strict --stats /tmp/fs_stats.json
+python3 scripts/validate_feladatsor.py --strict src/data/feladatsor.json
 ```
 
 ## Szerkezet
@@ -47,6 +51,8 @@ python3 scripts/validate_bank.py --strict src/data/questions.json
 | `webapp/src/styles.css`, `webapp/src/theme.js` | Stílus CSS-változókkal; a sötét téma az alap (`:root`), a világos a `[data-theme='light']` | igen |
 | `webapp/scripts/sources/` | A kérdésbank kézi és kinyert bemenetei | igen, lásd lent |
 | `webapp/src/data/questions.json` | Igaz-hamis kérdésbank | **nem**, a `build_bank.py` generálja |
+| `webapp/src/data/feladatsor.json` | A feladatsor-gyakorló bankja (kitöltős, legördülős, behúzós, feleletválasztós, sorrend, kódösszeállítás) | **nem**, a `build_feladatsor.py` generálja |
+| `webapp/scripts/sources/feher_blocks.json` | A FEHER-kidolgozás 76 blokkja | **nem**, az `extract_feher.py` generálja |
 | `webapp/src/data/anyagok.json`, `webapp/public/anyagok/`, `webapp/public/pdfjs/` | A nézegető fájllistája és fájljai | **nem**, a `sync-anyagok.mjs` generálja, gitignore-ban van |
 | `docs/` | A lebuildelt oldal, ezt publikálja a Pages | **nem**, a `npm run build` teljesen újraírja |
 | `anyagok/` | Tananyagok, korábbi ZH-k (PDF, képek) | csak a felhasználó kérésére |
@@ -62,6 +68,11 @@ python3 scripts/validate_bank.py --strict src/data/questions.json
   `merge_overrides.json`), aztán
   futtasd a `build_bank.py --strict`-et és a `validate_bank.py --strict`-et. A meglévő id-k
   (`ih-001`…) nem változhatnak. Ha források ellentmondanak, a Moodle-képernyőkép válasza az irányadó.
+- **A `feladatsor.json`-t se szerkeszd kézzel.** A feladatsor-kérdéseket a
+  `feladatsor_questions.json`-ban, a témakört, az elfogadott változatokat, a legördülő-választék
+  kiegészítését és a FEHER-blokkok döntéseit a `feladatsor_meta.json`-ban javítsd, aztán futtasd a
+  `build_feladatsor.py --strict`-et és a `validate_feladatsor.py --strict`-et. Ez az igaz-hamis bankot
+  nem érinti, de a `build_bank.py` is olvassa a `feladatsor_questions.json` igaz-hamis tételeit.
 - **A `parse_ih.py`-t és a `categorize.py`-t ne futtasd** a `base_ih2025.json` felülírására: elvesznének
   a kézi javítások.
 - Új tananyag-PDF az `anyagok/eloadasok/` alá kerül. Előadásnál a fájlnév `Ea<szám>.<név>.pdf`
@@ -76,7 +87,7 @@ python3 scripts/validate_bank.py --strict src/data/questions.json
 Automatizált tesztkészlet nincs. Minimum:
 
 1. `npm run build` hiba nélkül lefut.
-2. Ha a kérdésbank változott: `validate_bank.py --strict` „OK”-t ír.
+2. Ha a kérdésbank változott: `validate_bank.py --strict` és `validate_feladatsor.py --strict` „OK”-t ír.
 3. Ha a megoldó-algoritmusok vagy a `src/data/samples.json` változtak: `npm run check:solvers`
    (`scripts/check-solvers.mjs`) 0-s kóddal fut, és a végén „Minden ellenőrzés rendben.”-t ír.
    Ellenőrzi a tankönyvi referenciaértékeket (FCFS átlagos várakozás T1=24, T2=3, T3=3 löketekkel,

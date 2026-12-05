@@ -1,0 +1,697 @@
+[
+  {
+    "n": 1,
+    "question": "A FreeBSD egy Linux disztribúció.",
+    "answers": [
+      "Hamis"
+    ],
+    "explanation": "A FreeBSD egy önálló, BSD-eredetű Unix-szerű operációs rendszer, nem a Linux kernelre épül. A Linux disztribúciók (Ubuntu, Fedora, stb.) a Linux kernelt használják, míg a FreeBSD saját kernellel és felhasználói térrel rendelkezik.",
+    "trueFalse": true
+  },
+  {
+    "n": 2,
+    "question": "A FreeBSD egy Unix disztribúció.",
+    "answers": [
+      "Igaz"
+    ],
+    "explanation": "Történetileg a BSD rendszerek a klasszikus Unix leszármazottai, ezért a FreeBSD-t Unix-szerű rendszernek tekintjük. A „disztribúció” itt tág értelemben használt: a rendszer felépítése és API-i kompatibilisek a Unix hagyománnyal.",
+    "trueFalse": true
+  },
+  {
+    "n": 3,
+    "question": "A Microsoft RDP egy elterjedt kijelzőszerver protokoll.",
+    "answers": [
+      "Igaz"
+    ],
+    "explanation": "Az RDP (Remote Desktop Protocol) grafikus munkamenetek távoli elérésére szolgál. A kliens a felhasználó gépén fut, a „kijelzőszerver” gyakorlatilag a távoli rendszer, amely a rajzolási műveleteket RDP-n keresztül küldi vissza.",
+    "trueFalse": true
+  },
+  {
+    "n": 4,
+    "question": "A Microsoft Azure alapvetően egy IaaS virtualizációs szolgáltatás.",
+    "answers": [
+      "IaaS"
+    ],
+    "explanation": "Az Azure kínál PaaS és SaaS komponenseket is, de alapvető felhőszolgáltatási modellje az IaaS (Infrastructure as a Service): virtuális gépek, hálózatok, tárolók biztosítása.",
+    "trueFalse": false
+  },
+  {
+    "n": 5,
+    "question": "Adjon meg egy-egy példát az alábbi hálózati tárolási technológiák konkrét megvalósítására! • SAN (Storage Area Network): ______ • NAS (Network Attached Storage): ______",
+    "answers": [
+      "SAN: Dell EMC PowerVault (pl. PowerVault ME4 sorozat)",
+      "NAS: Synology DiskStation (pl. DS220+)"
+    ],
+    "explanation": "A SAN egy blokkszintű hálózati tároló, tipikus gyártók: Dell EMC, HPE, NetApp. A NAS fájlszintű megosztást ad (NFS, SMB), erre jó példa a Synology vagy QNAP készüléke. A definíciók (csak „Storage Area Network”, „Network Attached Storage” kiírása) nem minősülnek példának.",
+    "trueFalse": false
+  },
+  {
+    "n": 6,
+    "question": "Sorolja fel tipikus, eltérő karakterisztikájú parancsértelmezőket Linux és Windows alatt!",
+    "answers": [
+      "Linux: bash, zsh",
+      "Windows: cmd.exe, PowerShell"
+    ],
+    "explanation": "Linux alatt klasszikus Unix-héjak érhetők el (bash, zsh, fish, stb.). Windows alatt a régi, egyszerűbb cmd.exe és a korszerűbb, objektum-orientált PowerShell a jellemző. A feladat lényege, hogy lásd: többféle shell létezik, eltérő képességekkel.",
+    "trueFalse": false
+  },
+  {
+    "n": 7,
+    "question": "Az Apache webszerver szabályainak (konfigurációjának) módosítása megoldható leállítás/újraindítás nélkül is (pl. elegendő egy „graceful reload”).",
+    "answers": [
+      "Igaz"
+    ],
+    "explanation": "Az Apache támogatja a konfiguráció újratöltését (pl. apachectl graceful, systemctl reload apache2). Ilyenkor újraolvassa a konfigurációt, de a meglévő kapcsolatok kulturáltan lezáródnak, nem szükséges „hard” leállítás.",
+    "trueFalse": true
+  },
+  {
+    "n": 8,
+    "question": "Melyik lapozási stratégia mikor alkalmazható az operációs rendszerekben? • Igény szerinti lapozás (demand paging): csak akkor hozza be a lapot, amikor arra ténylegesen hivatkozás történik. • Előrelátó lapozás (preemptive / prefetching paging): a várható jövőbeli hivatkozások alapján előre betölti a lapokat.",
+    "answers": [
+      "Igény szerinti lapozás: laphiba esetén, csak tényleges hivatkozáskor tölt.",
+      "Előrelátó lapozás: szekvenciális vagy jól becsülhető hozzáférési minták esetén előre tölt."
+    ],
+    "explanation": "Demand paging minimalizálja a felesleges I/O-t, de több laphibát okozhat induláskor. Előrelátó lapozásnál a rendszer megpróbálja kitalálni, mely lapokra lesz hamarosan szükség (pl. file-szekvenciális olvasásnál), így csökkenti a késleltetést.",
+    "trueFalse": false
+  },
+  {
+    "n": 9,
+    "question": "Milyen komponensek vannak egy grafikus felhasználói felületben?",
+    "answers": [
+      "ablakkezelő (window manager / compositor)",
+      "grafikus megjelenítő alrendszer (display server, pl. X11/Wayland)",
+      "bemeneti eszközöket kezelő alrendszer (egér, billentyűzet, érintés)"
+    ],
+    "explanation": "A GUI több rétegből áll: a display server kezeli a rajzolást és az input eseményeket, a window manager az ablakok elrendezését, dekorációját, az alkalmazások pedig ezeket használják. A bemeneti eszközök kezelése szintén a grafikus alrendszer része.",
+    "trueFalse": false
+  },
+  {
+    "n": 10,
+    "question": "Adjon meg egy-egy példát az alábbi hálózati tárolási technológiák típusaira! • NAS: ______ • SAN: ______",
+    "answers": [
+      "NAS: Synology DiskStation, QNAP NAS, NetApp FAS NAS (egy példa elég)",
+      "SAN: HPE 3PAR StoreServ, Dell EMC PowerVault, NetApp AFF SAN"
+    ],
+    "explanation": "A feladat célja, hogy konkrét eszköz(ök) nevét tudd társítani a fogalomhoz, ne csak a definíciót. NAS: fájlszintű megosztás; SAN: blokkszintű tároló, FC/iSCSI hálózaton.",
+    "trueFalse": false
+  },
+  {
+    "n": 11,
+    "question": "Az ATX12 maximális feszültsége: 12 V.",
+    "answers": [
+      "12 V"
+    ],
+    "explanation": "Az ATX12 jelölés a 12 voltos tápvonalra utal. A PC tápegységek tipikus feszültségei: +3,3 V, +5 V, +12 V; az ATX12 branch kifejezetten a 12 V környéki (névlegesen 12 V) ágat jelöli.",
+    "trueFalse": false
+  },
+  {
+    "n": 12,
+    "question": "A bash karakteres parancsértelmezőben két programot szeretne futtatni egymás után úgy, hogy a második csak akkor induljon el, ha az első hibátlanul lefutott (nem adott vissza hibakódot).",
+    "answers": [
+      "&&"
+    ],
+    "explanation": "Az cmd1 && cmd2 forma esetén a cmd2 csak akkor fut, ha a cmd1 visszatérési kódja 0 (siker). Ez tipikus feltételes végrehajtás.",
+    "trueFalse": false
+  },
+  {
+    "n": 13,
+    "question": "Írja ide, mi az a két parancs között használt összefűző karakter(sorozat), amely akkor is végrehajtja a másodikat, ha az első hibás:",
+    "answers": [
+      ";"
+    ],
+    "explanation": "A cmd1 ; cmd2 forma esetén a második parancs a visszatérési kódtól függetlenül elindul. Az ; egyszerű parancselválasztó.",
+    "trueFalse": false
+  },
+  {
+    "n": 14,
+    "question": "A bash karakteres parancsértelmezőben két programot szeretne futtatni egymással párhuzamosan.",
+    "answers": [
+      "& (háttérbe tétel, több &-tel párhuzamos futás)"
+    ],
+    "explanation": "Az cmd & háttérbe teszi a folyamatot. Több parancsot adva mindegyiket háttérbe küldhetjük, így pszeudó-párhuzamosan futnak (a scheduler osztja az időt).",
+    "trueFalse": false
+  },
+  {
+    "n": 15,
+    "question": "A karakteres parancsértelmezőben két programot szeretne futtatni egymás után úgy, hogy a második csak akkor induljon el, ha az első sikertelenül fut le.",
+    "answers": [
+      "||"
+    ],
+    "explanation": "A cmd1 || cmd2 forma a logikai VAGY analógiájára működik: ha cmd1 nem sikerül (nem 0-val tér vissza), akkor fut a cmd2. Tipikus hiba-kezelő minta.",
+    "trueFalse": false
+  },
+  {
+    "n": 16,
+    "question": "Mire szolgál a System V üzenetsorok üzenettípusa?",
+    "answers": [
+      "Az üzenetek szűrésére és csoportos kezelésére (azonos típusú üzenetek kiválasztása)."
+    ],
+    "explanation": "Az üzenettípus (long típusú mező) alapján a msgrcv() kérhet pl. „következő ilyen típusú” üzenetet. Így több logikai csatorna is multiplexálható ugyanazon üzenetsor felett.",
+    "trueFalse": false
+  },
+  {
+    "n": 17,
+    "question": "A UNIX mmap(), illetve a Windows CreateFileMapping() rendszerhívások alapvető célja, hogy a fájl tartalma fájlműveletek nélkül, memórián keresztül legyen elérhető (mint egy tömb).",
+    "answers": [
+      "fájl memóriába leképezése (memory-mapped file)"
+    ],
+    "explanation": "A memory-mapped file esetén a fájl tartalma virtuális memóriacímként érhető el. Az olvasás/írás laphibák és lapcserék formájában zajlik, ami hatékony I/O-t és egyszerűbb programozási modellt ad.",
+    "trueFalse": false
+  },
+  {
+    "n": 18,
+    "question": "A real-time (RT) prioritás szerint futó taszkokat más taszkok megszakíthatják.",
+    "answers": [
+      "Hamis"
+    ],
+    "explanation": "Hard RT (vagy RT-kategóriába sorolt) taszkokat jellemzően csak magasabb RT prio vagy a rendszer saját RT mechanizmusai szakíthatják meg; normál időosztásos taszk nem. A lényeg: az RT taszk kap prioritást az ütemezésben.",
+    "trueFalse": true
+  },
+  {
+    "n": 19,
+    "question": "A preemptív scheduler felfüggeszti a futó taszkot, ha egy magasabb prioritású taszk elérhetővé válik.",
+    "answers": [
+      "Igaz"
+    ],
+    "explanation": "Preemptív rendszerben a scheduler megszakítás (pl. időzítő) hatására dönthet úgy, hogy elvégez egy Fut → Futásra kész átmenetet, és egy másik taszkot futtat, ha annak prioritása magasabb.",
+    "trueFalse": true
+  },
+  {
+    "n": 20,
+    "question": "A UNIX rendszerek scheduler algoritmusában a P_PRI a taszk prioritása. Az alacsony érték = magas prioritás, magas érték = alacsony prioritás.",
+    "answers": [
+      "Igaz"
+    ],
+    "explanation": "A UNIX hagyományos ütemezőiben a numerikus prioritás „fordított” skálán működik: a kisebb szám erősebb prioritást jelent. A P_USER konstans és a P_NICE, P_CPU komponensek ezt a számot módosítják.",
+    "trueFalse": true
+  },
+  {
+    "n": 21,
+    "question": "Mi történik, ha egy taszk I/O műveletet végez és blokkolódik?",
+    "answers": [
+      "A scheduler másik taszkot futtat."
+    ],
+    "explanation": "Blokkoló I/O esetén a taszk Fut → Várakozik állapotba kerül. A CPU felszabadul, az ütemező egy másik, futásra kész taszkot választ. Így a CPU idő közben nem pazarolódik el.",
+    "trueFalse": false
+  },
+  {
+    "n": 22,
+    "question": "Ha egy taszk hosszú ideje nem kerül sorra, mert mindig vannak nála magasabb prioritásúak, akkor ez a jelenség: starvation.",
+    "answers": [
+      "starvation"
+    ],
+    "explanation": "Starvation (éheztetés) esetén a taszk elvileg futtatható lenne, de az ütemezés sosem jut el hozzá – jellemzően prioritásos ütemezőknél fordul elő, ahol nincs öregítés.",
+    "trueFalse": false
+  },
+  {
+    "n": 23,
+    "question": "Az aging technika célja:",
+    "answers": [
+      "fokozatosan emelni a régóta várakozó taszk prioritását, hogy végül sorra kerüljön."
+    ],
+    "explanation": "Az öregítés kompenzálja a starvationt. Minél tovább áll sorban egy taszk, annál jobb prioritást kap, így idővel megelőzheti a frissebb, de kevésbé sürgős feladatokat.",
+    "trueFalse": false
+  },
+  {
+    "n": 24,
+    "question": "Milyen típusú prioritás befolyásolja a taszk sorsát a schedulerben (időben változhat)?",
+    "answers": [
+      "dinamikus prioritás"
+    ],
+    "explanation": "A taszkok „statikus” (pl. nice) prioritása mellett létezhet dinamikus prioritás, amely a CPU-használat, várakozási idő stb. függvényében változik. Sok modern ütemező ilyen dinamikus értéket használ.",
+    "trueFalse": false
+  },
+  {
+    "n": 25,
+    "question": "Mi jellemzi a round-robin scheduling algoritmust?",
+    "answers": [
+      "taszkok időkvantumot kapnak körbeváltással (időszelet alapú, fair elosztás)."
+    ],
+    "explanation": "Az RR az időosztás klasszikus formája: minden futásra kész taszk kap egy időszeletet, majd sor végére kerül. Interaktív rendszerekben jó válaszkészséget ad.",
+    "trueFalse": false
+  },
+  {
+    "n": 26,
+    "question": "A szoftver hiba mindig determinisztikus hibához vezet.",
+    "answers": [
+      "Hamis"
+    ],
+    "explanation": "Egy bug hatása sokszor a környezettől, időzítéstől, memóriaállapottól függ, így kívülről véletlenszerűnek tűnhet. Párhuzamos rendszerekben különösen nem determinisztikus a viselkedés.",
+    "trueFalse": true
+  },
+  {
+    "n": 27,
+    "question": "Az RCU típusú szinkronizációs technika mindig blokkolja a hozzáférést.",
+    "answers": [
+      "Hamis"
+    ],
+    "explanation": "Az RCU (Read-Copy-Update) kifejezetten olvasóbarát: az olvasók gyakorlatilag blokkolás nélkül férnek hozzá az adathoz. Íráskor új példány készül, majd a mutató atomikusan cserélődik.",
+    "trueFalse": true
+  },
+  {
+    "n": 28,
+    "question": "A párhuzamos futás szükségszerűen versenyhelyzethez vezet.",
+    "answers": [
+      "Hamis"
+    ],
+    "explanation": "Versenyhelyzet csak akkor lép fel, ha több végrehajtási szál megosztott, módosítható állapotot ér el szinkronizáció nélkül. Sok párhuzamos algoritmus adat-lokális, vagy jól szinkronizált, így nincs race.",
+    "trueFalse": true
+  },
+  {
+    "n": 29,
+    "question": "Az MMU laphibát generál, ha a lap nincs a memóriában.",
+    "answers": [
+      "Igaz"
+    ],
+    "explanation": "Ha a virtuális címhez tartozó lap nincs jelen (page not present), a hardver laphibát (page fault) jelez. Ez teszi lehetővé a virtuális memória és a „lustán” betöltött lapok használatát.",
+    "trueFalse": true
+  },
+  {
+    "n": 30,
+    "question": "A háttértároló adatokat szolgáltat a memóriához.",
+    "answers": [
+      "Igaz"
+    ],
+    "explanation": "Virtuális memória esetén a háttértár (disk, SSD) tartalmazza a lapokat, a RAM pedig a „cache” szerepét tölti be. A programkódok, fájlok is tárolóról kerülnek be a memóriába.",
+    "trueFalse": true
+  },
+  {
+    "n": 31,
+    "question": "Az elérési idő az MMU válaszideje.",
+    "answers": [
+      "Hamis"
+    ],
+    "explanation": "Az elérési idő (access time) jellemzően a memória vagy háttértár elérésének idejét jelenti, nem az MMU önálló válaszidejét. Az MMU címtér-leképezést végez, TLB-vel gyorsítva.",
+    "trueFalse": true
+  },
+  {
+    "n": 32,
+    "question": "A „dirty bit” az oldalak módosítását követi.",
+    "answers": [
+      "Igaz"
+    ],
+    "explanation": "Ha egy lapra írás történt, a dirty bitet a hardver beállítja. Lapcsere esetén így tudja az OS, hogy a lapot vissza kell-e írni a háttértárra, vagy eldobható (csak olvasott adat).",
+    "trueFalse": true
+  },
+  {
+    "n": 33,
+    "question": "NUMA architektúrájú többprocesszoros rendszerben a taszkok elvileg elérik az összes fizikai memóriát, de a hozzáférés késleltetése nem azonos.",
+    "answers": [
+      "Hamis (arra az állításra, hogy „nem érik el az összes memóriát”)"
+    ],
+    "explanation": "NUMA (Non-Uniform Memory Access) esetén minden CPU-csomópontnak van „közeli” és „távoli” memóriája, de címtér szinten az egész fizikai memória elérhető. A különbség a hozzáférési időkben van.",
+    "trueFalse": false
+  },
+  {
+    "n": 34,
+    "question": "A virtuális tárkezelés során milyen hiba generálódik, amikor a programkódjának egy olyan részére hivatkozik, amely nincs bent a memóriában?",
+    "answers": [
+      "laphiba"
+    ],
+    "explanation": "A laphiba (page fault) jelzi, hogy a kért lap épp nincs leképezve fizikai memóriára. Az OS ekkor tölti be a lapot, frissíti a laptáblát, majd folytatódhat a program.",
+    "trueFalse": false
+  },
+  {
+    "n": 35,
+    "question": "A virtuális tárkezelés során milyen hiba generálódik, amikor a taszk olyan címet használ, amelyhez nincs hozzáférése?",
+    "answers": [
+      "védelmi hiba"
+    ],
+    "explanation": "Ha a hozzáférés jogsértő (például csak olvasható lapra ír, vagy teljesen tiltott címtartomány), a hardver védelmi hibát (protection fault) jelez, ami tipikusan szignálhoz és programhibához vezet.",
+    "trueFalse": false
+  },
+  {
+    "n": 36,
+    "question": "A virtuális tárkezelés során milyen hiba generálódik, amikor a taszk olyan lapra hivatkozik, ahol egy dinamikusan allokált tömb még sosem használt része található?",
+    "answers": [
+      "laphiba"
+    ],
+    "explanation": "A lap tartalma még nem áll a memóriában (igény szerinti kitöltés – demand paging), így első hozzáféréskor laphiba keletkezik, majd a lap allokálódik.",
+    "trueFalse": false
+  },
+  {
+    "n": 37,
+    "question": "A virtuális tárkezelés során milyen hiba generálódik, amikor a taszk egy igény szerint kitöltendő lapot először használ?",
+    "answers": [
+      "fill-on-demand hiba (speciális laphiba)"
+    ],
+    "explanation": "Ez is laphiba, de a kezelő kód speciálisan tölti ki a lapot (pl. malloc által foglalt, de még nem érintett memória). A laphiba kezelő végzi az inicializálást.",
+    "trueFalse": false
+  },
+  {
+    "n": 38,
+    "question": "A virtuális tárkezelés során milyen hiba generálódik, amikor a taszk az előbb végrehajtott utasítását újra megismétli?",
+    "answers": [
+      "semmilyen"
+    ],
+    "explanation": "Ha a lap már bent van és a hozzáférés jogszerű, sem laphiba, sem védelmi hiba nem keletkezik. A kérdés azt ellenőrzi, hogy nem gondolod-e, hogy „minden címhasználat = hiba”.",
+    "trueFalse": false
+  },
+  {
+    "n": 39,
+    "question": "Egy írásvédett lap írásakor keletkezett megszakítás minden esetben az alkalmazás hibás működésének a következménye.",
+    "answers": [
+      "Hamis"
+    ],
+    "explanation": "Az OS szándékosan is jelölhet lapokat csak olvashatónak (pl. copy-on-write, debug-védelem). Az első írásnál laphiba keletkezik, de ezt a kernel kezelheti úgy, hogy új, írható példányt hoz létre (nem feltétlen programhiba).",
+    "trueFalse": true
+  },
+  {
+    "n": 40,
+    "question": "A prediktív lapbetöltés célja, hogy a következő laphoz tartozó adat a(z) fizikai memóriában legyen elérhető.",
+    "answers": [
+      "fizikai memóriában"
+    ],
+    "explanation": "Ha a rendszer előre tudja, mely lapokra lesz szükség (pl. szekvenciális olvasásnál), azokat még a tényleges hivatkozás előtt betöltheti, így a program kevesebb laphibát szenved el.",
+    "trueFalse": false
+  },
+  {
+    "n": 41,
+    "question": "A lapelőrejelzés lényege, hogy a futás során megpróbálja megjósolni, melyik lapra lesz szükség.",
+    "answers": [
+      "melyik lapra lesz szükség"
+    ],
+    "explanation": "A working-set modell és a hozzáférési lokalitás elve alapján gyakran jó eséllyel becsülhető, hogy a következő hivatkozások milyen lapokra irányulnak.",
+    "trueFalse": false
+  },
+  {
+    "n": 42,
+    "question": "A mikrokernel(-es rendszerek) hibaizolációja jobb a monolitikus kerneleknél.",
+    "answers": [
+      "Igaz"
+    ],
+    "explanation": "A mikrokernelben sok szolgáltatás (fájlrendszer, driverek) felhasználói térben fut. Ha ezek összeomlanak, a kernel magja és más szolgáltatások jellemzően működőképesek maradnak.",
+    "trueFalse": true
+  },
+  {
+    "n": 43,
+    "question": "A mikrokernel alapvetően elosztott rendszer felépítésű.",
+    "answers": [
+      "Hamis"
+    ],
+    "explanation": "A mikrokernel nem eleve elosztott; csupán a szolgáltatásokat szervezi külön folyamatokba. Erre lehet elosztott rendszert építeni, de önmagában a mikrokernel nem jelenti azt, hogy a rendszer több gépre oszlik.",
+    "trueFalse": true
+  },
+  {
+    "n": 44,
+    "question": "A mikrokerneles architektúrákban a szolgáltatások többsége nem a kernelben, hanem felhasználói térben fut.",
+    "answers": [
+      "felhasználói térben"
+    ],
+    "explanation": "Ez a mikrokernel lényege: a kernel minimális (üzenetküldés, ütemezés, memória alapjai), minden más user-space szerverfolyamatban fut.",
+    "trueFalse": false
+  },
+  {
+    "n": 45,
+    "question": "A szinkronizáció megvalósítása szükségképpen maga után vonja a taszkok várakoztatását.",
+    "answers": [
+      "Hamis"
+    ],
+    "explanation": "Vannak nem blokkoló szinkronizációs technikák (lock-free struktúrák, RCU, atomic műveletek), ahol a szálak nem feltétlen várakoznak egymásra, mégis konzisztens állapotot tartanak fenn.",
+    "trueFalse": true
+  },
+  {
+    "n": 46,
+    "question": "A taszk egy ütemezés alatt álló program. (Mi a definíciója?)",
+    "answers": [
+      "ütemezés"
+    ],
+    "explanation": "Taszk = a kernel által ütemezett végrehajtási egység. Logikailag program + adatai + vezérlő információ (regiszterek, állapot, stb.).",
+    "trueFalse": false
+  },
+  {
+    "n": 47,
+    "question": "A taszk a következő komponensekből épül fel: programkód, adat, vezérlő információ.",
+    "answers": [
+      "programkód, adat, vezérlő információ"
+    ],
+    "explanation": "A programkód a végrehajtandó utasítások, az adatterület (heap, stack, globális adatok) a feldolgozandó információ, a vezérlő információ (PCB) tartalmazza az ütemezéshez és menedzsmenthez szükséges metaadatokat.",
+    "trueFalse": false
+  },
+  {
+    "n": 48,
+    "question": "Memóriakezelésben a copy-on-write technika lehetővé teszi, hogy két taszk ugyanazt a fizikai memóriát használja.",
+    "answers": [
+      "Igaz"
+    ],
+    "explanation": "Fork után a szülő és gyerek folyamat ugyanazokat a lapokat osztja meg, amíg csak olvasnak. Íráskor a lap másolatot kap (COW), így a módosítás izolált marad.",
+    "trueFalse": true
+  },
+  {
+    "n": 49,
+    "question": "A(z) átbocsátási képesség meghatározza az időegység alatt elvégzett feladatok számát.",
+    "answers": [
+      "átbocsátási képesség"
+    ],
+    "explanation": "Throughput = hány műveletet / taszkot / tranzakciót tud a rendszer időegység alatt befejezni. Nem keverendő össze a válaszidővel.",
+    "trueFalse": false
+  },
+  {
+    "n": 50,
+    "question": "Egy taszk akár úgy is futó állapotba kerülhet, hogy egyetlen hozzá rendelt memóriakerete sincs.",
+    "answers": [
+      "Hamis"
+    ],
+    "explanation": "Futni csak olyan taszk tud, amelynek legalább egy lapja jelen van a memóriában (kód + stack). Laphibák persze előfordulhatnak, de null kerettel nem tudna értelmesen futni.",
+    "trueFalse": true
+  },
+  {
+    "n": 51,
+    "question": "Egy rendszerben preemptív ütemező működik. A taszk saját döntése alapján végrehajthat Fut → Futásra kész állapotátmenetet, de Futásra kész → Fut állapotátmenetet nem.",
+    "answers": [
+      "Fut → Futásra kész"
+    ],
+    "explanation": "A taszk például yield() vagy blokkoló rendszerhívás segítségével önként átadhatja a CPU-t. A „Futásra kész → Fut” átmenetről mindig a scheduler dönt, nem maga a taszk.",
+    "trueFalse": false
+  },
+  {
+    "n": 52,
+    "question": "Egy preemptív ütemező végrehajthat Fut → Futásra kész állapotátmenetet egy taszkon, míg egy kooperatív nem. Fut → Várakozik állapotátmenetet egyetlen ütemező sem hajt végre taszkon önmagában (ez rendszerhívás / I/O eredménye).",
+    "answers": [
+      "Fut → Futásra kész (preemptív tudja)",
+      "Fut → Várakozik (nem az ütemező miatt történik, hanem I/O vagy sync művelet miatt)"
+    ],
+    "explanation": "Preemptív ütemező időzítő megszakításra elveheti a CPU-t, kooperatívnál csak a taszk önként adja át. A várakozásba kerülés oka általában az erőforrás-várakozás, nem maga a scheduler.",
+    "trueFalse": false
+  },
+  {
+    "n": 53,
+    "question": "A taszkok állapotváltozásai alapvetően megszakítások miatt következnek be.",
+    "answers": [
+      "megszakítások"
+    ],
+    "explanation": "Időzítő megszakítás váltja ki a periodikus ütemezést, eszközmegszakítás jelzi az I/O befejeződését. A taszk saját utasításai rendszerhívásokat hívnak, de az állapotváltás végrehajtása tipikusan megszakítási kontextusban történik.",
+    "trueFalse": false
+  },
+  {
+    "n": 54,
+    "question": "A preemptív multitasking lehetővé teszi, hogy az operációs rendszer felfüggesszen egy feladatot akkor is, ha az nem adta át az irányítást önként.",
+    "answers": [
+      "Igaz"
+    ],
+    "explanation": "Ez a preemptív modell lényege: a kernel időzítő megszakítás hatására dönthet úgy, hogy másik taszkra vált, függetlenül attól, hogy a futó taszk kész volt-e erre.",
+    "trueFalse": true
+  },
+  {
+    "n": 55,
+    "question": "Nem-preemptív multitasking esetén a task csak akkor áll le, ha maga adja át az irányítást.",
+    "answers": [
+      "Igaz"
+    ],
+    "explanation": "Kooperatív rendszerekben a taszk felelőssége, hogy időnként visszaadja a CPU-t (pl. üzenetkör végén). Ha ezt nem teszi, „lefagyaszthatja” a rendszert.",
+    "trueFalse": true
+  },
+  {
+    "n": 56,
+    "question": "A preemptív multitasking támogatása az MMU segítségével történik.",
+    "answers": [
+      "Hamis"
+    ],
+    "explanation": "A preemptív váltást főleg az időzítő hardver (timer) és az ütemező algoritmus biztosítja. Az MMU a memóriavédelmet és lapkezelést szolgálja; nem feltétlen kell preemptív ütemezéshez.",
+    "trueFalse": true
+  },
+  {
+    "n": 57,
+    "question": "Az x86-os rendszerekben a kontextusváltás során a vezérlés a megszakítási vektor alapján meghatározott handlerhez kerül.",
+    "answers": [
+      "Igaz"
+    ],
+    "explanation": "A megszakítási vektor tábla megadja, mely címre ugorjon a CPU adott megszakításkor. A handler végzi az állapotmentést, majd hívhatja a scheduler kódját.",
+    "trueFalse": true
+  },
+  {
+    "n": 58,
+    "question": "A megszakításkezelők mindig visszatérnek ugyanoda, ahol a megszakítás keletkezett.",
+    "answers": [
+      "Igaz (ha nincs exec / task-váltás, logikailag ide tér vissza végül)"
+    ],
+    "explanation": "A hardver visszaállítja az előző contextet (EIP/RIP, regiszterek), így az utasításfolyam onnan folytatódik. Ha közben másik taszkot kezdtünk futtatni, a visszatérés logikailag az eredeti helyre mutat, de másik taszk is futhatott a kettő között.",
+    "trueFalse": false
+  },
+  {
+    "n": 59,
+    "question": "A rendszerhívás egy olyan mechanizmus, amellyel a felhasználói programok elérhetik a kernel szolgáltatásait.",
+    "answers": [
+      "Igaz"
+    ],
+    "explanation": "A system call egy ellenőrzött átjáró user mód és kernel mód között. Példák: read, write, fork, execve, open.",
+    "trueFalse": true
+  },
+  {
+    "n": 60,
+    "question": "A kernel és a felhasználói tér közötti váltás mindig az operációs rendszer vezérlése alatt történik.",
+    "answers": [
+      "Igaz"
+    ],
+    "explanation": "A CPU privilégiumszintje csak meghatározott utasításokkal/rutinokon keresztül váltható (syscall, interrupt, return from interrupt). A kernel ellenőrzi a paramétereket, és így tartja kézben a váltásokat.",
+    "trueFalse": true
+  },
+  {
+    "n": 61,
+    "question": "Az exec() rendszerhívás új folyamatot hoz létre.",
+    "answers": [
+      "Hamis"
+    ],
+    "explanation": "Új folyamatot a fork() (vagy hasonló) hoz létre. Az exec() a jelenlegi folyamat címterét cseréli le egy új programra, PID nem változik.",
+    "trueFalse": true
+  },
+  {
+    "n": 62,
+    "question": "A folyamat egy taszk, ami a rendszer számára látható. A szál (thread) egy taszk, ami a rendszer számára nem látható (a felhasználó számára gyakran „láthatatlan”, de a kernel számára igen).",
+    "answers": [
+      "folyamat: látható (külön PID, erőforrások)",
+      "szál: nem látható (logikai végrehajtási egység ugyanazon folyamaton belül, megosztott",
+      "címteret használ)"
+    ],
+    "explanation": "A vizsgán általában azt akarják, hogy tudd: a folyamat rendelkezik önálló címtérrel, míg a szál a folyamat erőforrásait osztja meg. A kernel mindkettőt ütemezheti, de az OS eszközökben (ps, top) tipikusan a folyamat a fő egység.",
+    "trueFalse": false
+  },
+  {
+    "n": 63,
+    "question": "A kemény valós-idejű rendszerek helyes működésük esetén 1 valószínűséggel szolgáltatnak eredményt a megadott időkereten belül.",
+    "answers": [
+      "1"
+    ],
+    "explanation": "Hard real-time esetén a határidő soha nem sérthető (matematikailag P=1). Soft RT rendszerek megengednek néha csúszást.",
+    "trueFalse": false
+  },
+  {
+    "n": 64,
+    "question": "Kernel (védett) módban egy folyamat kontextusban a megszakításkezelők (interrupt handlerek) kezelik a megszakításokat.",
+    "answers": [
+      "megszakításkezelők / interrupt handlerek"
+    ],
+    "explanation": "A megszakítás belépési pontját a vektortábla adja, innen indul a handler, amely kernel módban fut, és az adott folyamat (vagy kernel) kontextusában intézi az eseményt.",
+    "trueFalse": false
+  },
+  {
+    "n": 65,
+    "question": "Kernel kontextusban és felhasználói módban egyszerre nem történhet semmilyen tevékenység ugyanazon CPU-mag számára.",
+    "answers": [
+      "Igaz (egy magon vagy user, vagy kernel mód fut)"
+    ],
+    "explanation": "Egy adott pillanatban egy CPU-mag vagy kernel, vagy user módban van. Multicore rendszeren persze több mag különböző módokban lehet.",
+    "trueFalse": false
+  },
+  {
+    "n": 66,
+    "question": "A malloc() hívás kiadása nem jelenti azt, hogy a kernel memóriakezelője azonnal allokál akár csak egyetlen további keretet is a taszk számára.",
+    "answers": [
+      "Igaz"
+    ],
+    "explanation": "A malloc tipikusan csak virtuális címtartományt foglal, a fizikai lapok pedig első használatkor (page fault) kerülnek kiosztásra. Ez a „lazy allocation”.",
+    "trueFalse": true
+  },
+  {
+    "n": 67,
+    "question": "A virtuális memóriakezelés a(z) copy-on-write technikát alkalmazza a frissen behozott lapok (allokált keretek) felszabadításának megakadályozására.",
+    "answers": [
+      "copy-on-write (COW)"
+    ],
+    "explanation": "A frissen behozott vagy megosztott lapokat írásvédettként jelöljük. Írási kísérletkor laphiba keletkezik, és csak ekkor készül külön példány; így nem dobunk el még használt lapot.",
+    "trueFalse": false
+  },
+  {
+    "n": 68,
+    "question": "Előfordulhat, hogy különböző taszkokhoz tartozó, eltérő virtuális memóriacímek ugyanarra a fizikai címre képeződnek le.",
+    "answers": [
+      "Igaz"
+    ],
+    "explanation": "Ez történik például megosztott könyvtárak (shared libraries), megosztott memória (shm) használatakor. Külön virtuális cím, azonos fizikai lap.",
+    "trueFalse": true
+  },
+  {
+    "n": 69,
+    "question": "Két, egymástól független Unix folyamat megegyező virtuális címen általában eltérő adatot lát, de előfordulhat olyan eset, amikor ott például ugyanaz a programkód található.",
+    "answers": [
+      "Igaz"
+    ],
+    "explanation": "A virtuális címterek egymástól függetlenek. Ugyanaz a virtuális cím (pl. 0x400000) más fizikai lapra mutat, kivéve megosztott kódot (text segment) vagy shared memóriát.",
+    "trueFalse": true
+  },
+  {
+    "n": 70,
+    "question": "Amikor virtualizáció során a virtuális hardver alapvetően megegyezik a fizikálissal, az az ún. hardveres (teljes) virtualizáció / paravirtualizációtól független full virtualization. Itt vizsgán jellemző válasz: teljes virtualizáció.",
+    "answers": [
+      "teljes virtualizáció"
+    ],
+    "explanation": "Full virtualization esetén a vendég OS „úgy érzi”, hogy natív hardveren fut, a virtuális hardver kompatibilis a fizikálissal.",
+    "trueFalse": false
+  },
+  {
+    "n": 71,
+    "question": "Amikor virtualizáció során a virtuális hardver jellegében eltér a fizikaitól, az az ún. emuláció.",
+    "answers": [
+      "emuláció"
+    ],
+    "explanation": "Például x86 gép ARM processzort emulál; ilyenkor a virtuális hardver nem egyezik a valódival, a teljes CPU-architektúrát is emulálni kell.",
+    "trueFalse": false
+  },
+  {
+    "n": 72,
+    "question": "A bináris keresőfát alkalmazó Linux ütemezőben a beszúrás művelete gyorsabban elvégezhető, mintha láncolt listát alkalmazna.",
+    "answers": [
+      "Igaz"
+    ],
+    "explanation": "Láncolt listában a beszúrás O(1), de a keresés O(n). Ütemezésnél tipikusan a megfelelő hely (pl. prioritás/időkvantum szerinti) megtalálása drága. Bináris keresőfában log időben lehet keresni/illeszteni (O(log n)), ami nagy taszkszámnál hatékonyabb.",
+    "trueFalse": true
+  },
+  {
+    "n": 73,
+    "question": "A naplózó fájlrendszerek naplója a metaadatokon végrehajtott műveleteket tartalmazza, esetenként (pl. beállítható módon) kiegészítve azokat az adatblokkokon végrehajtott műveletekkel is.",
+    "answers": [
+      "metaadat-műveletek",
+      "adatműveletek (opcionálisan)"
+    ],
+    "explanation": "Ext3/Ext4-ben választható mód: csak metaadat journaling vagy teljes data journaling. A napló célja, hogy crash után konzisztens állapotba legyen visszaállítható a fájlrendszer.",
+    "trueFalse": false
+  },
+  {
+    "n": 74,
+    "question": "Melyik az az adatátviteli szemantika, amelynél a küldő fél elveszíti a hozzáférését az adatokhoz?",
+    "answers": [
+      "move (átadási) szemantika / tulajdon-átadás"
+    ],
+    "explanation": "Copy szemantikánál mindkét fél birtokolja az adatot, reference szemantikánál közös hivatkozás van. Move szemantikánál az adathoz való hozzáférés joga ténylegesen átkerül a címzetthez.",
+    "trueFalse": false
+  },
+  {
+    "n": 75,
+    "question": "Állítsa párba az alábbi kommunikációs megoldásokat és jellemzőiket! • Direkt, aszimmetrikus kommunikációt biztosít → csővezetékek (pipe / named pipe) • Indirekt kommunikációs megoldás → üzenetsor / mailbox / hálózati kommunikáció (sockets)",
+    "answers": [
+      "Direkt, aszimmetrikus → csővezetékek",
+      "Indirekt → üzenetsor / mailbox / hálózat"
+    ],
+    "explanation": "Direktnél a kommunikáló felek egymást címzik (pl. pipe: író → olvasó). Indirektnél valamilyen köztes objektum (üzenetsor, mailbox, port) azonosítja a kommunikációs végpontot.",
+    "trueFalse": false
+  },
+  {
+    "n": 76,
+    "question": "A logikai kötetkezelés (LVM) során a fizikai köteteket (PV) a kötetcsoportokhoz (VG) rendeljük.",
+    "answers": [
+      "fizikai köteteket (PV) → kötetcsoportokhoz (VG)"
+    ],
+    "explanation": "Az LVM hierarchia: PV → VG → LV. Először a fizikai diszk(ek)ből PV-ket hozunk létre, ezeket egy vagy több VG-be szervezzük, ebből vágunk LV-ket.",
+    "trueFalse": false
+  }
+]
