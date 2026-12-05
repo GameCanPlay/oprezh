@@ -101,7 +101,7 @@ function PagingTable({ result, frames, title }) {
 }
 
 // Hivatkozásonkénti legördülő (a ZH „Betöltés:” sora). A `prefilled` első elemeket a feladat megadta.
-function ActionsInput({ q, sample, expected, value, onChange, fields }) {
+export function ActionsInput({ q, sample, expected, value, onChange, fields }) {
   const refs = sample.refs;
   const from = q.prefilled ?? 0;
   const opts = pagingOptions(sample, q);

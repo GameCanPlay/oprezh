@@ -44,16 +44,18 @@ function cellClass(f) {
   return `field-cell ${f && !f.skipped ? (f.ok ? 'is-ok' : 'is-bad') : ''}`;
 }
 
-function DeadlockQuestion({ q, tasks, resources, value, onChange, fields, round, onRound }) {
+export function DeadlockQuestion({ q, tasks, resources, value, onChange, fields, round, onRound }) {
   const fieldOf = (key) => fields?.find((f) => f.key === key);
   if (q.type === 'roundOps') {
     const v = value || {};
     return (
       <>
-        <label className="round-picker">
-          Kör:{' '}
-          <input type="number" min="1" value={round} onChange={(e) => onRound(Math.max(1, Number(e.target.value) || 1))} style={{ width: 64 }} />
-        </label>
+        {onRound && (
+          <label className="round-picker">
+            Kör:{' '}
+            <input type="number" min="1" value={round} onChange={(e) => onRound(Math.max(1, Number(e.target.value) || 1))} style={{ width: 64 }} />
+          </label>
+        )}
         <div className="field-grid">
           {tasks.map((t) => {
             const f = fieldOf(t.id);

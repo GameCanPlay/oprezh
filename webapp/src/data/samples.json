@@ -756,5 +756,180 @@
       "knownDiscrepancy": null,
       "note": null
     }
+  ],
+  "laptabla": [
+    {
+      "id": "2025-zh-7",
+      "source": { "year": 2025, "exam": "ZH", "question": 7, "file": "anyagok/korabbi_zhk/2025/Feladatsor/2025-ZH-Feladatsor-3.png" },
+      "otherSources": [
+        { "year": 2023, "exam": "pót ZH", "question": 11, "file": "anyagok/korabbi_zhk/2023/Pót/4.png" }
+      ],
+      "title": "Hol van a taszk lapja? (6. és 5. lap)",
+      "text": "Válaszolja meg a lenti kérdéseket az alábbi ábra alapján! (A taszk laptáblája a diszk blokk leíróval, mellette a kerettábla.)",
+      "figure": {
+        "pages": [
+          { "page": 1, "frame": 43, "valid": false, "device": "swap", "block": 5 },
+          { "page": 2, "frame": 43, "valid": true, "device": "swap", "block": 3 },
+          { "page": 3, "frame": null, "valid": false, "device": "ZF", "block": null },
+          { "page": 4, "frame": null, "valid": false, "device": "ZF", "block": null },
+          { "page": 5, "frame": 57, "valid": false, "device": "swap", "block": 36 },
+          { "page": 6, "frame": 22, "valid": true, "device": "swap", "block": 13 },
+          { "page": 7, "frame": 65, "valid": false, "device": "swap", "block": 5 },
+          { "page": 8, "frame": 13, "valid": false, "device": null, "block": 3 },
+          { "page": 9, "frame": 62, "valid": false, "device": "swap", "block": 6 }
+        ],
+        "frames": [
+          { "frame": 13, "state": "szabad", "acc": 0, "dirty": false },
+          { "frame": 22, "state": "foglalt", "acc": 1, "dirty": false },
+          { "frame": 43, "state": "foglalt", "acc": 2, "dirty": true },
+          { "frame": 55, "state": "szabad", "acc": 0, "dirty": false },
+          { "frame": 56, "state": "szabad", "acc": 0, "dirty": false },
+          { "frame": 57, "state": "foglalt", "acc": 1, "dirty": false },
+          { "frame": 62, "state": "foglalt", "acc": 2, "dirty": true }
+        ]
+      },
+      "feladatsorId": "fs-070",
+      "questions": [
+        {
+          "id": "loc-6",
+          "type": "pageLocation",
+          "page": 6,
+          "prompt": "Hol van a taszk 6. lapja?",
+          "choices": ["a 22. keretben", "a háttértáron", "még sehol"],
+          "feladatsorBlank": 0,
+          "moodle": [
+            { "given": "a 22. keretben", "correct": true, "from": "2025 ZH" },
+            { "given": "a 22. keretben", "correct": true, "from": "2023 pót ZH" }
+          ]
+        },
+        {
+          "id": "loc-5",
+          "type": "pageLocation",
+          "page": 5,
+          "prompt": "Hol van a taszk 5. lapja?",
+          "choices": ["a 22. keretben", "a háttértáron", "még sehol"],
+          "feladatsorBlank": 1,
+          "moodle": [
+            { "given": "a háttértáron", "correct": true, "from": "2025 ZH" },
+            { "given": "még sehol", "correct": false, "from": "2023 pót ZH" }
+          ]
+        }
+      ],
+      "moodleStatus": "2025 ZH: mindkét válasz ✓ (6. lap: a 22. keretben, 5. lap: a háttértáron). 2023 pót ZH 11.: a 6. lap ✓, az 5. lapra beadott „még sehol” ✗.",
+      "knownDiscrepancy": null,
+      "note": "A 8. lap sora (13 N, üres eszköz, 3. blokk) az ábra alapján nem egyértelmű, ezért arra nincs kérdés."
+    },
+    {
+      "id": "2024-zh-4",
+      "source": { "year": 2024, "exam": "ZH", "question": 4, "file": "anyagok/korabbi_zhk/2024/2024. 12. 05. Zárthelyi - 2. rész - feladatsor.png" },
+      "title": "Hol van a taszk lapja? (1. és 2. lap)",
+      "text": "Válaszolja meg a lenti kérdéseket az alábbi ábra alapján! (A taszk laptáblája a diszk blokk leíróval, mellette a kerettábla.)",
+      "figure": {
+        "pages": [
+          { "page": 1, "frame": 43, "valid": false, "device": "swap", "block": 5 },
+          { "page": 2, "frame": 43, "valid": true, "device": "swap", "block": 3 },
+          { "page": 3, "frame": null, "valid": false, "device": "ZF", "block": null },
+          { "page": 4, "frame": null, "valid": false, "device": "ZF", "block": null },
+          { "page": 5, "frame": 57, "valid": false, "device": "swap", "block": 36 },
+          { "page": 6, "frame": 13, "valid": false, "device": "swap", "block": 13 },
+          { "page": 7, "frame": 65, "valid": false, "device": "swap", "block": 5 },
+          { "page": 8, "frame": 13, "valid": false, "device": null, "block": 3 },
+          { "page": 9, "frame": 62, "valid": false, "device": "swap", "block": 6 }
+        ],
+        "frames": [
+          { "frame": 13, "state": "szabad", "acc": 0, "dirty": false },
+          { "frame": 22, "state": "foglalt", "acc": 1, "dirty": false },
+          { "frame": 43, "state": "foglalt", "acc": 2, "dirty": true },
+          { "frame": 55, "state": "szabad", "acc": 0, "dirty": false },
+          { "frame": 56, "state": "szabad", "acc": 0, "dirty": false },
+          { "frame": 57, "state": "foglalt", "acc": 1, "dirty": false },
+          { "frame": 62, "state": "foglalt", "acc": 2, "dirty": true }
+        ]
+      },
+      "feladatsorId": "fs-076",
+      "questions": [
+        {
+          "id": "loc-1",
+          "type": "pageLocation",
+          "page": 1,
+          "prompt": "Hol van a taszk 1. lapja?",
+          "choices": ["a 43. keretben", "a háttértáron"],
+          "feladatsorBlank": 0,
+          "moodle": [
+            { "given": "a háttértáron", "correct": true }
+          ]
+        },
+        {
+          "id": "loc-2",
+          "type": "pageLocation",
+          "page": 2,
+          "prompt": "Hol van a taszk 2. lapja?",
+          "choices": ["a 43. keretben", "a háttértáron"],
+          "feladatsorBlank": 1,
+          "moodle": [
+            { "given": "a 43. keretben", "correct": true }
+          ]
+        }
+      ],
+      "moodleStatus": "Mindkét válasz ✓ (1. lap: a háttértáron, 2. lap: a 43. keretben). Ezen az ábrán a 6. lap sora „13 N swap 13” (a másik ZH-ábrán „22 I swap 13”).",
+      "knownDiscrepancy": null,
+      "note": "A 8. lap sora (13 N, üres eszköz, 3. blokk) az ábra alapján nem egyértelmű, ezért arra nincs kérdés."
+    },
+    {
+      "id": "2024-i-7",
+      "source": { "year": 2024, "exam": "I. turnus", "question": 7, "file": "anyagok/korabbi_zhk/2024/2024-I.trunus/feladat4.png" },
+      "title": "Mit csinál a memóriakezelő hivatkozáskor? (3. és 1. lap)",
+      "text": "Válaszolja meg a lenti kérdéseket az alábbi ábra alapján! (A taszk laptáblája a diszk blokk leíróval, mellette a kerettábla.)",
+      "figure": {
+        "pages": [
+          { "page": 1, "frame": 43, "valid": false, "device": "swap", "block": 5 },
+          { "page": 2, "frame": 43, "valid": true, "device": "swap", "block": 3 },
+          { "page": 3, "frame": null, "valid": false, "device": "ZF", "block": null },
+          { "page": 4, "frame": null, "valid": false, "device": "ZF", "block": null },
+          { "page": 5, "frame": 57, "valid": false, "device": "swap", "block": 36 },
+          { "page": 6, "frame": 22, "valid": true, "device": "swap", "block": 13 },
+          { "page": 7, "frame": 65, "valid": false, "device": "swap", "block": 5 },
+          { "page": 8, "frame": 13, "valid": false, "device": null, "block": 3 },
+          { "page": 9, "frame": 62, "valid": false, "device": "swap", "block": 6 }
+        ],
+        "frames": [
+          { "frame": 13, "state": "szabad", "acc": 0, "dirty": false },
+          { "frame": 22, "state": "foglalt", "acc": 1, "dirty": false },
+          { "frame": 43, "state": "foglalt", "acc": 2, "dirty": true },
+          { "frame": 55, "state": "szabad", "acc": 0, "dirty": false },
+          { "frame": 56, "state": "szabad", "acc": 0, "dirty": false },
+          { "frame": 57, "state": "foglalt", "acc": 1, "dirty": false },
+          { "frame": 62, "state": "foglalt", "acc": 2, "dirty": true }
+        ]
+      },
+      "feladatsorId": "fs-092",
+      "questions": [
+        {
+          "id": "action-3",
+          "type": "loadAction",
+          "page": 3,
+          "prompt": "Mit csinál a memóriakezelő, amikor a 3. lapra hivatkozik a taszk?",
+          "choices": ["Betölt egy adott lapot egy szabad keretbe.", "Lefoglal egy szabad keretet, és kinullázza."],
+          "feladatsorBlank": 0,
+          "moodle": [
+            { "given": "Lefoglal egy szabad keretet, és kinullázza.", "correct": true }
+          ]
+        },
+        {
+          "id": "action-1",
+          "type": "loadAction",
+          "page": 1,
+          "prompt": "Mit csinál a memóriakezelő, amikor a 1. lapra hivatkozik a taszk?",
+          "choices": ["Betölt egy adott lapot egy szabad keretbe.", "Lefoglal egy szabad keretet, és kinullázza."],
+          "feladatsorBlank": 1,
+          "moodle": [
+            { "given": "Betölt egy adott lapot egy szabad keretbe.", "correct": true }
+          ]
+        }
+      ],
+      "moodleStatus": "Mindkét válasz ✓ (3. lap: kinullázott keret, 1. lap: betöltés egy szabad keretbe).",
+      "knownDiscrepancy": null,
+      "note": "A 8. lap sora (13 N, üres eszköz, 3. blokk) az ábra alapján nem egyértelmű, ezért arra nincs kérdés."
+    }
   ]
 }

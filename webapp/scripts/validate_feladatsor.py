@@ -66,6 +66,67 @@ def check_blank(b, typ, palette):
     return errs
 
 
+def is_int(x):
+    return isinstance(x, int) and not isinstance(x, bool)
+
+
+def check_figure_data(fig):
+    """A laptábla-ábra sémája: pages[{page,frame,valid,device,block}], frames[{frame,state,acc,dirty}], vaddr?."""
+    errs = []
+    if not isinstance(fig, dict):
+        return ['figureData: nem objektum']
+    extra = set(fig) - {'pages', 'frames', 'vaddr'}
+    if extra:
+        errs.append('figureData: ismeretlen kulcs: %s' % ', '.join(sorted(extra)))
+    pages, frames = fig.get('pages'), fig.get('frames')
+    if not isinstance(pages, list) or not pages:
+        errs.append('figureData: üres pages')
+        pages = []
+    if not isinstance(frames, list) or not frames:
+        errs.append('figureData: üres frames')
+        frames = []
+    for i, p in enumerate(pages):
+        where = 'figureData pages[%d]' % i
+        if not isinstance(p, dict) or set(p) != {'page', 'frame', 'valid', 'device', 'block'}:
+            errs.append('%s: a kulcsok page, frame, valid, device, block' % where)
+            continue
+        if not is_int(p['page']):
+            errs.append('%s: page nem egész' % where)
+        if p['frame'] is not None and not is_int(p['frame']):
+            errs.append('%s: frame nem egész vagy null' % where)
+        if not isinstance(p['valid'], bool):
+            errs.append('%s: valid nem bool' % where)
+        if p['device'] is not None and not is_str(p['device']):
+            errs.append('%s: device nem szöveg vagy null' % where)
+        if p['block'] is not None and not is_int(p['block']):
+            errs.append('%s: block nem egész vagy null' % where)
+    for i, f in enumerate(frames):
+        where = 'figureData frames[%d]' % i
+        if not isinstance(f, dict) or set(f) != {'frame', 'state', 'acc', 'dirty'}:
+            errs.append('%s: a kulcsok frame, state, acc, dirty' % where)
+            continue
+        if not is_int(f['frame']):
+            errs.append('%s: frame nem egész' % where)
+        if f['state'] not in ('szabad', 'foglalt'):
+            errs.append('%s: ismeretlen state: %r' % (where, f['state']))
+        if not is_int(f['acc']) or f['acc'] < 0:
+            errs.append('%s: acc nem nemnegatív egész' % where)
+        if not isinstance(f['dirty'], bool):
+            errs.append('%s: dirty nem bool' % where)
+    nums = [p.get('page') for p in pages if isinstance(p, dict)]
+    if len(set(map(repr, nums))) != len(nums):
+        errs.append('figureData: ismétlődő lapszám')
+    nums = [f.get('frame') for f in frames if isinstance(f, dict)]
+    if len(set(map(repr, nums))) != len(nums):
+        errs.append('figureData: ismétlődő keretszám')
+    if 'vaddr' in fig:
+        v = fig['vaddr']
+        if not isinstance(v, dict) or set(v) != {'page', 'offset'} or not is_int(v['page']) \
+                or not is_int(v['offset']) or v['offset'] < 0:
+            errs.append('figureData: vaddr alakja {page, offset} (egészek)')
+    return errs
+
+
 def check_item(q, strict):
     errs = []
     if not isinstance(q, dict):
@@ -85,6 +146,10 @@ def check_item(q, strict):
         errs.append('topicLabel nem egyezik: %r' % q.get('topicLabel'))
     if 'figure' in q and not is_str(q['figure']):
         errs.append('üres figure')
+    if 'figureData' in q:
+        if 'figure' not in q:
+            errs.append('figureData szöveges figure nélkül')
+        errs += check_figure_data(q['figureData'])
     options = q.get('options')
     blanks = q.get('blanks')
     if typ in BLANK_TYPES:

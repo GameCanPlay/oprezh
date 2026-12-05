@@ -162,7 +162,7 @@ input[type='number'] { width: 80px; }
 .grow { flex: 1; }
 
 /* Quiz */
-.quiz-bar { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); margin-bottom: 16px; flex-wrap: wrap; position: sticky; top: 54px; background: var(--panel); z-index: 5; }
+.quiz-bar { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); margin-bottom: 16px; flex-wrap: wrap; position: sticky; top: var(--topbar-h, 54px); background: var(--panel); z-index: 5; }
 .timer { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 18px; }
 .timer.warn { color: var(--bad); }
 .quiz-list { display: flex; flex-direction: column; gap: 14px; }
@@ -286,7 +286,7 @@ table { border-collapse: collapse; width: 100%; }
 /* Tananyagok (PDF-nézegető) */
 .content.wide { max-width: 1400px; }
 .materials { display: grid; grid-template-columns: 260px 1fr; gap: 16px; align-items: start; }
-.materials-list { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px; box-shadow: var(--shadow); position: sticky; top: 74px; max-height: calc(100vh - 100px); overflow-y: auto; }
+.materials-list { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px; box-shadow: var(--shadow); position: sticky; top: calc(var(--topbar-h, 58px) + 16px); max-height: calc(100vh - var(--topbar-h, 58px) - 42px); overflow-y: auto; }
 .materials-group + .materials-group { margin-top: 10px; }
 .materials-group-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); padding: 6px 8px; }
 .materials-item { display: flex; justify-content: space-between; gap: 8px; width: 100%; text-align: left; background: none; border: none; border-radius: 7px; padding: 7px 8px; cursor: pointer; color: var(--ink); font-size: 14px; }
@@ -345,7 +345,6 @@ input[type='number'], input[type='text'], input[type='search'], select { backgro
 @media (max-width: 560px) {
   .content { padding: 16px 12px; }
   .panel { padding: 16px; }
-  .quiz-bar { top: 0; }
   .token { padding: 3px 7px; font-size: 13px; }
   .field-grid { flex-direction: column; align-items: flex-start; }
   .sample-picker, .sample-picker select { width: 100%; }
@@ -458,6 +457,71 @@ ol.fs-parts { list-style: decimal inside; }
   .fs-head .review-verdict { flex-basis: 100%; margin-left: 0; }
 }
 /* === Feladatsor-gyakorló vége === */
+
+/* ==== Laptábla-ábra és Laptábla gyakorló (feature/laptabla) ==== */
+.pt-figure { max-width: 100%; overflow-x: auto; margin-bottom: 12px; }
+.pt-tables { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: flex-start; }
+.pt-vaddr { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; font-size: 14px; }
+.pt-vaddr-label { font-weight: 700; color: var(--muted); }
+.pt-table { border-collapse: collapse; width: auto; font-size: 14px; font-variant-numeric: tabular-nums; background: var(--panel); }
+.pt-table caption { caption-side: bottom; padding-top: 6px; font-size: 13px; color: var(--muted); text-align: left; }
+.pt-table th, .pt-table td { border: 1px solid var(--line); padding: 3px 9px; text-align: center; }
+.pt-table thead th { border: none; font-size: 11px; font-weight: 600; color: var(--muted); padding-bottom: 2px; }
+.pt-table th.pt-num { border: none; text-align: right; font-weight: 600; padding-right: 6px; }
+.pt-frame { background: var(--bad-bg); }
+.pt-table .pt-disk-start { border-left: 3px double var(--muted); }
+.pt-table thead .pt-disk-start { border-left: none; }
+.pt-table tr.pt-hl td { background: var(--ok-bg); }
+.pt-table tr.pt-hl th.pt-num { color: var(--ok); }
+.pt-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (max-width: 480px) {
+  .pt-tables { gap: 10px 16px; }
+  .pt-table { font-size: 12px; }
+  .pt-table th, .pt-table td { padding: 2px 5px; }
+  .pt-table thead th { font-size: 10px; }
+}
+
+/* Laptábla gyakorló (LaptablaPractice.jsx) */
+.lt-rules { margin: 4px 0 14px; font-size: 14px; }
+.lt-rules summary { cursor: pointer; color: var(--muted); font-weight: 600; }
+.lt-rules ul { margin: 8px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.lt-cell { flex-wrap: wrap; max-width: 100%; }
+.lt-select { max-width: 100%; }
+.lt-explain { margin-top: 4px; }
+@media (max-width: 480px) {
+  .lt-cell, .lt-select { width: 100%; }
+}
+/* ==== Laptábla-ábra vége ==== */
+
+/* ==== ZH-szimuláció (feature/zh2-generator) ==== */
+.zh-modes { flex-direction: column; align-items: flex-start; gap: 6px; }
+.zh-rules { margin: 4px 0 14px; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.zh-template { margin: 0 0 12px; }
+.zh-head { flex-wrap: wrap; }
+.zh-origin-row { margin: -2px 0 10px; }
+.zh-origin { display: inline-block; max-width: 100%; font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 12px; border: 1px solid transparent; overflow-wrap: anywhere; }
+.zh-origin.real { background: var(--ok-bg); color: var(--ok); border-color: color-mix(in srgb, var(--ok) 40%, transparent); }
+.zh-origin.generated { background: var(--chip-bg); color: var(--brand); border-color: color-mix(in srgb, var(--brand) 40%, transparent); }
+.zh-item .question-block { margin-top: 10px; }
+.zh-calc-title { font-weight: 700; margin-bottom: 4px; }
+.zh-task-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+.zh-deadlock-table { width: auto; }
+.zh-deadlock-table th, .zh-deadlock-table td { padding: 4px 10px; font-family: ui-monospace, monospace; white-space: nowrap; }
+.zh-fieldset { border: none; margin: 0; padding: 0; min-width: 0; }
+.zh-fieldset:disabled .token-row:not(.token-answer) { display: none; }
+.zh-calc-answers { margin-top: 10px; padding: 8px 10px; background: var(--bg); border-radius: 6px; }
+.zh-summary { width: auto; min-width: 280px; }
+.zh-summary th { text-align: left; }
+.zh-warn { margin: 8px 0; }
+.zh-part1-details { margin: 10px 0 18px; }
+.zh-part1-details summary { cursor: pointer; font-weight: 600; color: var(--muted); margin-bottom: 10px; }
+@media (max-width: 480px) {
+  .zh-item { padding: 12px 10px; }
+  .zh-summary { min-width: 0; font-size: 13px; }
+  .zh-item .field-grid { min-width: 0; }
+}
+/* ==== ZH-szimuláció vége ==== */
 
 /* === Oktatófelület (okt-*) === */
 .okt h2 { margin: 18px 0 6px; font-size: 20px; }

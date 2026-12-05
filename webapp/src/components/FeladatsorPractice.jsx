@@ -1,13 +1,14 @@
 import { useState, useMemo } from 'react';
 import bank from '../data/feladatsor.json';
 import QuestionBody from './feladatsor/QuestionBody.jsx';
+import PageTableFigure from './PageTableFigure.jsx';
 import { hasInlineSlots, renderTemplate, splitCode } from './feladatsor/template.jsx';
 import { gradeQuestion, isAnswered, formatPoints } from '../engine/feladatsor.js';
 
 const DEFAULT_COUNT = 10;
 const FEHER_EXAM = '__feher__'; // a csak FEHER-gyűjteményből jövő tételek szűrőkulcsa
 
-const TYPE_LABELS = {
+export const TYPE_LABELS = {
   kitoltos: 'Kitöltős',
   legordulo: 'Legördülős',
   behuzos: 'Behúzós',
@@ -16,7 +17,7 @@ const TYPE_LABELS = {
   kodosszeallitas: 'Kódösszeállítás',
 };
 
-const STATUS = {
+export const STATUS = {
   helyes: { cls: 'ok', label: 'Helyes' },
   reszben: { cls: 'fs-reszben', label: 'Részben helyes' },
   hibas: { cls: 'bad', label: 'Helytelen' },
@@ -33,7 +34,7 @@ function shuffle(arr) {
 }
 
 // Kevert kezdősorrend, amely (n>1 esetén) nem azonos a helyessel.
-function shuffledOrder(items) {
+export function shuffledOrder(items) {
   if (items.length < 2) return [...items];
   let o;
   do o = shuffle(items);
@@ -94,7 +95,7 @@ function Uncertainty({ blank }) {
 }
 
 // A kiértékelés helyenkénti része.
-function ReviewParts({ q, grade }) {
+export function ReviewParts({ q, grade }) {
   if (q.type === 'feleletvalasztos') {
     const given = grade.parts[0].given;
     return (
@@ -163,7 +164,7 @@ function ReviewParts({ q, grade }) {
   );
 }
 
-function verdictText(q, grade) {
+export function verdictText(q, grade) {
   const st = STATUS[grade.status].label;
   const pts = `${formatPoints(grade.earned)}/${formatPoints(grade.max)} pont`;
   if (q.type === 'feleletvalasztos' || grade.status === 'nincs-valasz') return `${st} · ${pts}`;
@@ -173,7 +174,7 @@ function verdictText(q, grade) {
 }
 
 // A kérdés szövege a kiértékelésben: a helyek sorszámmal jelölve.
-function ReviewText({ q }) {
+export function ReviewText({ q }) {
   const mark = (i) => <span className="fs-mark">{i + 1}.</span>;
   if (q.type === 'kodosszeallitas') {
     const { lead, code } = splitCode(q.text);
@@ -189,7 +190,9 @@ function ReviewText({ q }) {
       <div className="review-statement fs-text">
         {hasInlineSlots(q.text) ? renderTemplate(q.text, mark) : q.text}
       </div>
-      {q.figure && (
+      {q.figureData ? (
+        <PageTableFigure figure={q.figureData} />
+      ) : q.figure && (
         <div className="fs-figure">
           <span className="fs-figure-label">Ábra (szövegesen):</span> {q.figure}
         </div>

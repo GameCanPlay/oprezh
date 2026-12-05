@@ -7,7 +7,11 @@ Bemenetek (scripts/sources/):
   feher_blocks.json          a FEHER-kidolgozás 76 blokkja (extract_feher.py kimenete)
   feladatsor_meta.json       kézi kiegészítések:
     "items": {"<csoport első fs-id-je>": {"topic", "explanation"?, "accept"?: {"<hely>": [...]},
-              "choices"?: {"<hely>": [...]}, "asType"?: "kitoltos", "useFeedback"?: false}}
+              "choices"?: {"<hely>": [...]}, "asType"?: "kitoltos", "useFeedback"?: false,
+              "figureId"?: "<figures kulcs>"}}
+    "figures": {"<id>": {"pages": [{"page", "frame", "valid", "device", "block"}],
+                         "frames": [{"frame", "state", "acc", "dirty"}], "vaddr"?: {"page", "offset"}}}
+               (a tételbe figureData-ként kerül; a szövege meg kell egyezzen a forrás figure-ével)
     "feher": {"<blokk n>": {"merge": ["fs-…"], "useExplanation": bool}
                          | {"new": {"type": "kitoltos", "text": "… {1} …", "answers": [...], "topic",
                                     "explanation"?, "accept"?}}
@@ -89,6 +93,20 @@ def answer_key(q):
     if is_matching(q):
         return ('parok', tuple(sorted((norm(b['prompt']), b['answer']) for b in q['blanks'])))
     return ('helyek', tuple(b['answer'] for b in q['blanks']))
+
+
+def figure_text(fig):
+    """A strukturált laptábla-ábra (meta figures) szöveges alakja, a forrás figure mezőjének formátumában."""
+    pages = []
+    for p in fig['pages']:
+        cells = ['-' if p['frame'] is None else str(p['frame']), 'I' if p['valid'] else 'N',
+                 '(üres)' if p['device'] is None else p['device']]
+        if p['block'] is not None:
+            cells.append(str(p['block']))
+        pages.append('%d: %s' % (p['page'], ' '.join(cells)))
+    frames = ['%d %s %d %d' % (f['frame'], f['state'], f['acc'], 1 if f['dirty'] else 0) for f in fig['frames']]
+    return ('Laptábla és diszk blokk leíró (lap: keret, valid, eszköz, blokk): %s. '
+            'Kerettábla (keret: állapot, acc, dirty): %s.' % ('; '.join(pages), '; '.join(frames)))
 
 
 def group_key(q):
@@ -230,6 +248,7 @@ def main():
     meta = load('feladatsor_meta.json', {'items': {}, 'feher': {}})
     meta_items = meta.get('items', {})
     meta_feher = meta.get('feher', {})
+    meta_figures = meta.get('figures', {})
     errors = []
 
     occs = [q for q in data.get('questions', []) if q['type'] in TYPES]
@@ -315,6 +334,17 @@ def main():
         item = {'id': None, 'type': typ, 'topic': topic, 'topicLabel': TOPICS[topic], 'text': first['text']}
         if first.get('figure'):
             item['figure'] = first['figure']
+        fid = m.get('figureId')
+        if fid:
+            data_fig = meta_figures.get(fid)
+            if data_fig is None:
+                errors.append('%s: ismeretlen figureId: %s' % (g.first, fid))
+            elif not first.get('figure'):
+                errors.append('%s: figureId (%s), de nincs szöveges figure' % (g.first, fid))
+            else:
+                if figure_text(data_fig) != first['figure']:
+                    errors.append('%s: a(z) %s ábra szövege eltér a forrás figure-étől' % (g.first, fid))
+                item['figureData'] = data_fig
         uncertain = False
         if g.type in BLANK_TYPES:
             blanks = []

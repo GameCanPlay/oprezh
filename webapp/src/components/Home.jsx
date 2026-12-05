@@ -21,6 +21,12 @@ const CARDS = [
     tag: '2. rész',
   },
   {
+    key: 'zh',
+    title: 'ZH-szimuláció',
+    desc: 'Véletlen 2. rész a korábbi feladatsorok összetételével: valódi ZH-feladatok és kapcsolható generált számolós feladatok, 30 perc, részpontozás. Teljes ZH is: előtte az 1. rész a 8 pontos kapuval.',
+    tag: '2. rész',
+  },
+  {
     key: 'scheduling',
     title: 'Ütemezés',
     desc: 'FCFS, SJF, SRTF, Round-Robin, prioritásos, többszintű, MFQ, 2 CPU. Gantt-diagram, időjellemzők; „oldd meg magad” mód és korábbi ZH-feladatok.',
@@ -30,6 +36,12 @@ const CARDS = [
     key: 'paging',
     title: 'Lapcsere',
     desc: 'FIFO, LRU, OPT és Óra (Second Chance), tárba fagyasztással. Lépésenkénti tábla, laphibaszám; „oldd meg magad” mód és korábbi ZH-feladatok.',
+    tag: 'számítás',
+  },
+  {
+    key: 'laptabla',
+    title: 'Laptábla',
+    desc: 'Laptábla, diszk blokk leíró és kerettábla: hol van a lap, mit tesz a memóriakezelő, kié a keret, mi a fizikai cím. Generált feladatok és a korábbi ZH-k ábrái, „oldd meg magad” móddal.',
     tag: 'számítás',
   },
   {

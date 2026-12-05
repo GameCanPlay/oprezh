@@ -69,7 +69,9 @@ nagyítás, keresés a szövegben).
 ## Mi hol van a kódban
 
 - `webapp/src/engine/`: a számítási feladatok megoldói, UI nélkül
-  (`scheduling.js` ütemezés, `paging.js` lapcsere, `deadlock.js` holtpont), valamint a
+  (`scheduling.js` ütemezés, `paging.js` lapcsere, `deadlock.js` holtpont, `laptabla.js` laptábla:
+  a laptábla, a diszk blokk leíró és a kerettábla értelmezése a ZH-konvenciók szerint, indoklás,
+  az ábra ellentmondásainak keresése és seedelt feladatgenerátor), valamint a
   feladatsor-gyakorló pontozómotorja (`feladatsor.js`: kitöltős válaszok normalizálása, arányos
   részpont, az azonos promptú helyek felcserélhetősége).
   Az `answers.js` a megoldó eredményéből kiszámítja egy kérdés helyes válaszát, és mezőnként
@@ -85,12 +87,30 @@ nagyítás, keresés a szövegben).
   magyarázatot, UI nélkül.
 - `webapp/src/components/`: a nézetek (kezdőlap, igaz-hamis teszt, feladatsor-gyakorló, ütemezés,
   lapcsere, holtpont, tananyagok). A `Materials.jsx` a PDF-nézegető; csak megnyitáskor töltődik le.
-  A `PracticeShared.jsx` a három számolós gyakorló közös elemei (módváltó, mintaválasztó,
+  A `PracticeShared.jsx` a számolós gyakorlók közös elemei (módváltó, mintaválasztó,
   zsetonsor-bevitel, ellenőrzés eredménye).
+  A `LaptablaPractice.jsx` a laptábla-gyakorló (generált és korábbi ZH-feladatok, „Kész megoldás”
+  és „Oldd meg magad” mód); a `PageTableFigure.jsx` a laptábla-ábrát rajzolja HTML-táblákkal, ezt
+  használja a laptábla-gyakorló és a feladatsor-gyakorló is (a `figureData` mezős kérdéseknél).
   A `FeladatsorPractice.jsx` a ZH 2. részének nem számolós kérdéseit gyakoroltatja (szűrés típus,
   témakör és vizsga szerint, időkorlát nélkül); a típusonkénti beviteli elemek a
   `components/feladatsor/` alatt vannak (`QuestionBody.jsx`, `DragBlanks.jsx` a behúzós és
   kódösszeállítós helyekhez egérrel és érintéssel, `OrderList.jsx` a sorrendhez).
+  A `ZhSimulation.jsx` (lusta betöltés) és a `components/zh/` a ZH-szimuláció: véletlen 2. rész
+  (30 perc), vagy teljes ZH az 1. résszel (15 igaz-hamis, 10 perc) és a 8 pontos kapuval.
+- `webapp/src/engine/zh2.js`: a ZH-szimuláció összeállítója és pontozója. Sablon-módszer: a 2. rész
+  egy véletlenül választott valódi 2024–2025-ös feladatsor szerkezetét másolja kérdésről kérdésre
+  (sorrend, típus, a nem számolós helyeknél a pontszám; a forrás a
+  `scripts/sources/feladatsor_questions.json`), és minden helyre egy azonos típusú feladatot tesz: a
+  nem számolós helyekre a `feladatsor.json` valódi ZH-tételeit, az igaz-hamis helyekre a korábbi
+  feladatsorok igaz-hamis kérdéseit, a számolós és laptábla-helyekre a `samples.json` mintáit vagy
+  (kapcsolhatóan, a helyek felén) generált feladatot. Nincs negatív pont; a több mezőből álló
+  feladat arányos részpontot kap (számolósnál: pont × jó mezők / összes mező). A 2. rész eredményét
+  45 pontra skálázzuk (a mostani ZH 2. része 45 pontos; az összeállítás nyers maximuma a régi
+  feladatok saját pontszámai miatt 32–60 pont is lehet). Teljes ZH-nál a 15 + 45 = 60 pontos
+  összegből számolunk; megfelelt: az 1. rész min. 60%-a és az összeg min. 40%-a (24 pont).
+- `webapp/src/engine/zhgen.js`: seedelt, ZH-szerű számolós feladatok (ütemezés, lapcsere, holtpont
+  a ZH-szabályokkal, laptábla) a samples.json mintáinak szövegével és kérdéseivel.
 - `webapp/src/components/oktato/`: az oktatófelület („Oktató: hogyan számoljuk?”). Az `OktatoView.jsx`
   a témakör- és altémaválasztó, az adatszerkesztő és az „Oldd meg magad a gyakorlóban” átlépés; a
   `Stepper.jsx` a közös léptető, a `RagGraph.jsx` az erőforrás-foglalási gráf. A témakörök
@@ -99,11 +119,17 @@ nagyítás, keresés a szövegben).
   `topics/<név>.jsx`, amely egy témakör-objektumot exportál, és egy sor a `topics.js` `TOPICS`
   tömbjében; a gyakorlókhoz nem kell nyúlni.
 - `webapp/src/data/questions.json`: az igaz-hamis kérdésbank.
-- `webapp/src/data/samples.json`: a korábbi ZH-k számolós feladatai (ütemezés, lapcsere, holtpont)
-  mintafeladatként, forrással (év, ZH vagy pót ZH, kérdésszám) és a Moodle-képernyőképeken beadott
-  válaszokkal.
+- `webapp/src/data/samples.json`: a korábbi ZH-k számolós feladatai (ütemezés, lapcsere, holtpont,
+  laptábla) mintafeladatként, forrással (év, ZH vagy pót ZH, kérdésszám) és a Moodle-képernyőképeken
+  beadott válaszokkal. A laptábla-minták az ábrát (`figure`) és a feladatsor-bank megfelelő tételét
+  (`feladatsorId`, a kérdéseknél `feladatsorBlank`) is megadják.
 - `webapp/scripts/check-solvers.mjs` (`npm run check:solvers`): ellenőrzi a megoldók
-  referenciaértékeit, és hogy minden mintafeladat Moodle-válasza egyezik a megoldó kimenetével.
+  referenciaértékeit (a laptáblánál az Ea06 21. diájának példáját), és hogy minden mintafeladat
+  Moodle-válasza egyezik a megoldó kimenetével. A laptábla-mintáknál azt is, hogy az ábra azonos a
+  `feladatsor.json` tételének `figureData`-jával, és a bank helyes válasza a motoréval; végül a
+  generátort az 1…300. seedre (ellentmondásmentes ábra, minden kérdésre van válasz, a válasz a
+  választékban van, ugyanaz a seed ugyanazt adja). A ZH-szimuláció generátorait és a 2. rész
+  összeállítóját is 300 seedre ellenőrzi (generálással és anélkül).
   A „Magyarázó nyomkövetés” szakasza (ütemezés, lapcsere, holtpont; fix magos véletlen bemenetekkel
   és a mintákkal) azt ellenőrzi, hogy a `trace` nem változtat a kimeneten, a nyomkövetésből
   visszaépített idővonal, keretállapot és holtpont-kör egyezik a megoldóéval, és a magyarázó
@@ -126,7 +152,7 @@ A `questions.json` generált fájl, kézzel nem szerkesztjük. A `webapp/scripts
 | `moodle_occurrences.json` | A korábbi ZH-k Moodle-képernyőképeiről átírt igaz-hamis kérdések | Kézzel |
 | `feladatsor_questions.json` | A ZH-feladatsorok (2. rész) minden nem számolós kérdése, típustól függetlenül, a helyes válasszal; a számolós feladatok jegyzéke (lásd lent) | Kézzel |
 | `feher_blocks.json` | A FEHER-féle kidolgozás mind a 76 blokkja (kérdés, helyes válasz(ok), magyarázat, `trueFalse`); a feladatsor-gyakorló bankja használja | `extract_feher.py` |
-| `feladatsor_meta.json` | A feladatsor-gyakorló bankjához: témakör, elfogadott változatok, legördülő-választék kiegészítés, a FEHER-blokkok döntései | Kézzel |
+| `feladatsor_meta.json` | A feladatsor-gyakorló bankjához: témakör, elfogadott változatok, legördülő-választék kiegészítés, a FEHER-blokkok döntései; a `figures` objektumban a laptábla-ábrák strukturáltan, a tételeknél `figureId` hivatkozik rájuk | Kézzel |
 | `merge_overrides.json` | Kézi döntés a hasonló szövegű állításpárokról (azonos / különböző kérdés) | Kézzel |
 | `item_meta.json` | Témakör és indoklás az új tételekhez, indoklás az alap üres vagy „^” helyőrzős tételeihez | Kézzel |
 
@@ -257,6 +283,7 @@ A tételek mezői:
 | Mező | Jelentés |
 |------|----------|
 | `id`, `type`, `topic`, `topicLabel`, `text`, `figure`? | mint a forrásban; a `type` `kitoltos`, `legordulo`, `behuzos`, `feleletvalasztos`, `sorrend` vagy `kodosszeallitas` |
+| `figureData`? | a laptábla-ábra strukturáltan (a meta `figures` bejegyzése a tétel `figureId`-je szerint): `pages` [{`page`, `frame`, `valid`, `device`, `block`}], `frames` [{`frame`, `state`, `acc`, `dirty`}], `vaddr`?; a `--strict` build ellenőrzi, hogy a belőle visszaállított szöveg azonos a `figure`-rel |
 | `blanks` | a helyes típusoknál a helyek sorrendben: `prompt`? (párosításnál a bal oldal; az azonos promptú helyek egymás közt felcserélhetők), `answer`, `accept` (kitöltős), `choices` (legördülős), `uncertain`?, `uncertainReason`?, `note`? |
 | `options` | behúzós/kódösszeállítós: a paletta (egy elem több helyre is behúzható); feleletválasztós: az opciók; sorrend: az elemek |
 | `answer` | feleletválasztós: a helyes opció szövege; sorrend: a helyes sorrend listája |
