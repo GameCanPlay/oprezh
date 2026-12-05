@@ -11,6 +11,7 @@
 
 import { runScheduler, runSequence, eventResponse, levelAt } from './scheduling.js';
 import { PAGERS, actionCodes } from './paging.js';
+import { simulateDeadlock, parseTaskLine } from './deadlock.js';
 
 // Kérdéstípus -> a válasz alakja.
 //   sequence: tömb (elemenként hasonlítunk; `format: 'text'` esetén egybeírt szövegként, egy mezőben)
@@ -127,9 +128,59 @@ const pagingAnswers = {
   },
 };
 
+// ---- Holtpont ----
+// A minta: { rules, tasks: ['T1:+R1, 0,-R1', ...] } (a ZH írásmódja) vagy a gyakorló szöveges
+// formája ('T1,+R1,0,-R1'); a toTaskLine az előbbit az utóbbira alakítja.
+
+export function toTaskLine(line) {
+  return String(line).trim().replace(/^([^,:\s]+)\s*:\s*/, '$1,').replace(/\s+/g, '');
+}
+
+export function deadlockTasks(sample) {
+  return sample.tasks.map((l) => (typeof l === 'string' ? parseTaskLine(toTaskLine(l)) : l)).filter(Boolean);
+}
+
+function solveDeadlock(sample) {
+  return simulateDeadlock(deadlockTasks(sample), { rules: sample.rules || 'egyszeru' });
+}
+
+// A `round`. kör művelete taszkonként. A szimuláció vége utáni körben (holtpont után a rendszer
+// áll) a várakozó taszk művelete a blokkoló +R, a befejezetté '—'.
+function opsInRound(sample, result, round) {
+  const ops = result.roundOps[round - 1];
+  if (ops) return { ...ops };
+  const last = result.steps[result.steps.length - 1];
+  const tasks = deadlockTasks(sample);
+  const out = {};
+  for (const t of tasks) {
+    const res = last?.waitingFor[t.id];
+    out[t.id] = res !== undefined ? `+${res}` : '—';
+  }
+  return out;
+}
+
+const deadlockAnswers = {
+  roundOps(sample, q, result) {
+    return opsInRound(sample, result, q.round ?? 3);
+  },
+  deadlock(sample, q, result) {
+    return result.deadlock;
+  },
+  deadlockTasks(sample, q, result) {
+    return result.deadlock ? [...result.deadlockTasks] : [];
+  },
+  lastResourceOp(sample, q, result) {
+    const r = result.lastResourceOp;
+    return r ? { round: r.round, task: r.task, res: r.res } : { round: null, task: null, res: null };
+  },
+};
+
+export const LAST_OP_LABELS = { round: 'kör', task: 'taszk', res: 'erőforrás' };
+
 export const PRACTICES = {
   scheduling: { solve: solveScheduling, answer: schedulingAnswers },
   paging: { solve: (sample) => solvePaging(sample), answer: pagingAnswers },
+  deadlock: { solve: solveDeadlock, answer: deadlockAnswers },
 };
 
 export function solveSample(practice, sample) {
@@ -169,6 +220,14 @@ export function defaultQuestions(practice, opts = {}) {
       { id: 'faults', type: 'faults', prompt: 'Hány laphiba történik összesen? (A kiszolgálatlan „*” kérés is laphiba.)' },
     ];
   }
+  if (practice === 'deadlock') {
+    return [
+      { id: 'round-ops', type: 'roundOps', round: opts.round ?? 3, prompt: 'A taszkok melyik utasításának végrehajtása történt meg (vagy volt folyamatban) az adott körben?' },
+      { id: 'deadlock', type: 'deadlock', prompt: 'Kialakul-e holtpont a teljes lefutás alatt?' },
+      { id: 'deadlock-tasks', type: 'deadlockTasks', prompt: 'Holtpont esetén mely taszkok vesznek részt a körkörös várakozásban?' },
+      { id: 'last-op', type: 'lastResourceOp', prompt: 'Melyik az utolsó végrehajtott erőforrásművelet (holtpont esetén az azt okozó)?' },
+    ];
+  }
   return [];
 }
 
@@ -179,7 +238,8 @@ function isBlank(v) {
 }
 
 function norm(v) {
-  return String(v).replace(/\s+/g, '').toUpperCase();
+  const s = String(v).replace(/\s+/g, '').toUpperCase();
+  return s === 'NOOP' ? '0' : s; // a Moodle a 0 (egyéb) műveletet 'noop'-nak írja
 }
 
 function toNumber(v) {

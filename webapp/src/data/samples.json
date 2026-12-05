@@ -596,5 +596,165 @@
       "note": "A ZH-konvenció szerint betöltéskor a használt bit 0. A mostani alapbeállítás (betöltéskor 1) a beadott válasszal 8 egyezést adna, a Moodle szerint 6 van, ezért a minta a ZH-konvenciót állítja be."
     }
   ],
-  "deadlock": []
+  "deadlock": [
+    {
+      "id": "2025-zh-11",
+      "source": { "year": 2025, "exam": "ZH", "question": 11, "file": "anyagok/korabbi_zhk/2025/Feladatsor/2025-ZH-Feladatsor-5.png" },
+      "title": "Négy taszk, két erőforrás (R1, R2)",
+      "text": "Egy rendszerben négy párhuzamosan működő taszk (T1–T4) és 2 közös erőforrás (R1, R2) található; a kölcsönös kizárást szemaforok biztosítják. Jelölés: +R1 az R1 lefoglalása, -R1 a felszabadítása, 0: nem történik erőforrásművelet. Minden erőforrásból egy példány van. A taszkok utasításai ütemezetten hajtódnak végre (ha épp nem blokkolódtak), egy-egy ütemen belül T1…T4 sorrendben. Amikor egy erőforrás felszabadul, a FIFO várakozási sorában levő első taszk azt azonnal megkapja, és akár már ugyanabban az ütemben a következő utasítását hajtja majd végre, ha az erőforrást felszabadító taszk megelőzi őt a futási sorrendben. Holtpont esetén a rendszer lefagy, további műveletet egyetlen taszk sem hajt végre. A taszkok utolsó művelete az exit(), ami minden általuk lefoglalt erőforrást felszabadít.",
+      "rules": "zh",
+      "tasks": [
+        "T1:+R1, 0,-R1,+R1,-R1,+R1",
+        "T2:+R2,-R2,+R2",
+        "T3:+R2,+R1,-R2, 0,+R2",
+        "T4:+R2,+R1,-R1,+R1"
+      ],
+      "questions": [
+        {
+          "id": "round-ops",
+          "type": "roundOps",
+          "round": 3,
+          "prompt": "A taszkok melyik utasításának végrehajtása történt meg (vagy volt folyamatban) a harmadik ütemben?",
+          "moodle": [
+            { "task": "T1", "given": "-R1", "correct": true },
+            { "task": "T2", "given": "+R2", "correct": true },
+            { "task": "T3", "given": "-R2", "correct": true },
+            { "task": "T4", "given": "+R1", "correct": true }
+          ]
+        },
+        {
+          "id": "deadlock",
+          "type": "deadlock",
+          "prompt": "Kialakul-e holtpont ebben a rendszerben a teljes lefutás alatt?",
+          "moodle": [
+            { "given": "Igen", "correct": true }
+          ]
+        },
+        {
+          "id": "deadlock-tasks",
+          "type": "deadlockTasks",
+          "prompt": "Mely taszkok vesznek részt a körkörös várakozásban? (A ZH nem kérdezte.)"
+        },
+        {
+          "id": "last-op",
+          "type": "lastResourceOp",
+          "prompt": "Adja meg az utolsó végrehajtott erőforrásműveletet (holtpont esetén az azt okozót): hányadik ütemben, melyik taszk, melyik erőforrást igényelte / szabadította fel?",
+          "moodle": [
+            { "field": "round", "given": "6", "correct": false },
+            { "field": "task", "given": "T3", "correct": true },
+            { "field": "res", "given": "R2", "correct": true }
+          ]
+        }
+      ],
+      "moodleStatus": "Részben helyes (10,0/12,0 pont): a 3. ütem mind a négy művelete ✓, „Igen” ✓, az utolsó művelet ütemszáma (6) ✗, taszk (T3) és erőforrás (R2) ✓. A „Hogyan detektálhatjuk a holtpontot?” kitöltős rész nem számolós, kimaradt.",
+      "knownDiscrepancy": null,
+      "note": null
+    },
+    {
+      "id": "2024-zh-8",
+      "source": { "year": 2024, "exam": "ZH", "question": 8, "file": "anyagok/korabbi_zhk/2024/2024. 12. 05. Zárthelyi - 2. rész - feladatsor.png" },
+      "title": "Négy taszk, négy erőforrás (R1–R4)",
+      "text": "A taszkok műveletei az erőforrásokon a lenti listában. Jelölés: +R1 az R1 lefoglalása, -R1 a felszabadítása, 0: nem történik erőforrásművelet. Példa: az első ütemben T1 lefoglalja R4-et, majd T2 R2-t, ezután T3 R3-at, majd T4 várni kezd R3-ra (blokkolódik). Minden erőforrásból egy példány van. A taszkok utasításai ütemezetten hajtódnak végre (ha épp nem blokkolódtak), egy-egy ütemen belül T1…T4 sorrendben. Amikor egy erőforrás felszabadul, a FIFO várakozási sorában levő első taszk azt azonnal megkapja, és akár már ugyanabban az ütemben a következő utasítását hajtja majd végre, ha az erőforrást felszabadító taszk megelőzi őt a futási sorrendben. Holtpont esetén a rendszer lefagy, további műveletet egyetlen taszk sem hajt végre. A taszkok utolsó művelete az exit(), ami minden általuk lefoglalt erőforrást felszabadít.",
+      "rules": "zh",
+      "tasks": [
+        "T1:+R4,+R1,-R4,-R1",
+        "T2:+R2,+R1,+R4,+R3",
+        "T3:+R3,+R2,+R1,-R3",
+        "T4:+R3,+R4,-R3,-R4"
+      ],
+      "questions": [
+        {
+          "id": "round-ops",
+          "type": "roundOps",
+          "round": 3,
+          "prompt": "A taszkok melyik utasításának végrehajtása történt meg (vagy volt folyamatban) a harmadik ütemben?",
+          "moodle": [
+            { "task": "T1", "given": "-R4", "correct": true },
+            { "task": "T2", "given": "+R1", "correct": true },
+            { "task": "T3", "given": "+R2", "correct": true },
+            { "task": "T4", "given": "+R3", "correct": true }
+          ]
+        },
+        {
+          "id": "deadlock",
+          "type": "deadlock",
+          "prompt": "Kialakul-e holtpont ebben a rendszerben a teljes lefutás alatt?",
+          "moodle": [
+            { "given": "Igen", "correct": true }
+          ]
+        },
+        {
+          "id": "deadlock-tasks",
+          "type": "deadlockTasks",
+          "prompt": "Mely taszkok vesznek részt a körkörös várakozásban? (A ZH nem kérdezte.)"
+        },
+        {
+          "id": "last-op",
+          "type": "lastResourceOp",
+          "prompt": "Adja meg az utolsó végrehajtott erőforrásműveletet (holtpont esetén az azt okozót): hányadik ütemben, melyik taszk, melyik erőforrást igényelte / szabadította fel?",
+          "moodle": [
+            { "field": "round", "given": "5", "correct": true },
+            { "field": "task", "given": "T2", "correct": true },
+            { "field": "res", "given": "R3", "correct": true }
+          ]
+        }
+      ],
+      "moodleStatus": "Helyes (12,0/12,0 pont): minden bejegyzés ✓. A „Hogyan detektálhatjuk a holtpontot?” kitöltős rész nem számolós, kimaradt.",
+      "knownDiscrepancy": null,
+      "note": "A korábbi (egyszerű) szabályokkal a szimuláció a 6. körben jelez holtpontot; a ZH szerinti FIFO-sor és azonnali átadás adja az 5. ütemet."
+    },
+    {
+      "id": "2024-i-3",
+      "source": { "year": 2024, "exam": "I. turnus", "question": 3, "file": "anyagok/korabbi_zhk/2024/2024-I.trunus/feladat2.png" },
+      "title": "Négy taszk, három erőforrás, noop művelettel",
+      "text": "Egy rendszerben négy párhuzamosan működő taszk (T1–T4) és 3 közös erőforrás (R1–R3) található. Jelölés: +R1 az R1 lefoglalása, -R1 a felszabadítása, 0: no-op, nem történik erőforrásművelet. Példa: az első ütemben T1 lefoglalja R3-at, majd T2 R1-et, ezután T3 lefoglalja R2-t, majd T4 várni kezd R3-ra (blokkolódik). Minden erőforrásból egy példány van. A taszkok utasításai ütemezetten hajtódnak végre (ha épp nem blokkolódtak), egy-egy ütemen belül T1…T4 sorrendben. Amikor egy erőforrás felszabadul, a FIFO várakozási sorában levő első taszk azt azonnal megkapja, és akár már ugyanabban az ütemben a következő utasítását hajtja majd végre, ha az erőforrást felszabadító taszk megelőzi őt a futási sorrendben. Holtpont esetén a rendszer lefagy, további műveletet egyetlen taszk sem hajt végre. A taszkok utolsó művelete az exit(), ami minden általuk lefoglalt erőforrást felszabadít.",
+      "rules": "zh",
+      "tasks": [
+        "T1:+R3,+R2,-R2,-R3",
+        "T2:+R1, 0,-R1,+R3",
+        "T3:+R2,+R1, 0,+R3",
+        "T4:+R3, 0,-R3,+R2"
+      ],
+      "questions": [
+        {
+          "id": "round-ops",
+          "type": "roundOps",
+          "round": 3,
+          "prompt": "A taszkok melyik utasításának végrehajtása történt meg (vagy volt folyamatban) a harmadik ütemben?",
+          "moodle": [
+            { "task": "T1", "given": "+R2", "correct": true },
+            { "task": "T2", "given": "-R1", "correct": true },
+            { "task": "T3", "given": "noop", "correct": true },
+            { "task": "T4", "given": "+R3", "correct": true }
+          ]
+        },
+        {
+          "id": "deadlock",
+          "type": "deadlock",
+          "prompt": "Kialakul-e holtpont ebben a rendszerben a teljes lefutás alatt?",
+          "moodle": [
+            { "given": "Igen", "correct": true }
+          ]
+        },
+        {
+          "id": "deadlock-tasks",
+          "type": "deadlockTasks",
+          "prompt": "Mely taszkok vesznek részt a körkörös várakozásban? (A ZH nem kérdezte.)"
+        },
+        {
+          "id": "last-op",
+          "type": "lastResourceOp",
+          "prompt": "Adja meg az utolsó végrehajtott erőforrásműveletet (holtpont esetén az azt okozót): hányadik ütemben, melyik taszk, melyik erőforrást igényelte / szabadította fel?",
+          "moodle": [
+            { "field": "round", "given": "5", "correct": false },
+            { "field": "task", "given": "T3", "correct": true },
+            { "field": "res", "given": "R3", "correct": true }
+          ]
+        }
+      ],
+      "moodleStatus": "Részben helyes (10,0/12,0 pont): a 3. ütem mind a négy művelete ✓ (T3: noop), „Igen” ✓, az utolsó művelet ütemszáma (5) ✗, taszk (T3) és erőforrás (R3) ✓. A „Hogyan detektálhatjuk a holtpontot?” kitöltős rész nem számolós, kimaradt.",
+      "knownDiscrepancy": null,
+      "note": null
+    }
+  ]
 }

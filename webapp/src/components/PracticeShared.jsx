@@ -124,14 +124,16 @@ export function FieldVerdict({ field }) {
 }
 
 // A Moodle-ben beadott válaszok a megoldó értékével összevetve (a „Kész megoldás” módhoz).
-export function MoodleEntries({ question, expected }) {
+// labels: a mezőnevek (entry.field) megjelenített címkéje, pl. { round: 'kör' }.
+export function MoodleEntries({ question, expected, labels }) {
   const rows = checkMoodle(question, expected);
   if (!rows.length) return null;
   return (
     <div className="moodle-entries small">
       <span className="muted">Moodle-ben beadott: </span>
       {rows.map((r, i) => {
-        const where = r.entry.index !== undefined ? `${r.entry.index + 1}.` : r.entry.task ?? r.entry.field ?? '';
+        const field = r.entry.field !== undefined ? labels?.[r.entry.field] ?? r.entry.field : undefined;
+        const where = r.entry.index !== undefined ? `${r.entry.index + 1}.` : r.entry.task ?? field ?? '';
         return (
           <span key={i} className={`moodle-entry ${r.ok ? '' : 'mismatch'}`} title={r.ok ? 'a megoldóval összhangban' : 'eltér a megoldótól'}>
             {where && <span className="muted">{where} </span>}
