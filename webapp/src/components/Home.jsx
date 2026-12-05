@@ -1,0 +1,66 @@
+import questions from '../data/questions.json';
+
+const CARDS = [
+  {
+    key: 'truefalse',
+    title: 'Igaz-hamis teszt',
+    desc: 'A ZH 1. része: 15 állítás, 10 perc, +1 / −0.5 / 0 pontozás. Témakör szerint is gyakorolható.',
+    tag: '1. rész',
+  },
+  {
+    key: 'scheduling',
+    title: 'Ütemezés',
+    desc: 'FCFS, SJF, SRTF, Round-Robin, prioritásos. Gantt-diagram, várakozási és körülfordulási idő.',
+    tag: 'számítás',
+  },
+  {
+    key: 'paging',
+    title: 'Lapcsere',
+    desc: 'FIFO, LRU, OPT és Óra (Second Chance). Hivatkozási sorozat lépésenként, laphibaszám.',
+    tag: 'számítás',
+  },
+  {
+    key: 'deadlock',
+    title: 'Holtpont',
+    desc: 'Erőforrás-allokációs gráf lépésenkénti szimulációja, körkörös várakozás detektálása.',
+    tag: 'számítás',
+  },
+];
+
+export default function Home({ goTo }) {
+  return (
+    <div className="home">
+      <section className="hero">
+        <h1>Készülj az Operációs rendszerek ZH-ra</h1>
+        <p>
+          Interaktív gyakorló a VIMIAB03 tárgyhoz: igaz-hamis tesztkérdések és a tipikus számítási
+          feladatok (ütemezés, lapcsere, holtpont) lépésenkénti megoldással.
+        </p>
+        <p className="muted">Jelenleg {questions.length} igaz-hamis kérdés a bankban.</p>
+      </section>
+      <section className="card-grid">
+        {CARDS.map((c) => (
+          <button key={c.key} className="card" onClick={() => goTo(c.key)}>
+            <span className="card-tag">{c.tag}</span>
+            <h3>{c.title}</h3>
+            <p>{c.desc}</p>
+          </button>
+        ))}
+      </section>
+      <section className="info-box">
+        <h2>A ZH felépítése</h2>
+        <ul>
+          <li>
+            <strong>1. rész (igaz-hamis):</strong> 15 kérdés, 10 perc. Helyes +1, hibás −0.5, üres 0 pont.
+            Megfeleléshez az 1. rész min. 60%-a kell.
+          </li>
+          <li>
+            <strong>2. rész (feladatsor):</strong> számítási és gyakorlati feladatok, 30 perc, nincs
+            negatív pontozás. A teljes ZH-ból min. 40% kell.
+          </li>
+          <li>Segédeszköz (számológép sem) egyik részhez sem használható.</li>
+        </ul>
+      </section>
+    </div>
+  );
+}
