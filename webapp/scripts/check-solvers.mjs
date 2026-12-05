@@ -17,9 +17,10 @@ import {
 } from '../src/engine/scheduling.js';
 import { fifo, lru, opt, PAGERS, actionCodes } from '../src/engine/paging.js';
 import { simulateDeadlock, parseTaskLine } from '../src/engine/deadlock.js';
-import { answerFor, checkMoodle, solveSample, formatValue } from '../src/engine/answers.js';
+import { answerFor, checkMoodle, solveSample, formatValue, deadlockTasks } from '../src/engine/answers.js';
 import { explainScheduling } from '../src/engine/explain/scheduling.js';
 import { explainPaging } from '../src/engine/explain/paging.js';
+import { explainDeadlock } from '../src/engine/explain/deadlock.js';
 
 let failures = 0;
 const ok = (msg) => console.log(`  OK     ${msg}`);
@@ -316,6 +317,81 @@ console.log('\nMagyarázó nyomkövetés (lapcsere):');
   }
   if (problems.length) fail(`trace lapcsere-minták: ${problems.join('; ')}`);
   else ok(`trace lapcsere-minták: ${samples.paging.length} minta, ${cases} beállítás rendben`);
+}
+
+// Holtpont: trace-szel és anélkül azonos kimenet (a lépések nyomkövetési mezői nélkül), a steps[k].cycle
+// utolsó nem null értéke = deadlockTasks (holtpontnál), különben nincs kör, és a magyarázat nem dob.
+const TRACE_STEP_KEYS = ['events', 'queues', 'edges', 'cycle'];
+function checkDeadlockTrace(tasks, rules) {
+  const plain = simulateDeadlock(tasks, { rules });
+  const traced = simulateDeadlock(tasks, { rules, trace: true });
+  if (plain.steps.some((s) => TRACE_STEP_KEYS.some((k) => k in s))) return 'nyomkövetési mező trace nélkül is megjelent';
+  if (traced.steps.some((s) => TRACE_STEP_KEYS.some((k) => !(k in s)))) return 'nyomkövetési mező hiányzik';
+  const stripped = {
+    ...traced,
+    steps: traced.steps.map((s) => Object.fromEntries(Object.entries(s).filter(([k]) => !TRACE_STEP_KEYS.includes(k)))),
+  };
+  if (JSON.stringify(plain) !== JSON.stringify(stripped)) return 'a nyomkövetés megváltoztatta a kimenetet';
+  const cycles = traced.steps.map((s) => s.cycle).filter(Boolean);
+  if (plain.deadlock) {
+    if (JSON.stringify(cycles[cycles.length - 1]) !== JSON.stringify(plain.deadlockTasks)) return 'az utolsó kör nem a deadlockTasks';
+  } else if (cycles.length) return 'holtpont nélkül is van kör a nyomkövetésben';
+  let explained;
+  try {
+    explained = explainDeadlock(tasks, traced, rules);
+  } catch (e) {
+    return `explainDeadlock hibát dobott: ${e.message}`;
+  }
+  if (explained.steps.length !== plain.steps.length) return 'a magyarázat lépésszáma nem a körök száma';
+  if (explained.steps.some((s) => !s.lines.length)) return 'van magyarázat nélküli kör';
+  if (explained.final.deadlock !== plain.deadlock) return 'a magyarázat holtpont-válasza eltér';
+  return null;
+}
+
+function randomDeadlockTasks(rnd) {
+  const n = randInt(rnd, 2, 4);
+  return Array.from({ length: n }, (_, i) => {
+    const held = new Set();
+    const ops = Array.from({ length: randInt(rnd, 1, 6) }, () => {
+      const roll = rnd();
+      const r = `R${randInt(rnd, 1, 4)}`;
+      if (roll < 0.15) return '0';
+      if (held.has(r) && roll < 0.6) {
+        held.delete(r);
+        return `-${r}`;
+      }
+      held.add(r);
+      return `+${r}`;
+    });
+    return { id: `T${i + 1}`, ops };
+  });
+}
+
+console.log('\nMagyarázó nyomkövetés (holtpont):');
+{
+  const rnd = mulberry32(20240503);
+  const named = [
+    ['Ea08 holtpont-példa', ea08],
+    ['biztonságos példa', safe],
+    ['Ea08 26. dia', parseLines('T1,+R4,+R2,+R1,-R2,+R3\nT2,+R2,-R2,0\nT3,+R3,+R2,+R1,-R2\nT4,+R3,-R3,+R4,+R1')],
+    ...samples.deadlock.map((s) => [s.id, deadlockTasks(s)]),
+  ];
+  const randomCases = Array.from({ length: 300 }, () => randomDeadlockTasks(rnd));
+  for (const rules of ['egyszeru', 'zh']) {
+    const problems = [];
+    let deadlocks = 0;
+    for (const [name, tasks] of named) {
+      const err = checkDeadlockTrace(tasks, rules);
+      if (err) problems.push(`${name}: ${err}`);
+    }
+    for (const tasks of randomCases) {
+      const err = checkDeadlockTrace(tasks, rules);
+      if (simulateDeadlock(tasks, { rules }).deadlock) deadlocks += 1;
+      if (err && problems.length < 3) problems.push(`${err} (${JSON.stringify(tasks)})`);
+    }
+    if (problems.length) fail(`trace holtpont (${rules}): ${problems.join('; ')}`);
+    else ok(`trace holtpont (${rules}): ${named.length} nevesített + ${randomCases.length} véletlen eset rendben (${deadlocks} holtponttal)`);
+  }
 }
 
 console.log(failures ? `\n${failures} hiba.` : '\nMinden ellenőrzés rendben.');

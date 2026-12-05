@@ -534,6 +534,23 @@ ol.fs-parts { list-style: decimal inside; }
 .okt-hand-mark { font-size: 11px; font-weight: 600; }
 .okt-bit { font-size: 10px; margin-left: 2px; color: var(--muted); }
 .okt-legend { margin: 0 0 6px; }
+.okt-rule-list { margin: 6px 0; padding-left: 22px; display: flex; flex-direction: column; gap: 3px; }
+.okt-rag { max-width: 440px; margin: 4px 0 6px; }
+.okt-rag svg { display: block; width: 100%; height: auto; }
+.okt-rag-edge { stroke: var(--muted); fill: none; }
+.okt-rag-assign { stroke-width: 3; }
+.okt-rag-request { stroke-width: 1.5; stroke-dasharray: 5 4; }
+.okt-rag-edge.okt-rag-bad { stroke: var(--bad); }
+.okt-rag-head { fill: var(--muted); }
+.okt-rag-head-bad { fill: var(--bad); }
+.okt-rag-task circle { fill: var(--chip-bg); stroke: var(--brand); stroke-width: 2; }
+.okt-rag-task.okt-rag-bad circle { fill: var(--bad-bg); stroke: var(--bad); }
+.okt-rag-task.okt-rag-done { opacity: 0.45; }
+.okt-rag-res rect { fill: var(--panel); stroke: var(--ink); stroke-width: 1.5; }
+.okt-rag text { fill: var(--ink); font-size: 14px; font-weight: 600; }
+.okt-dl-table { border-collapse: collapse; font-size: 14px; }
+.okt-dl-table th, .okt-dl-table td { border: 1px solid var(--line); padding: 5px 9px; text-align: left; white-space: nowrap; }
+.okt-dl-table th { color: var(--muted); font-weight: 600; }
 
 @media (max-width: 560px) {
   .okt-stepper-buttons { gap: 6px; }

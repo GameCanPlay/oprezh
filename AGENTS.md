@@ -45,9 +45,10 @@ python3 scripts/validate_feladatsor.py --strict src/data/feladatsor.json
 
 | Útvonal | Mi ez | Szerkeszthető? |
 |---------|-------|----------------|
-| `webapp/src/engine/` | Megoldó-algoritmusok (`scheduling.js`, `paging.js`, `deadlock.js`) és a feladatsor pontozómotorja (`feladatsor.js`), UI nélkül | igen |
+| `webapp/src/engine/` | Megoldó-algoritmusok (`scheduling.js`, `paging.js`, `deadlock.js`) és a feladatsor pontozómotorja (`feladatsor.js`), UI nélkül; `engine/explain/` a megoldók opt-in `trace` kimenetének magyar magyarázata | igen |
 | `webapp/src/data/samples.json` | Korábbi ZH-k számolós feladatai mintafeladatként, Moodle-válaszokkal | igen, utána `npm run check:solvers` |
 | `webapp/src/components/` | React nézetek; `Materials.jsx` a PDF-nézegető (lusta betöltés); `FeladatsorPractice.jsx` és `components/feladatsor/` a feladatsor-gyakorló | igen |
+| `webapp/src/components/oktato/` | Az oktatófelület („Oktató: hogyan számoljuk?”): `OktatoView.jsx`, `Stepper.jsx`, `RagGraph.jsx`, a `topics.js` témakör-regiszter és a `topics/<név>.jsx` témakörök; új témakör = új `topics/<név>.jsx` + egy sor a `topics.js`-ben | igen |
 | `webapp/src/styles.css`, `webapp/src/theme.js` | Stílus CSS-változókkal; a sötét téma az alap (`:root`), a világos a `[data-theme='light']` | igen |
 | `webapp/scripts/sources/` | A kérdésbank kézi és kinyert bemenetei | igen, lásd lent |
 | `webapp/src/data/questions.json` | Igaz-hamis kérdésbank | **nem**, a `build_bank.py` generálja |
@@ -94,7 +95,11 @@ Automatizált tesztkészlet nincs. Minimum:
    mind 0-kor érkezik: 17, SJF-fel 3; a `7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1 7 0 1` hivatkozási sorozat
    3 kerettel FIFO 15, LRU 12, OPT 9 laphiba; az Ea08 holtpont-példa holtpontra fut, a „Biztonságos
    példa” nem), és hogy a korábbi ZH-feladatok (mintafeladatok) minden Moodle-válaszán a megoldó
-   kimenete egyezik a helyesnek jelölt válasszal, a hibásnak jelöltön eltér.
+   kimenete egyezik a helyesnek jelölt válasszal, a hibásnak jelöltön eltér. Ugyanez a parancs a
+   „Magyarázó nyomkövetés” szakaszban azt is ellenőrzi, hogy a `trace` kapcsoló nem változtat a
+   megoldók kimenetén, a nyomkövetésből visszaépített idővonal / keretállapot / kör egyezik a
+   kimenettel, és az `engine/explain/` formázói nem dobnak hibát. A megoldók meglévő kimenete nem
+   változhat; új mezőt csak opt-in kapcsolóval adj hozzá.
 4. UI-változásnál nézd meg az érintett nézetet sötét és világos témában, valamint keskeny (mobil)
    szélességben is.
 

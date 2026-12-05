@@ -15,7 +15,8 @@
 
 import utemezes from './topics/utemezes.jsx';
 import lapcsere from './topics/lapcsere.jsx';
+import holtpont from './topics/holtpont.jsx';
 
-export const TOPICS = [utemezes, lapcsere];
+export const TOPICS = [utemezes, lapcsere, holtpont];
 
 export const topicById = (id) => TOPICS.find((t) => t.id === id) ?? TOPICS[0];
