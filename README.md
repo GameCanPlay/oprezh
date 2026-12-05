@@ -66,10 +66,12 @@ A `questions.json` generált fájl, kézzel nem szerkesztjük. A `webapp/scripts
 | `pdf_occurrences.json` | Az `Opre_ZH_Igaz-Hamis.pdf`, az `Opre_ZH_Igaz-Hamis-uj.pdf` és a FEHER-féle kidolgozás igaz-hamis tételei | `extract_pdfs.py` |
 | `moodle_occurrences.json` | A korábbi ZH-k Moodle-képernyőképeiről átírt igaz-hamis kérdések | Kézzel |
 | `merge_overrides.json` | Kézi döntés a hasonló szövegű állításpárokról (azonos / különböző kérdés) | Kézzel |
-| `item_meta.json` | Témakör és indoklás az új tételekhez, indoklás az alap üres tételeihez | Kézzel |
+| `item_meta.json` | Témakör és indoklás az új tételekhez, indoklás az alap üres vagy „^” helyőrzős tételeihez | Kézzel |
 
 Az azonos szövegű (normalizálás után egyező) állítások automatikusan egy tételbe kerülnek, a 0,80
-feletti hasonlóságú párokról a `merge_overrides.json` dönt. Ha a források ellentmondanak, a
+feletti hasonlóságú párokról a `merge_overrides.json` dönt. A 0,80 alatti párokat a szkript nem
+jelzi; ha ezek közül kettő mégis azonos kérdés, a `merge_overrides.json` „same” listájába kell
+felvenni őket. Ha a források ellentmondanak, a
 Moodle-képernyőkép válasza az irányadó.
 
 Újragenerálás:
