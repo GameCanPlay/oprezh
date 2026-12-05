@@ -1,4 +1,4 @@
-import { useState, useEffect, lazy, Suspense } from 'react';
+import { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import TrueFalseQuiz from './components/TrueFalseQuiz.jsx';
 import QuestionBrowser from './components/QuestionBrowser.jsx';
 import SchedulingPractice from './components/SchedulingPractice.jsx';
@@ -32,11 +32,24 @@ export default function App() {
     applyTheme(theme);
   }, [theme]);
 
+  // A ragadós fejléc tényleges magassága CSS-változóba, hogy a ragadós sávok (pl. a teszt
+  // „Beadás” sávja) alatta tapadjanak. Mobilon a fejléc két sorba törik, ezért mérni kell.
+  const topbarRef = useRef(null);
+  useEffect(() => {
+    const el = topbarRef.current;
+    if (!el) return undefined;
+    const ro = new ResizeObserver(() => {
+      document.documentElement.style.setProperty('--topbar-h', `${el.offsetHeight}px`);
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
   const toggleTheme = () => setTheme((t) => (t === 'dark' ? 'light' : 'dark'));
 
   return (
     <div className="app">
-      <header className="topbar">
+      <header className="topbar" ref={topbarRef}>
         <button className="brand" onClick={() => setView('home')}>
           <span className="brand-mark">OS</span>
           <span>OpRendszerek ZH gyakorló</span>
