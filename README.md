@@ -44,8 +44,9 @@ szerkesztjük kézzel, mert a következő build felülírja.
 
 1. A `webapp/src/` alatt módosítjuk a kódot.
 2. `cd webapp && npm run build`: a Vite lefordítja a forrást, és a `docs/` mappát újraírja.
-3. A `webapp/` és a `docs/` változásait együtt committoljuk és pusholjuk a `main`-re.
-4. A GitHub Pages pár percen belül frissíti az oldalt.
+3. A `webapp/` és a `docs/` változásait együtt committoljuk egy feature ágon, és PR-t nyitunk a
+   `main`-be. A `main` védett, közvetlenül nem lehet rá pusholni.
+4. A PR mergelése után a GitHub Pages pár percen belül frissíti az oldalt.
 
 Helyi fejlesztéshez: `cd webapp && npm install && npm run dev`.
 

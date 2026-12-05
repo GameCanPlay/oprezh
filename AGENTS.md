@@ -67,8 +67,8 @@ python3 scripts/validate_bank.py --strict src/data/questions.json
   legyen; a megjelenő címet a `scripts/sync-anyagok.mjs` `LECTURE_TITLES` táblája adja.
 - A Vite `base` értéke `/oprezh/` (`webapp/vite.config.js`). Abszolút útvonalat ne írj be kézzel;
   futásidőben az `import.meta.env.BASE_URL`-t használd.
-- A Pages óránként legfeljebb kb. 10 buildet enged, és minden `main`-re pusholás egy buildet indít.
-  Kis lépéseket egy ágon gyűjts, ne pusholj a `main`-re sokszor egymás után.
+- A Pages óránként legfeljebb kb. 10 buildet enged, és minden `main`-be kerülő merge egy buildet
+  indít. Kis lépéseket egy ágon és egy PR-ben gyűjts, ne nyiss sok apró PR-t egymás után.
 
 ## Ellenőrzés egy változtatás után
 
@@ -85,6 +85,11 @@ Automatizált tesztkészlet nincs. Minimum:
 
 ## Munkamód
 
+- **A `main` védett** (ruleset: „main védelem”): közvetlen push, force push és törlés tilos, minden
+  változás PR-en keresztül kerül be. Jóváhagyás nem kell, a PR-t a repó gazdája mergeli. Ne próbáld
+  megkerülni, és ne mergeld a saját PR-edet.
 - Egy téma egy ág és egy PR a `main`-be; az ugyanahhoz a témához tartozó javítások ugyanarra az
-  ágra mennek. A `main`-re közvetlenül csak a repó gazdája kérésére committolj.
+  ágra mennek. Ha a PR-t már mergelték vagy lezárták, a folytatás új ágon, új PR-ben megy.
+- Ha két nyitott PR is újraépíti a `docs/`-t, a később mergelendőt a másik merge-e után rebase-eld
+  a friss `main`-re, buildelj újra, és a saját ágadra `--force-with-lease`-szel pusholj.
 - Commitüzenet: magyar, egysoros összefoglaló, alatta felsorolás a lényeges változásokról.
