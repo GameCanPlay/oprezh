@@ -6,7 +6,7 @@
 ## A projekt
 
 Statikus React-app (Vite) a BME Operációs rendszerek (VIMIAB03) ZH-jához: igaz-hamis teszt,
-feladatsor-gyakorló (a ZH 2. részének nem számolós kérdései), számolós gyakorlók (ütemezés, lapcsere, laptábla, holtpont) és PDF-tananyagnézegető. Nincs backend.
+feladatsor-gyakorló (a ZH 2. részének nem számolós kérdései), számolós gyakorlók (ütemezés, lapcsere, laptábla, holtpont), ZH-szimuláció (véletlen 2. rész a korábbi feladatsorok összetételével, opcionálisan teljes ZH) és PDF-tananyagnézegető. Nincs backend.
 A GitHub Pages a `main` ág `/docs` mappáját publikálja: https://ricola5.github.io/oprezh/
 
 A felhasználói felület, a kommentek és a commitüzenetek nyelve magyar.
@@ -45,9 +45,9 @@ python3 scripts/validate_feladatsor.py --strict src/data/feladatsor.json
 
 | Útvonal | Mi ez | Szerkeszthető? |
 |---------|-------|----------------|
-| `webapp/src/engine/` | Megoldó-algoritmusok (`scheduling.js`, `paging.js`, `deadlock.js`, `laptabla.js` a laptábla-értelmezéssel és a seedelt feladatgenerátorral) és a feladatsor pontozómotorja (`feladatsor.js`), UI nélkül | igen |
+| `webapp/src/engine/` | Megoldó-algoritmusok (`scheduling.js`, `paging.js`, `deadlock.js`, `laptabla.js` a laptábla-értelmezéssel és a seedelt feladatgenerátorral) és a feladatsor pontozómotorja (`feladatsor.js`), a ZH-szimuláció összeállítója és pontozója (`zh2.js`) és számolós generátorai (`zhgen.js`), UI nélkül | igen |
 | `webapp/src/data/samples.json` | Korábbi ZH-k számolós feladatai mintafeladatként, Moodle-válaszokkal | igen, utána `npm run check:solvers` |
-| `webapp/src/components/` | React nézetek; `Materials.jsx` a PDF-nézegető (lusta betöltés); `FeladatsorPractice.jsx` és `components/feladatsor/` a feladatsor-gyakorló | igen |
+| `webapp/src/components/` | React nézetek; `Materials.jsx` a PDF-nézegető (lusta betöltés); `FeladatsorPractice.jsx` és `components/feladatsor/` a feladatsor-gyakorló; `ZhSimulation.jsx` és `components/zh/` a ZH-szimuláció (lusta betöltés) | igen |
 | `webapp/src/styles.css`, `webapp/src/theme.js` | Stílus CSS-változókkal; a sötét téma az alap (`:root`), a világos a `[data-theme='light']` | igen |
 | `webapp/scripts/sources/` | A kérdésbank kézi és kinyert bemenetei | igen, lásd lent |
 | `webapp/src/data/questions.json` | Igaz-hamis kérdésbank | **nem**, a `build_bank.py` generálja |
@@ -98,7 +98,8 @@ Automatizált tesztkészlet nincs. Minimum:
    keret egy másik taszké, a 36. szabad), és hogy a korábbi ZH-feladatok (mintafeladatok) minden
    Moodle-válaszán a megoldó kimenete egyezik a helyesnek jelölt válasszal, a hibásnak jelöltön eltér.
    A laptábla-mintáknál a `feladatsor.json` megfelelő tételével is összevet (ábra, prompt, választék,
-   helyes válasz), és a feladatgenerátort 300 seedre ellenőrzi.
+   helyes válasz), és a feladatgenerátort 300 seedre ellenőrzi. A ZH-szimuláció számolós
+   generátorait (`zhgen.js`) és a 2. rész összeállítóját (`zh2.js`) is 300 seedre ellenőrzi.
 4. UI-változásnál nézd meg az érintett nézetet sötét és világos témában, valamint keskeny (mobil)
    szélességben is.
 

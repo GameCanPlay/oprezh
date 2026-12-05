@@ -12,12 +12,15 @@ import { getInitialTheme, applyTheme } from './theme.js';
 const Materials = lazy(() => import('./components/Materials.jsx'));
 // A feladatsor-kérdésbank is csak megnyitáskor töltődik le, hogy a kezdőlap gyors maradjon.
 const FeladatsorPractice = lazy(() => import('./components/FeladatsorPractice.jsx'));
+// A ZH-szimuláció (2. rész-összeállító, generátorok, a feladatsorok forrásadatai) is lusta darab.
+const ZhSimulation = lazy(() => import('./components/ZhSimulation.jsx'));
 
 const VIEWS = {
   home: { label: 'Kezdőlap', component: Home },
   truefalse: { label: 'Igaz-hamis teszt', component: TrueFalseQuiz },
   questions: { label: 'Kérdésbank', component: QuestionBrowser },
   feladatsor: { label: 'Feladatsor', component: FeladatsorPractice },
+  zh: { label: 'ZH-szimuláció', component: ZhSimulation },
   scheduling: { label: 'Ütemezés', component: SchedulingPractice },
   paging: { label: 'Lapcsere', component: PagingPractice },
   laptabla: { label: 'Laptábla', component: LaptablaPractice },
