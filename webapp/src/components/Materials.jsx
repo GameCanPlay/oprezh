@@ -32,7 +32,7 @@ const GROUPS = groupMaterials();
 
 // Egy PDF-oldal. Csak akkor renderel, ha a látható tartomány közelében van, és
 // elengedi a vásznat, ha messzire kerül, hogy a hosszú dokumentumok ne foglaljanak sok memóriát.
-function PdfPage({ pdf, pageNumber, width, ratio, pageRef }) {
+function PdfPage({ pdf, pageNumber, width, ratio, pageRef, scrollRootRef }) {
   const holderRef = useRef(null);
   const [near, setNear] = useState(false);
   const [height, setHeight] = useState(Math.round(width * ratio));
@@ -43,12 +43,16 @@ function PdfPage({ pdf, pageNumber, width, ratio, pageRef }) {
 
   useEffect(() => {
     const el = holderRef.current;
-    const io = new IntersectionObserver(([entry]) => setNear(entry.isIntersecting), {
-      rootMargin: '1200px 0px',
-    });
+    // A gyökér a görgetési terület: az ablakhoz mérve a rootMargin hatástalan, mert a
+    // .pdf-scroll levágja az oldalakat, így csak a ténylegesen látható oldal renderelődne.
+    const io = new IntersectionObserver(
+      // Ha egy hívásig többször változott az állapot, a legutolsó bejegyzés az érvényes.
+      (entries) => setNear(entries[entries.length - 1].isIntersecting),
+      { root: scrollRootRef.current, rootMargin: '1200px 0px' }
+    );
     io.observe(el);
     return () => io.disconnect();
-  }, []);
+  }, [scrollRootRef]);
 
   useEffect(() => {
     const holder = holderRef.current;
@@ -410,6 +414,7 @@ export default function Materials() {
                 width={pageWidth}
                 ratio={ratio}
                 pageRef={(el) => (pageRefs.current[i] = el)}
+                scrollRootRef={scrollRef}
               />
             ))}
         </div>
