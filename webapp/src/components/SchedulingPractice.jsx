@@ -307,9 +307,21 @@ export default function SchedulingPractice() {
   };
 
   const removeTask = (idx) => {
-    setTasks((ts) =>
-      ts.filter((_, i) => i !== idx).map((t, i) => (t.label ? t : { ...t, id: `T${i + 1}` }))
-    );
+    setTasks((ts) => {
+      // A címkézett (mintából betöltött) taszkok neve marad; a többiek a legkisebb szabad
+      // T-számot kapják, így két taszknak sosem lesz azonos az azonosítója.
+      const remaining = ts.filter((_, i) => i !== idx);
+      const used = new Set(remaining.filter((t) => t.label).map((t) => t.id));
+      let k = 1;
+      return remaining.map((t) => {
+        if (t.label) return t;
+        while (used.has(`T${k}`)) k += 1;
+        const id = `T${k}`;
+        used.add(id);
+        k += 1;
+        return { ...t, id };
+      });
+    });
     changed();
   };
 
