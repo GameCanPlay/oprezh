@@ -46,7 +46,8 @@ export default function Home({ goTo }) {
       <section className="hero">
         <h1>Készülj az Operációs rendszerek ZH-ra</h1>
         <p>
-          Interaktív gyakorló a VIMIAB03 tárgyhoz: igaz-hamis tesztkérdések és a tipikus számítási
+          Interaktív gyakorló a VIMIAB03 tárgyhoz: igaz-hamis tesztkérdések, a feladatsor nem
+          számolós kérdései (kitöltős, legördülős, behúzós és társaik) és a tipikus számítási
           feladatok (ütemezés, lapcsere, holtpont) lépésenkénti megoldással.
         </p>
         <p className="muted">

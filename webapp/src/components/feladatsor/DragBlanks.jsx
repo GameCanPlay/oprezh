@@ -126,7 +126,7 @@ export default function DragBlanks({ q, response, onChange }) {
     <div ref={rootRef} className="fs-drag">
       <QuestionText q={q} renderSlot={renderSlot} renderRows={renderRows} />
       <div className="fs-palette-hint muted small">
-        Húzd az elemet a helyére, vagy koppints rá, majd a helyre. A betett elemre koppintva kiveheted.
+        Húzd az elemet a helyére, vagy koppints rá, majd a helyre (ha a hely nem látszik, a kiválasztás után görgess oda). A betett elemre koppintva kiveheted.
         Egy elem többször is felhasználható.
       </div>
       <div className="fs-palette">
