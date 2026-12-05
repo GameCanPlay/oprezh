@@ -42,6 +42,7 @@ python3 scripts/validate_bank.py --strict src/data/questions.json
 | Útvonal | Mi ez | Szerkeszthető? |
 |---------|-------|----------------|
 | `webapp/src/engine/` | Megoldó-algoritmusok (`scheduling.js`, `paging.js`, `deadlock.js`), UI nélkül | igen |
+| `webapp/src/data/samples.json` | Korábbi ZH-k számolós feladatai mintafeladatként, Moodle-válaszokkal | igen, utána `npm run check:solvers` |
 | `webapp/src/components/` | React nézetek; `Materials.jsx` a PDF-nézegető (lusta betöltés) | igen |
 | `webapp/src/styles.css`, `webapp/src/theme.js` | Stílus CSS-változókkal; a sötét téma az alap (`:root`), a világos a `[data-theme='light']` | igen |
 | `webapp/scripts/sources/` | A kérdésbank kézi és kinyert bemenetei | igen, lásd lent |
@@ -76,10 +77,13 @@ Automatizált tesztkészlet nincs. Minimum:
 
 1. `npm run build` hiba nélkül lefut.
 2. Ha a kérdésbank változott: `validate_bank.py --strict` „OK”-t ír.
-3. Ha a megoldó-algoritmusok változtak: ellenőrizd ismert példákon. Referenciaértékek a tankönyvi
-   példákból: FCFS átlagos várakozás T1=24, T2=3, T3=3 löketekkel (mind 0-kor érkezik) 17, SJF-fel 3;
-   a `7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1 7 0 1` hivatkozási sorozat 3 kerettel FIFO 15, LRU 12,
-   OPT 9 laphiba.
+3. Ha a megoldó-algoritmusok vagy a `src/data/samples.json` változtak: `npm run check:solvers`
+   (`scripts/check-solvers.mjs`) 0-s kóddal fut, és a végén „Minden ellenőrzés rendben.”-t ír.
+   Ellenőrzi a tankönyvi referenciaértékeket (FCFS átlagos várakozás T1=24, T2=3, T3=3 löketekkel,
+   mind 0-kor érkezik: 17, SJF-fel 3; a `7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1 7 0 1` hivatkozási sorozat
+   3 kerettel FIFO 15, LRU 12, OPT 9 laphiba; az Ea08 holtpont-példa holtpontra fut, a „Biztonságos
+   példa” nem), és hogy a korábbi ZH-feladatok (mintafeladatok) minden Moodle-válaszán a megoldó
+   kimenete egyezik a helyesnek jelölt válasszal, a hibásnak jelöltön eltér.
 4. UI-változásnál nézd meg az érintett nézetet sötét és világos témában, valamint keskeny (mobil)
    szélességben is.
 

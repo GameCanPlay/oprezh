@@ -1,0 +1,760 @@
+{
+  "scheduling": [
+    {
+      "id": "2025-zh-1",
+      "source": { "year": 2025, "exam": "ZH", "question": 1, "file": "anyagok/korabbi_zhk/2025/Feladatsor/2025-ZH-Feladatsor-1.png" },
+      "title": "Valósidejű és eseménykezelő taszkok",
+      "text": "Egy beágyazott rendszer ütemezője valósidejű és eseménykezelő taszkokat futtat. A valósidejű taszkok fontosabbak (prioritás = 1), nagyon hamar lefutnak, ezért nem szakítjuk meg őket; cél a várakozási idejük minimalizálása (SJF). A kevésbé fontos eseménykezelő taszkok (prioritás = 0) futását 2 időegység után mindenképpen megszakítjuk, köztük nem teszünk különbséget (körforgó, q = 2). Taszkok: [prioritás, érkezési idő, löketidő].",
+      "algorithm": "multilevel",
+      "config": { "highPriority": 1, "levels": [{ "policy": "sjf" }, { "policy": "rr", "quantum": 2 }] },
+      "tasks": [
+        { "id": "T1", "label": "[1,2,3]", "priority": 1, "arrival": 2, "burst": 3 },
+        { "id": "T2", "label": "[0,0,2]", "priority": 0, "arrival": 0, "burst": 2 },
+        { "id": "T3", "label": "[0,2,3]", "priority": 0, "arrival": 2, "burst": 3 },
+        { "id": "T4", "label": "[1,2,2]", "priority": 1, "arrival": 2, "burst": 2 },
+        { "id": "T5", "label": "[1,1,3]", "priority": 1, "arrival": 1, "burst": 3 }
+      ],
+      "questions": [
+        {
+          "id": "order",
+          "type": "order",
+          "prompt": "Milyen sorrendben kerülnek futó állapotba? Egy taszkot több helyre is behúzhat, ha szükséges.",
+          "moodle": [
+            { "index": 0, "given": "[0,0,2]", "correct": true },
+            { "index": 1, "given": "[1,1,3]", "correct": true },
+            { "index": 2, "given": "[1,2,2]", "correct": true },
+            { "index": 3, "given": "[1,2,3]", "correct": true },
+            { "index": 4, "given": "[0,2,3]", "correct": false },
+            { "index": 5, "given": "[0,0,2]", "correct": false }
+          ]
+        }
+      ],
+      "moodleStatus": "Részben helyes (5,3/8,0 pont, jól kiválasztott: 4)",
+      "knownDiscrepancy": null,
+      "note": null
+    },
+    {
+      "id": "2024-pzh-8",
+      "source": { "year": 2024, "exam": "pót ZH", "question": 8, "file": "anyagok/korabbi_zhk/2024/Pót zh/Feladatsor/opre_pzh_feladat_8-9.jpg" },
+      "title": "Valósidejű és eseménykezelő taszkok",
+      "text": "Egy beágyazott rendszer ütemezője valósidejű és eseménykezelő taszkokat futtat. A valósidejű taszkok fontosabbak (prioritás = 1), nagyon hamar lefutnak, ezért nem szakítjuk meg őket; cél a várakozási idejük minimalizálása (SJF). A kevésbé fontos eseménykezelő taszkok (prioritás = 0) futását 2 időegység után mindenképpen megszakítjuk, köztük nem teszünk különbséget (körforgó, q = 2). Taszkok: [prioritás, érkezési idő, löketidő].",
+      "algorithm": "multilevel",
+      "config": { "highPriority": 1, "levels": [{ "policy": "sjf" }, { "policy": "rr", "quantum": 2 }] },
+      "tasks": [
+        { "id": "T1", "label": "[1,2,2]", "priority": 1, "arrival": 2, "burst": 2 },
+        { "id": "T2", "label": "[1,2,1]", "priority": 1, "arrival": 2, "burst": 1 },
+        { "id": "T3", "label": "[0,1,1]", "priority": 0, "arrival": 1, "burst": 1 },
+        { "id": "T4", "label": "[0,0,4]", "priority": 0, "arrival": 0, "burst": 4 },
+        { "id": "T5", "label": "[0,2,2]", "priority": 0, "arrival": 2, "burst": 2 }
+      ],
+      "questions": [
+        {
+          "id": "order",
+          "type": "order",
+          "prompt": "Milyen sorrendben kerülnek futó állapotba? Egy taszkot több helyre is behúzhat, ha szükséges.",
+          "moodle": [
+            { "index": 0, "given": "[0,0,4]", "correct": true },
+            { "index": 1, "given": "[1,2,1]", "correct": true },
+            { "index": 2, "given": "[1,2,2]", "correct": true },
+            { "index": 3, "given": "[0,1,1]", "correct": true },
+            { "index": 4, "given": "[0,2,2]", "correct": true },
+            { "index": 5, "given": "[0,0,4]", "correct": true }
+          ]
+        }
+      ],
+      "moodleStatus": "Helyes (8,0/8,0 pont)",
+      "knownDiscrepancy": null,
+      "note": null
+    },
+    {
+      "id": "2023-zh1-7",
+      "source": { "year": 2023, "exam": "ZH (máj. 8., 1. csoport)", "question": 7, "file": "anyagok/korabbi_zhk/2023/2023.05.08. 1 feladatok.png" },
+      "title": "CT-rendelő sürgős vizsgálatokkal",
+      "text": "Egy CT-rendelő ügyfélfogadási sorrendjét kell megtervezni. A felvételek előre ismert számú, egységnyi ideig tartó lépésből állnak; egyszerre egy felvétel készül, egy megkezdett felvételt normál esetben nem szakítanak félbe. A sürgős vizsgálatokat (prioritás = 1) soron kívül végzik: a folyamatban lévő nem sürgős (prioritás = 0) vizsgálatot az éppen zajló lépése után megszakítják, a pácienst a várakozók közé küldik (mintha most érkezett volna), és a sürgős esettel kezdenek. A sürgős vizsgálatokat nem szakítják félbe. Cél az átlagos várakozási idő minimalizálása (mindkét szinten SJF a lépésszám szerint). Vizsgálatok: [prioritás, érkezési idő, lépésszám].",
+      "algorithm": "multilevel",
+      "config": { "highPriority": 1, "levels": [{ "policy": "sjf" }, { "policy": "sjf" }] },
+      "tasks": [
+        { "id": "T1", "label": "[1,3,1]", "priority": 1, "arrival": 3, "burst": 1 },
+        { "id": "T2", "label": "[0,0,5]", "priority": 0, "arrival": 0, "burst": 5 },
+        { "id": "T3", "label": "[0,7,1]", "priority": 0, "arrival": 7, "burst": 1 },
+        { "id": "T4", "label": "[1,5,2]", "priority": 1, "arrival": 5, "burst": 2 },
+        { "id": "T5", "label": "[0,5,5]", "priority": 0, "arrival": 5, "burst": 5 }
+      ],
+      "questions": [
+        {
+          "id": "order",
+          "type": "order",
+          "prompt": "Milyen sorrendben történjen a vizsgálatok végrehajtása? Egy vizsgálatot több helyre is behúzhat, amennyiben az valamikor megszakadt.",
+          "moodle": [
+            { "index": 0, "given": "[0,0,5]", "correct": true },
+            { "index": 1, "given": "[1,3,1]", "correct": true },
+            { "index": 2, "given": "[0,0,5]", "correct": true },
+            { "index": 3, "given": "[1,5,2]", "correct": true },
+            { "index": 4, "given": "[0,0,5]", "correct": false },
+            { "index": 5, "given": "[0,7,1]", "correct": false },
+            { "index": 6, "given": "[0,5,5]", "correct": false }
+          ]
+        }
+      ],
+      "moodleStatus": "Részben helyes (4,00/7,00 pont, jól kiválasztott: 4)",
+      "knownDiscrepancy": null,
+      "note": "Az SJF kulcsa az eredeti lépésszám, nem a hátralévő: a hátralévő szerinti választás a 7. helyre [0,5,5]-öt adna, amit a Moodle hibásnak jelölt."
+    },
+    {
+      "id": "2023-zh2-7",
+      "source": { "year": 2023, "exam": "ZH (máj. 8., 2. csoport)", "question": 7, "file": "anyagok/korabbi_zhk/2023/ZH feladatok/2023.05.08._ZH_2.pdf" },
+      "title": "CT-rendelő sürgős vizsgálatokkal",
+      "text": "Egy CT-rendelő ügyfélfogadási sorrendjét kell megtervezni. A felvételek előre ismert számú, egységnyi ideig tartó lépésből állnak; egyszerre egy felvétel készül, egy megkezdett felvételt normál esetben nem szakítanak félbe. A sürgős vizsgálatokat (prioritás = 1) soron kívül végzik: a folyamatban lévő nem sürgős (prioritás = 0) vizsgálatot az éppen zajló lépése után megszakítják, a pácienst a várakozók közé küldik (mintha most érkezett volna), és a sürgős esettel kezdenek. A sürgős vizsgálatokat nem szakítják félbe. Cél az átlagos várakozási idő minimalizálása (mindkét szinten SJF a lépésszám szerint). Vizsgálatok: [prioritás, érkezési idő, lépésszám].",
+      "algorithm": "multilevel",
+      "config": { "highPriority": 1, "levels": [{ "policy": "sjf" }, { "policy": "sjf" }] },
+      "tasks": [
+        { "id": "T1", "label": "[0,0,6]", "priority": 0, "arrival": 0, "burst": 6 },
+        { "id": "T2", "label": "[0,0,6]", "priority": 0, "arrival": 0, "burst": 6 },
+        { "id": "T3", "label": "[1,4,1]", "priority": 1, "arrival": 4, "burst": 1 },
+        { "id": "T4", "label": "[1,7,2]", "priority": 1, "arrival": 7, "burst": 2 },
+        { "id": "T5", "label": "[0,3,4]", "priority": 0, "arrival": 3, "burst": 4 }
+      ],
+      "questions": [
+        {
+          "id": "order",
+          "type": "order",
+          "prompt": "Milyen sorrendben történjen a vizsgálatok végrehajtása? Egy vizsgálatot több helyre is behúzhat, amennyiben az valamikor megszakadt.",
+          "moodle": [
+            { "index": 0, "given": "[0,0,6]", "correct": true },
+            { "index": 1, "given": "[1,4,1]", "correct": true },
+            { "index": 2, "given": "[0,0,6]", "correct": false },
+            { "index": 3, "given": "[1,7,2]", "correct": true },
+            { "index": 4, "given": "[0,3,4]", "correct": true },
+            { "index": 5, "given": "[0,0,6]", "correct": true },
+            { "index": 6, "given": "[0,0,6]", "correct": true }
+          ]
+        }
+      ],
+      "moodleStatus": "Részben helyes (6,00/7,00 pont)",
+      "knownDiscrepancy": null,
+      "note": "A feladatban két egyforma [0,0,6] vizsgálat van: a Moodle zsetonkészlete (és a .docx átirata) kétszer tartalmazza a [0,0,6]-ot, ezért a kulcs 7 helyes. Egy [0,0,6]-tal a megoldó csak 6 futást adna."
+    },
+    {
+      "id": "2022-zh-7",
+      "source": { "year": 2022, "exam": "ZH", "question": 7, "file": "anyagok/korabbi_zhk/2022/feladatok.png" },
+      "title": "Statikus kétszintű ütemező: RR és FCFS",
+      "text": "Egy statikus kétszintű ütemezőben legrégebben várakozó (FCFS) és körforgó (RR) ütemezőt alkalmazunk az egyes szinteken. A globális ütemező preemptív prioritásos: a fontosabb (p = 1) taszkok a körforgó szinten, a kevésbé fontosak (p = 0) az FCFS szinten vannak. Az RR időszelet 2 egység. Az „idle” taszkkal a sor végén jelezhető, hogy már minden taszk lefutott. Taszkok: [prioritás, érkezési idő, löketidő].",
+      "algorithm": "multilevel",
+      "config": { "highPriority": 1, "levels": [{ "policy": "rr", "quantum": 2 }, { "policy": "fcfs" }] },
+      "tasks": [
+        { "id": "T1", "label": "[0,0,4]", "priority": 0, "arrival": 0, "burst": 4 },
+        { "id": "T2", "label": "[0,0,5]", "priority": 0, "arrival": 0, "burst": 5 },
+        { "id": "T3", "label": "[1,2,1]", "priority": 1, "arrival": 2, "burst": 1 },
+        { "id": "T4", "label": "[1,1,3]", "priority": 1, "arrival": 1, "burst": 3 },
+        { "id": "T5", "label": "[0,3,1]", "priority": 0, "arrival": 3, "burst": 1 }
+      ],
+      "questions": [
+        {
+          "id": "order",
+          "type": "order",
+          "extraTokens": ["idle"],
+          "prompt": "Milyen sorrendben futnak le a taszkok? Egy taszkot több helyre is behúzhat, ha szükséges.",
+          "moodle": [
+            { "index": 0, "given": "[0,0,4]", "correct": true },
+            { "index": 1, "given": "[0,0,5]", "correct": false },
+            { "index": 2, "given": "[0,3,1]", "correct": false },
+            { "index": 3, "given": "[1,2,1]", "correct": false },
+            { "index": 4, "given": "[1,1,3]", "correct": false },
+            { "index": 5, "given": "[0,0,5]", "correct": false },
+            { "index": 6, "given": "idle", "correct": false }
+          ]
+        }
+      ],
+      "moodleStatus": "Részben helyes (az 1. hely helyes)",
+      "knownDiscrepancy": null,
+      "note": "A megszakított FCFS-taszk a sor végére kerül: ha az elejére kerülne, a 6. hely [0,0,5] lenne, amit a Moodle hibásnak jelölt."
+    },
+    {
+      "id": "2020-zh-5",
+      "source": { "year": 2020, "exam": "ZH", "question": 5, "file": "anyagok/korabbi_zhk/2020/L1_feladatok.png" },
+      "title": "SJF ütemezés",
+      "text": "Milyen sorrendben futnak le a taszkok a legrövidebb löketidejű (Shortest Job First, SJF) ütemezőt alkalmazva? Taszkok: [érkezési idő, löketidő].",
+      "algorithm": "sjf",
+      "config": {},
+      "tasks": [
+        { "id": "T1", "label": "[0,3]", "arrival": 0, "burst": 3 },
+        { "id": "T2", "label": "[2,1]", "arrival": 2, "burst": 1 },
+        { "id": "T3", "label": "[1,3]", "arrival": 1, "burst": 3 },
+        { "id": "T4", "label": "[0,2]", "arrival": 0, "burst": 2 },
+        { "id": "T5", "label": "[1,4]", "arrival": 1, "burst": 4 }
+      ],
+      "questions": [
+        {
+          "id": "order",
+          "type": "order",
+          "prompt": "Milyen sorrendben futnak le a taszkok? Egy taszkot több helyre is behúzhat, ha szükséges.",
+          "moodle": [
+            { "index": 0, "given": "[0,2]", "correct": true },
+            { "index": 1, "given": "[2,1]", "correct": true },
+            { "index": 2, "given": "[0,3]", "correct": true },
+            { "index": 3, "given": "[1,3]", "correct": true },
+            { "index": 4, "given": "[1,4]", "correct": true }
+          ]
+        }
+      ],
+      "moodleStatus": "Válasza helyes (4,00/4,00 pont)",
+      "knownDiscrepancy": null,
+      "note": null
+    },
+    {
+      "id": "2020-zh-6",
+      "source": { "year": 2020, "exam": "ZH", "question": 6, "file": "anyagok/korabbi_zhk/2020/L1_feladatok.png" },
+      "title": "Statikus kétszintű ütemező: SRTF és RR",
+      "text": "Egy statikus kétszintű ütemezőben legrövidebb hátralévő löketidejű (SRTF) és körforgó (RR) ütemezőt alkalmazunk az egyes szinteken. A globális ütemező preemptív prioritásos: a fontosabb (p = 0) taszkok az SRTF szinten, a kevésbé fontosak (p = 1) az RR szinten vannak. Az RR időszelet 2 egység. Az „idle” taszkkal jelezhető, ha a CPU egy időszakban egyetlen taszkot sem tud futtatni. Taszkok: [prioritás, érkezési idő, löketidő].",
+      "algorithm": "multilevel",
+      "config": { "highPriority": 0, "levels": [{ "policy": "srtf" }, { "policy": "rr", "quantum": 2 }] },
+      "tasks": [
+        { "id": "T1", "label": "[0,5,1]", "priority": 0, "arrival": 5, "burst": 1 },
+        { "id": "T2", "label": "[1,1,6]", "priority": 1, "arrival": 1, "burst": 6 },
+        { "id": "T3", "label": "[1,3,2]", "priority": 1, "arrival": 3, "burst": 2 },
+        { "id": "T4", "label": "[0,0,8]", "priority": 0, "arrival": 0, "burst": 8 }
+      ],
+      "questions": [
+        {
+          "id": "order",
+          "type": "order",
+          "extraTokens": ["idle"],
+          "prompt": "Milyen sorrendben futnak le a taszkok? Egy taszkot több helyre is behúzhat, ha szükséges.",
+          "moodle": [
+            { "index": 0, "given": "[0,0,8]", "correct": true },
+            { "index": 1, "given": "[0,5,1]", "correct": true },
+            { "index": 2, "given": "[0,0,8]", "correct": true },
+            { "index": 3, "given": "[1,1,6]", "correct": true },
+            { "index": 4, "given": "[1,3,2]", "correct": true },
+            { "index": 5, "given": "[1,1,6]", "correct": true }
+          ]
+        }
+      ],
+      "moodleStatus": "Válasza helyes (6,00/6,00 pont)",
+      "knownDiscrepancy": null,
+      "note": null
+    },
+    {
+      "id": "2025-pzh-8",
+      "source": { "year": 2025, "exam": "pót ZH", "question": 8, "file": "anyagok/korabbi_zhk/2025/Feladatsor/Opre_PZH-Feladatsor_8.jpg" },
+      "title": "Többszintű visszacsatolt sorok (MFQ)",
+      "text": "Egy rendszer többszintű visszacsatolt sorok (MFQ) ütemezőt használ. 1. (legmagasabb) szint: RR[2], körforgó 2 időegységnyi időszelettel; 2. szint: RR[4], körforgó 4 időegységnyi időszelettel; 3. szint: legrégebben várakozó (FCFS). Egy taszk a rendszerbe érkezését követő első időegységben futhat először (ha az ütemező kiválasztja). Taszkok: név[érkezési idő, löketidő]. Az n. ütem a [n−1, n) időegység.",
+      "algorithm": "mfq",
+      "config": { "quantums": [2, 4] },
+      "tasks": [
+        { "id": "A", "label": "A", "arrival": 0, "burst": 6 },
+        { "id": "B", "label": "B", "arrival": 2, "burst": 7 },
+        { "id": "C", "label": "C", "arrival": 3, "burst": 4 },
+        { "id": "D", "label": "D", "arrival": 8, "burst": 6 }
+      ],
+      "questions": [
+        {
+          "id": "order-first8",
+          "type": "order",
+          "format": "text",
+          "toTime": 8,
+          "prompt": "Milyen sorrendben futnak a taszkok az első 8 ütemben, a „D” beérkezéséig? (Csak betűjelek, egybeírva.)",
+          "moodle": [{ "given": "ABCA", "correct": true }]
+        },
+        {
+          "id": "level9",
+          "type": "level",
+          "time": 8,
+          "prompt": "Melyik szinten tartózkodnak az egyes taszkok a 9. ütemben?",
+          "moodle": [
+            { "task": "A", "given": "FCFS", "correct": false },
+            { "task": "B", "given": "RR[4]", "correct": true },
+            { "task": "C", "given": "RR[4]", "correct": true },
+            { "task": "D", "given": "RR[2]", "correct": true }
+          ]
+        },
+        {
+          "id": "order-from9",
+          "type": "order",
+          "format": "text",
+          "fromTime": 8,
+          "prompt": "Milyen sorrendben futnak a taszkok a 9. ütemtől kezdve? (Csak betűjelek, egybeírva.)",
+          "moodle": [{ "given": "ADBCDB", "correct": false }]
+        },
+        {
+          "id": "event13",
+          "type": "eventResponse",
+          "time": 13,
+          "prompt": "Mennyi az egyes taszkok válaszideje egy, a 13. ütem legvégén beérkező eseményre, ha a válasz előállításának ideje egy időegység?",
+          "moodle": [
+            { "task": "A", "given": 6, "correct": false },
+            { "task": "B", "given": 3, "correct": false },
+            { "task": "C", "given": 2, "correct": true },
+            { "task": "D", "given": 2, "correct": false }
+          ]
+        }
+      ],
+      "moodleStatus": "Részben helyes (13,0/15,0 pont)",
+      "knownDiscrepancy": null,
+      "note": "A képernyőkép jobb oldalán lévő sötét magyarázó doboz nem Moodle-adat (más sorrendet, D A C B D-t ír), ezért nem forrás. A Moodle a 9. ütemtől kezdődő sorrendnél és a válaszidőknél csak azt igazolja, hogy a beadott ADBCDB, illetve A = 6, B = 3, D = 2 hibás, a C = 2 helyes; a többi helyes érték a megoldó szabályaiból jön."
+    },
+    {
+      "id": "2024-zh-13",
+      "source": { "year": 2024, "exam": "ZH", "question": 13, "file": "anyagok/korabbi_zhk/2024/2024. 12. 05. Zárthelyi - 2. rész - feladatsor.png" },
+      "otherSources": [{ "year": 2024, "exam": "I. turnus", "question": 8, "file": "anyagok/korabbi_zhk/2024/2024-I.trunus/feladat5.png" }],
+      "title": "Kétprocesszoros SRTF globális sorral",
+      "text": "Egy kétprocesszoros rendszer legrövidebb hátralévő löketidejű (SRTF) ütemezőt használ globális terheléselosztással. Egy taszk a rendszerbe érkezését követő első időegységben futhat először (ha az ütemező kiválasztja). A taszkok bármelyik végrehajtó egységen futhatnak, de a 2. CPU csak akkor kap terhelést, ha az 1. már foglalt. Egy futó állapotban lévő taszk nem vált processzort. Taszkok: név[érkezési idő, löketidő]. Az n. ütem a [n−1, n) időegység.",
+      "algorithm": "srtf",
+      "config": { "cpus": 2 },
+      "tasks": [
+        { "id": "A", "label": "A", "arrival": 0, "burst": 4 },
+        { "id": "B", "label": "B", "arrival": 0, "burst": 6 },
+        { "id": "C", "label": "C", "arrival": 1, "burst": 4 },
+        { "id": "D", "label": "D", "arrival": 3, "burst": 3 },
+        { "id": "E", "label": "E", "arrival": 6, "burst": 3 }
+      ],
+      "questions": [
+        {
+          "id": "cpu1-first5",
+          "type": "order",
+          "format": "text",
+          "cpu": 0,
+          "toTime": 5,
+          "prompt": "Milyen sorrendben futnak a taszkok az első 5 ütemben az 1. CPU-n?",
+          "moodle": [
+            { "given": "AD", "correct": true, "from": "2024 ZH" },
+            { "given": "AD", "correct": true, "from": "2024 I. turnus" }
+          ]
+        },
+        {
+          "id": "cpu2-first5",
+          "type": "order",
+          "format": "text",
+          "cpu": 1,
+          "toTime": 5,
+          "prompt": "Milyen sorrendben futnak a taszkok az első 5 ütemben a 2. CPU-n?",
+          "moodle": [
+            { "given": "BC", "correct": true, "from": "2024 ZH" },
+            { "given": "BC", "correct": true, "from": "2024 I. turnus" }
+          ]
+        },
+        {
+          "id": "cpu1-from6",
+          "type": "order",
+          "format": "text",
+          "cpu": 0,
+          "fromTime": 5,
+          "prompt": "Milyen sorrendben futnak a taszkok a 6. ütemtől kezdve az 1. CPU-n?",
+          "moodle": [
+            { "given": "DB", "correct": true, "from": "2024 ZH" },
+            { "given": "DB", "correct": true, "from": "2024 I. turnus" }
+          ]
+        },
+        {
+          "id": "cpu2-from6",
+          "type": "order",
+          "format": "text",
+          "cpu": 1,
+          "fromTime": 5,
+          "prompt": "Milyen sorrendben futnak a taszkok a 6. ütemtől kezdve a 2. CPU-n?",
+          "moodle": [
+            { "given": "BE", "correct": true, "from": "2024 ZH" },
+            { "given": "BE", "correct": true, "from": "2024 I. turnus" }
+          ]
+        },
+        {
+          "id": "turnaround",
+          "type": "metric",
+          "metric": "turnaround",
+          "tasks": ["B", "D"],
+          "prompt": "Mennyi az alábbi taszkok körülfordulási ideje?",
+          "moodle": [
+            { "task": "B", "given": 11, "correct": true, "from": "2024 ZH" },
+            { "task": "D", "given": 7, "correct": false, "from": "2024 ZH" },
+            { "task": "B", "given": 11, "correct": true, "from": "2024 I. turnus" },
+            { "task": "D", "given": 4, "correct": true, "from": "2024 I. turnus" }
+          ]
+        }
+      ],
+      "moodleStatus": "2024 ZH: részben helyes (11,0/12,0 pont); 2024 I. turnus 8. kérdés: helyes (12,0/12,0 pont)",
+      "knownDiscrepancy": null,
+      "note": "Ugyanez a feladat a 2024-es I. turnus 8. kérdése is. Az affinitás típusára és a futásra kész lista típusára vonatkozó alkérdés nem számolós, ezért kimaradt."
+    }
+  ],
+  "paging": [
+    {
+      "id": "2023-pzh-14",
+      "source": { "year": 2023, "exam": "pót ZH", "question": 14, "file": "anyagok/korabbi_zhk/2023/Pót/5.png" },
+      "otherSources": [{ "year": 2022, "exam": "ZH", "question": 13, "file": "anyagok/korabbi_zhk/2022/feladatok.png" }],
+      "title": "„Egybites” LRU, majd tárba fagyasztással",
+      "text": "Egy rendszerben 3 üres memóriakeret (A, B és C) van, és egy olyan „legrégebben nem használt” (LRU) lapcsere működik, amely csak egyetlen biten tárolja a használati gyakoriságot; egyforma gyakoriság esetén a FIFO algoritmus alapján dönt. Írja le, melyik keretbe tölti be a lapot a kernel! Jelölés: „-”: nem volt laphiba, „*”: a kérés nem szolgálható ki (a következőre lép a rendszer). Második rész: ugyanez tárba fagyasztással; a fagyasztás maximális időtartama behozás után 3 lapkérés, a lapbehozás lépése nem számít hivatkozásnak. Az első három betöltést (A, B, C) a feladat megadta.",
+      "algorithm": "lru",
+      "frames": 3,
+      "options": { "lockSteps": 0 },
+      "refs": [1, 2, 3, 1, 4, 2, 5, 3, 1, 2],
+      "questions": [
+        {
+          "id": "actions",
+          "type": "actions",
+          "prefilled": 3,
+          "prompt": "Melyik keretbe tölti be a lapot a kernel az egyes hivatkozásoknál?",
+          "moodle": [
+            { "index": 3, "given": "-", "correct": true, "from": "2023 pót ZH" },
+            { "index": 4, "given": "B", "correct": true, "from": "2023 pót ZH" },
+            { "index": 5, "given": "C", "correct": true, "from": "2023 pót ZH" },
+            { "index": 6, "given": "A", "correct": true, "from": "2023 pót ZH" },
+            { "index": 7, "given": "B", "correct": true, "from": "2023 pót ZH" },
+            { "index": 8, "given": "C", "correct": true, "from": "2023 pót ZH" },
+            { "index": 9, "given": "A", "correct": true, "from": "2023 pót ZH" },
+            { "index": 3, "given": "C", "correct": false, "from": "2022 ZH" },
+            { "index": 4, "given": "-", "correct": false, "from": "2022 ZH" },
+            { "index": 5, "given": "B", "correct": false, "from": "2022 ZH" },
+            { "index": 6, "given": "C", "correct": false, "from": "2022 ZH" },
+            { "index": 7, "given": "A", "correct": false, "from": "2022 ZH" },
+            { "index": 8, "given": "B", "correct": false, "from": "2022 ZH" },
+            { "index": 9, "given": "C", "correct": false, "from": "2022 ZH" }
+          ]
+        },
+        {
+          "id": "actions-lock",
+          "type": "actions",
+          "prefilled": 3,
+          "options": { "lockSteps": 3 },
+          "prompt": "Tárba fagyasztással (behozás után 3 lapkérés): melyik keretbe tölti be a lapot a kernel?",
+          "moodle": [
+            { "index": 3, "given": "-", "correct": true, "from": "2023 pót ZH" },
+            { "index": 4, "given": "A", "correct": true, "from": "2023 pót ZH" },
+            { "index": 5, "given": "-", "correct": true, "from": "2023 pót ZH" },
+            { "index": 6, "given": "C", "correct": true, "from": "2023 pót ZH" },
+            { "index": 7, "given": "B", "correct": true, "from": "2023 pót ZH" },
+            { "index": 8, "given": "A", "correct": true, "from": "2023 pót ZH" },
+            { "index": 9, "given": "*", "correct": true, "from": "2023 pót ZH" },
+            { "index": 3, "given": "C", "correct": false, "from": "2022 ZH" },
+            { "index": 4, "given": "-", "correct": false, "from": "2022 ZH" },
+            { "index": 5, "given": "B", "correct": false, "from": "2022 ZH" },
+            { "index": 6, "given": "C", "correct": true, "from": "2022 ZH" },
+            { "index": 7, "given": "A", "correct": false, "from": "2022 ZH" },
+            { "index": 8, "given": "B", "correct": false, "from": "2022 ZH" },
+            { "index": 9, "given": "C", "correct": false, "from": "2022 ZH" }
+          ]
+        },
+        { "id": "faults", "type": "faults", "prompt": "Hány laphiba történik fagyasztás nélkül? (A ZH nem kérdezte.)" },
+        { "id": "faults-lock", "type": "faults", "options": { "lockSteps": 3 }, "prompt": "Hány laphiba történik tárba fagyasztással? (A „*” is laphiba; a ZH nem kérdezte.)" }
+      ],
+      "moodleStatus": "2023 pót ZH: helyes (9,00/9,00 pont); 2022 ZH: ugyanez a feladat, a beadott válaszból csak a fagyasztásos sor 7. hivatkozása (C) helyes",
+      "knownDiscrepancy": null,
+      "note": "Az „egybites LRU, egyenlőségnél FIFO” leírás eredménye minden Moodle-jellel a szokásos LRU-val egyezik, ezért a gyakorló a meglévő LRU-t használja."
+    },
+    {
+      "id": "2024-pzh-10",
+      "source": { "year": 2024, "exam": "pót ZH", "question": 10, "file": "anyagok/korabbi_zhk/2024/Pót zh/Feladatsor/opre_pzh_feladat_10-11.jpg" },
+      "otherSources": [{ "year": 2024, "exam": "pót ZH", "question": 10, "file": "anyagok/korabbi_zhk/2024/Pót zh/Feladatsor/10-11.jpg" }],
+      "title": "„Egybites” LRU, majd tárba fagyasztással",
+      "text": "Egy rendszerben 3 üres memóriakeret (A, B és C) van, és egy olyan „legrégebben nem használt” (LRU) lapcsere működik, amely csak egyetlen biten tárolja a használati gyakoriságot; egyforma gyakoriság esetén a FIFO algoritmus alapján dönt. Írja le, melyik keretbe tölti be a lapot a kernel! Jelölés: „-”: nem volt laphiba, „*”: a kérés nem szolgálható ki. Második rész: ugyanez tárba fagyasztással; a fagyasztás maximális időtartama behozás után 3 lapkérés, a lapbehozás lépése nem számít hivatkozásnak. Az első három betöltést (A, B, C) a feladat megadta.",
+      "algorithm": "lru",
+      "frames": 3,
+      "options": { "lockSteps": 0 },
+      "refs": [1, 2, 3, 3, 5, 2, 4, 3, 1, 2],
+      "questions": [
+        {
+          "id": "actions",
+          "type": "actions",
+          "prefilled": 3,
+          "prompt": "Melyik keretbe tölti be a lapot a kernel az egyes hivatkozásoknál?",
+          "moodle": [
+            { "index": 3, "given": "-", "correct": true },
+            { "index": 4, "given": "A", "correct": true },
+            { "index": 5, "given": "-", "correct": true }
+          ]
+        },
+        {
+          "id": "actions-lock",
+          "type": "actions",
+          "prefilled": 3,
+          "options": { "lockSteps": 3 },
+          "prompt": "Tárba fagyasztással (behozás után 3 lapkérés): melyik keretbe tölti be a lapot a kernel?",
+          "moodle": [
+            { "index": 3, "given": "-", "correct": true },
+            { "index": 4, "given": "A", "correct": true },
+            { "index": 5, "given": "-", "correct": true }
+          ]
+        },
+        { "id": "faults", "type": "faults", "prompt": "Hány laphiba történik fagyasztás nélkül? (A ZH nem kérdezte.)" },
+        { "id": "faults-lock", "type": "faults", "options": { "lockSteps": 3 }, "prompt": "Hány laphiba történik tárba fagyasztással? (A „*” is laphiba; a ZH nem kérdezte.)" }
+      ],
+      "moodleStatus": "Helyes (15,0/15,0 pont); a képen csak a 4–6. hivatkozás Moodle-mezője látszik",
+      "knownDiscrepancy": null,
+      "note": "A képernyőkép a 7. hivatkozás után le van vágva; az utolsó három hivatkozás (3 1 2) és a hozzájuk tartozó válasz (C A B C, ill. C B A *) kézírásos kiegészítés a képen, nem Moodle-adat. A megoldó ezzel a kézírással egyezik, de Moodle-bejegyzésként csak a 4–6. hely szerepel."
+    },
+    {
+      "id": "2025-zh-13",
+      "source": { "year": 2025, "exam": "ZH", "question": 13, "file": "anyagok/korabbi_zhk/2025/Feladatsor/2025-ZH-Feladatsor-6.png" },
+      "title": "„Egybites” LRU, keret + lap zsetonokkal",
+      "text": "Egy rendszerben 3 üres memóriakeret (A, B és C) van, és egy olyan „legrégebben nem használt” (LRU) lapcsere működik, amely csak egyetlen biten tárolja a használati gyakoriságot; egyforma gyakoriság esetén a FIFO algoritmus alapján dönt. Írja le, mit csinál a kernel az alábbi laphivatkozások esetén! Pl. az 1. lap betöltése az A keretbe => A1; „-”: nem volt laphiba. Az első három betöltést (A1, B2, C3) a feladat megadta.",
+      "algorithm": "lru",
+      "frames": 3,
+      "options": { "lockSteps": 0 },
+      "refs": [1, 2, 3, 1, 4, 2, 5, 1, 2, 3],
+      "questions": [
+        {
+          "id": "actions",
+          "type": "actions",
+          "prefilled": 3,
+          "withPage": true,
+          "prompt": "Mit csinál a kernel az egyes hivatkozásoknál? (keret + betöltött lap, vagy „-”)",
+          "moodle": [
+            { "index": 3, "given": "-", "correct": true },
+            { "index": 4, "given": "A4", "correct": false },
+            { "index": 5, "given": "-", "correct": false },
+            { "index": 6, "given": "B5", "correct": false },
+            { "index": 7, "given": "C1", "correct": false },
+            { "index": 8, "given": "A2", "correct": false },
+            { "index": 9, "given": "B3", "correct": false }
+          ]
+        },
+        { "id": "faults", "type": "faults", "prompt": "Hány laphiba történik összesen? (A ZH nem kérdezte.)" }
+      ],
+      "moodleStatus": "Részben helyes (1,0/7,0 pont, jól kiválasztott: 1)",
+      "knownDiscrepancy": null,
+      "note": null
+    },
+    {
+      "id": "2023-zh1-14",
+      "source": { "year": 2023, "exam": "ZH (máj. 8., 1. csoport)", "question": 14, "file": "anyagok/korabbi_zhk/2023/2023.05.08. 1 feladatok.png" },
+      "title": "Óra (clock) tárba fagyasztással",
+      "text": "Mutassa meg, hogy óra (clock) lapcsere algoritmus és tárba fagyasztás (page locking) használata esetén az alábbi laphivatkozások kiszolgálása hogyan történik! A kereteket betűkkel (A, B és C), a lapokat számokkal jelöljük. A tárba fagyasztás a behozás után maximum 5 lépésig tart. A lapbehozás lépése nem számít hivatkozásnak. Ha nincs szükség új keret lefoglalására: „-”; ha egy kérés nem szolgálható ki (mert minden lap fagyasztott): „*”, és a kérést nem kell megismételni. Az első három hivatkozás válaszát (AB-) a feladat megadta.",
+      "algorithm": "clock",
+      "frames": 3,
+      "options": { "lockSteps": 5, "loadSetsRefBit": false },
+      "refs": [2, 1, 1, 3, 4, 3, 5, 1, 2, 3, 4],
+      "questions": [
+        {
+          "id": "actions",
+          "type": "actions",
+          "prefilled": 3,
+          "format": "text",
+          "prompt": "A hivatkozásokra lefoglalt keretek azonosítói sorrendben (Moodle-ben egybeírva).",
+          "moodle": [{ "given": "AB-CB-AC**-", "correct": true }]
+        },
+        { "id": "faults", "type": "faults", "prompt": "Hány laphiba történik összesen? (A „*” is laphiba; a ZH nem kérdezte.)" }
+      ],
+      "moodleStatus": "Helyes (8,00/8,00 pont)",
+      "knownDiscrepancy": null,
+      "note": "A Moodle-ben a beadott szöveg a megadott „AB-” utáni rész (CB-AC**-); a Moodle-bejegyzés a teljes sort tartalmazza. Ez a feladat igazolja a ZH-szabályt: betöltéskor a használt bit 0, a fagyasztás az első találatnál felenged."
+    },
+    {
+      "id": "2023-zh2-14",
+      "source": { "year": 2023, "exam": "ZH (máj. 8., 2. csoport)", "question": 14, "file": "anyagok/korabbi_zhk/2023/ZH feladatok/2023.05.08._ZH_2.pdf" },
+      "otherSources": [{ "year": 2025, "exam": "pót ZH", "question": 7, "file": "anyagok/korabbi_zhk/2025/Feladatsor/Opre_PZH-Feladatsor_7.jpg" }],
+      "title": "Óra (clock) tárba fagyasztással",
+      "text": "Mutassa meg, hogy óra (clock) lapcsere algoritmus és tárba fagyasztás (page locking) használata esetén az alábbi laphivatkozások kiszolgálása hogyan történik! A kereteket betűkkel (A, B és C), a lapokat számokkal jelöljük. A tárba fagyasztás a behozás után maximum 5 lépésig tart. A lapbehozás lépése nem számít hivatkozásnak. Ha nincs szükség új keret lefoglalására: „-”; ha egy kérés nem szolgálható ki (mert minden lap fagyasztott): „*”, és a kérést nem kell megismételni. Az első három hivatkozás válaszát (ABC) a feladat megadta.",
+      "algorithm": "clock",
+      "frames": 3,
+      "options": { "lockSteps": 5, "loadSetsRefBit": false },
+      "refs": [1, 2, 3, 3, 3, 4, 1, 2, 3, 4, 2],
+      "questions": [
+        {
+          "id": "actions",
+          "type": "actions",
+          "prefilled": 3,
+          "format": "text",
+          "prompt": "A hivatkozásokra lefoglalt keretek azonosítói sorrendben (Moodle-ben egybeírva).",
+          "moodle": [{ "given": "ABC--ABC*--", "correct": false, "from": "2023 ZH" }]
+        },
+        { "id": "faults", "type": "faults", "prompt": "Hány laphiba történik összesen? (A „*” is laphiba; a ZH nem kérdezte.)" }
+      ],
+      "moodleStatus": "2023 ZH: hibás (beadott: --ABC*--); 2025 pót ZH 7.: hibás, a beadott válasz kitakarva. A helyes válasz egyik képen sem látható.",
+      "knownDiscrepancy": null,
+      "note": "A helyes válasz a képekből nem dönthető el; a megoldó eredményét a 2023 ZH 1. csoport (8/8 pont) azonos szabályú feladata igazolja. A 2025-ös kép sötét magyarázó doboza (--*---A-) nem Moodle-adat: a fix 5 lépéses fagyasztást feltételezi (a 6. hivatkozásnál minden lapot fagyasztottnak vesz), ami a 2023 ZH 1. csoportjának 5. hivatkozásánál hibás eredményt adna."
+    },
+    {
+      "id": "2020-zh-13",
+      "source": { "year": 2020, "exam": "ZH", "question": 13, "file": "anyagok/korabbi_zhk/2020/L1_feladatok.png" },
+      "title": "Óra (clock) lapcsere, keret + lap zsetonokkal",
+      "text": "Egy rendszerben „óra” (Clock) lapcsere működik, és 3 memóriakeret (A, B és C) van. Kezdetben minden keret üres. Írja le, mit csinál a szoftveres címleképezés az alábbi laphivatkozások esetén! Pl. az 1. lap betöltése az A keretbe => A1; „-”: nem volt laphiba.",
+      "algorithm": "clock",
+      "frames": 3,
+      "options": { "loadSetsRefBit": false },
+      "refs": [1, 2, 3, 4, 3, 2, 1, 2, 4],
+      "questions": [
+        {
+          "id": "actions",
+          "type": "actions",
+          "withPage": true,
+          "prompt": "Mit csinál a címleképezés az egyes hivatkozásoknál? (keret + betöltött lap, vagy „-”)",
+          "moodle": [
+            { "index": 0, "given": "A1", "correct": true },
+            { "index": 1, "given": "B2", "correct": true },
+            { "index": 2, "given": "C3", "correct": true },
+            { "index": 3, "given": "A4", "correct": true },
+            { "index": 4, "given": "-", "correct": true },
+            { "index": 5, "given": "-", "correct": true },
+            { "index": 6, "given": "B2", "correct": false },
+            { "index": 7, "given": "C2", "correct": false },
+            { "index": 8, "given": "-", "correct": false }
+          ]
+        },
+        { "id": "faults", "type": "faults", "prompt": "Hány laphiba történik összesen? (A ZH nem kérdezte.)" }
+      ],
+      "moodleStatus": "Részben helyes (jól kiválasztott: 6 a 9-ből); a képen nem látszik, melyik mező helyes, a megoldó szerint az első 6",
+      "knownDiscrepancy": null,
+      "note": "A ZH-konvenció szerint betöltéskor a használt bit 0. A mostani alapbeállítás (betöltéskor 1) a beadott válasszal 8 egyezést adna, a Moodle szerint 6 van, ezért a minta a ZH-konvenciót állítja be."
+    }
+  ],
+  "deadlock": [
+    {
+      "id": "2025-zh-11",
+      "source": { "year": 2025, "exam": "ZH", "question": 11, "file": "anyagok/korabbi_zhk/2025/Feladatsor/2025-ZH-Feladatsor-5.png" },
+      "title": "Négy taszk, két erőforrás (R1, R2)",
+      "text": "Egy rendszerben négy párhuzamosan működő taszk (T1–T4) és 2 közös erőforrás (R1, R2) található; a kölcsönös kizárást szemaforok biztosítják. Jelölés: +R1 az R1 lefoglalása, -R1 a felszabadítása, 0: nem történik erőforrásművelet. Minden erőforrásból egy példány van. A taszkok utasításai ütemezetten hajtódnak végre (ha épp nem blokkolódtak), egy-egy ütemen belül T1…T4 sorrendben. Amikor egy erőforrás felszabadul, a FIFO várakozási sorában levő első taszk azt azonnal megkapja, és akár már ugyanabban az ütemben a következő utasítását hajtja majd végre, ha az erőforrást felszabadító taszk megelőzi őt a futási sorrendben. Holtpont esetén a rendszer lefagy, további műveletet egyetlen taszk sem hajt végre. A taszkok utolsó művelete az exit(), ami minden általuk lefoglalt erőforrást felszabadít.",
+      "rules": "zh",
+      "tasks": [
+        "T1:+R1, 0,-R1,+R1,-R1,+R1",
+        "T2:+R2,-R2,+R2",
+        "T3:+R2,+R1,-R2, 0,+R2",
+        "T4:+R2,+R1,-R1,+R1"
+      ],
+      "questions": [
+        {
+          "id": "round-ops",
+          "type": "roundOps",
+          "round": 3,
+          "prompt": "A taszkok melyik utasításának végrehajtása történt meg (vagy volt folyamatban) a harmadik ütemben?",
+          "moodle": [
+            { "task": "T1", "given": "-R1", "correct": true },
+            { "task": "T2", "given": "+R2", "correct": true },
+            { "task": "T3", "given": "-R2", "correct": true },
+            { "task": "T4", "given": "+R1", "correct": true }
+          ]
+        },
+        {
+          "id": "deadlock",
+          "type": "deadlock",
+          "prompt": "Kialakul-e holtpont ebben a rendszerben a teljes lefutás alatt?",
+          "moodle": [
+            { "given": "Igen", "correct": true }
+          ]
+        },
+        {
+          "id": "deadlock-tasks",
+          "type": "deadlockTasks",
+          "prompt": "Mely taszkok vesznek részt a körkörös várakozásban? (A ZH nem kérdezte.)"
+        },
+        {
+          "id": "last-op",
+          "type": "lastResourceOp",
+          "prompt": "Adja meg az utolsó végrehajtott erőforrásműveletet (holtpont esetén az azt okozót): hányadik ütemben, melyik taszk, melyik erőforrást igényelte / szabadította fel?",
+          "moodle": [
+            { "field": "round", "given": "6", "correct": false },
+            { "field": "task", "given": "T3", "correct": true },
+            { "field": "res", "given": "R2", "correct": true }
+          ]
+        }
+      ],
+      "moodleStatus": "Részben helyes (10,0/12,0 pont): a 3. ütem mind a négy művelete ✓, „Igen” ✓, az utolsó művelet ütemszáma (6) ✗, taszk (T3) és erőforrás (R2) ✓. A „Hogyan detektálhatjuk a holtpontot?” kitöltős rész nem számolós, kimaradt.",
+      "knownDiscrepancy": null,
+      "note": null
+    },
+    {
+      "id": "2024-zh-8",
+      "source": { "year": 2024, "exam": "ZH", "question": 8, "file": "anyagok/korabbi_zhk/2024/2024. 12. 05. Zárthelyi - 2. rész - feladatsor.png" },
+      "title": "Négy taszk, négy erőforrás (R1–R4)",
+      "text": "A taszkok műveletei az erőforrásokon a lenti listában. Jelölés: +R1 az R1 lefoglalása, -R1 a felszabadítása, 0: nem történik erőforrásművelet. Példa: az első ütemben T1 lefoglalja R4-et, majd T2 R2-t, ezután T3 R3-at, majd T4 várni kezd R3-ra (blokkolódik). Minden erőforrásból egy példány van. A taszkok utasításai ütemezetten hajtódnak végre (ha épp nem blokkolódtak), egy-egy ütemen belül T1…T4 sorrendben. Amikor egy erőforrás felszabadul, a FIFO várakozási sorában levő első taszk azt azonnal megkapja, és akár már ugyanabban az ütemben a következő utasítását hajtja majd végre, ha az erőforrást felszabadító taszk megelőzi őt a futási sorrendben. Holtpont esetén a rendszer lefagy, további műveletet egyetlen taszk sem hajt végre. A taszkok utolsó művelete az exit(), ami minden általuk lefoglalt erőforrást felszabadít.",
+      "rules": "zh",
+      "tasks": [
+        "T1:+R4,+R1,-R4,-R1",
+        "T2:+R2,+R1,+R4,+R3",
+        "T3:+R3,+R2,+R1,-R3",
+        "T4:+R3,+R4,-R3,-R4"
+      ],
+      "questions": [
+        {
+          "id": "round-ops",
+          "type": "roundOps",
+          "round": 3,
+          "prompt": "A taszkok melyik utasításának végrehajtása történt meg (vagy volt folyamatban) a harmadik ütemben?",
+          "moodle": [
+            { "task": "T1", "given": "-R4", "correct": true },
+            { "task": "T2", "given": "+R1", "correct": true },
+            { "task": "T3", "given": "+R2", "correct": true },
+            { "task": "T4", "given": "+R3", "correct": true }
+          ]
+        },
+        {
+          "id": "deadlock",
+          "type": "deadlock",
+          "prompt": "Kialakul-e holtpont ebben a rendszerben a teljes lefutás alatt?",
+          "moodle": [
+            { "given": "Igen", "correct": true }
+          ]
+        },
+        {
+          "id": "deadlock-tasks",
+          "type": "deadlockTasks",
+          "prompt": "Mely taszkok vesznek részt a körkörös várakozásban? (A ZH nem kérdezte.)"
+        },
+        {
+          "id": "last-op",
+          "type": "lastResourceOp",
+          "prompt": "Adja meg az utolsó végrehajtott erőforrásműveletet (holtpont esetén az azt okozót): hányadik ütemben, melyik taszk, melyik erőforrást igényelte / szabadította fel?",
+          "moodle": [
+            { "field": "round", "given": "5", "correct": true },
+            { "field": "task", "given": "T2", "correct": true },
+            { "field": "res", "given": "R3", "correct": true }
+          ]
+        }
+      ],
+      "moodleStatus": "Helyes (12,0/12,0 pont): minden bejegyzés ✓. A „Hogyan detektálhatjuk a holtpontot?” kitöltős rész nem számolós, kimaradt.",
+      "knownDiscrepancy": null,
+      "note": "A korábbi (egyszerű) szabályokkal a szimuláció a 6. körben jelez holtpontot; a ZH szerinti FIFO-sor és azonnali átadás adja az 5. ütemet."
+    },
+    {
+      "id": "2024-i-3",
+      "source": { "year": 2024, "exam": "I. turnus", "question": 3, "file": "anyagok/korabbi_zhk/2024/2024-I.trunus/feladat2.png" },
+      "title": "Négy taszk, három erőforrás, noop művelettel",
+      "text": "Egy rendszerben négy párhuzamosan működő taszk (T1–T4) és 3 közös erőforrás (R1–R3) található. Jelölés: +R1 az R1 lefoglalása, -R1 a felszabadítása, 0: no-op, nem történik erőforrásművelet. Példa: az első ütemben T1 lefoglalja R3-at, majd T2 R1-et, ezután T3 lefoglalja R2-t, majd T4 várni kezd R3-ra (blokkolódik). Minden erőforrásból egy példány van. A taszkok utasításai ütemezetten hajtódnak végre (ha épp nem blokkolódtak), egy-egy ütemen belül T1…T4 sorrendben. Amikor egy erőforrás felszabadul, a FIFO várakozási sorában levő első taszk azt azonnal megkapja, és akár már ugyanabban az ütemben a következő utasítását hajtja majd végre, ha az erőforrást felszabadító taszk megelőzi őt a futási sorrendben. Holtpont esetén a rendszer lefagy, további műveletet egyetlen taszk sem hajt végre. A taszkok utolsó művelete az exit(), ami minden általuk lefoglalt erőforrást felszabadít.",
+      "rules": "zh",
+      "tasks": [
+        "T1:+R3,+R2,-R2,-R3",
+        "T2:+R1, 0,-R1,+R3",
+        "T3:+R2,+R1, 0,+R3",
+        "T4:+R3, 0,-R3,+R2"
+      ],
+      "questions": [
+        {
+          "id": "round-ops",
+          "type": "roundOps",
+          "round": 3,
+          "prompt": "A taszkok melyik utasításának végrehajtása történt meg (vagy volt folyamatban) a harmadik ütemben?",
+          "moodle": [
+            { "task": "T1", "given": "+R2", "correct": true },
+            { "task": "T2", "given": "-R1", "correct": true },
+            { "task": "T3", "given": "noop", "correct": true },
+            { "task": "T4", "given": "+R3", "correct": true }
+          ]
+        },
+        {
+          "id": "deadlock",
+          "type": "deadlock",
+          "prompt": "Kialakul-e holtpont ebben a rendszerben a teljes lefutás alatt?",
+          "moodle": [
+            { "given": "Igen", "correct": true }
+          ]
+        },
+        {
+          "id": "deadlock-tasks",
+          "type": "deadlockTasks",
+          "prompt": "Mely taszkok vesznek részt a körkörös várakozásban? (A ZH nem kérdezte.)"
+        },
+        {
+          "id": "last-op",
+          "type": "lastResourceOp",
+          "prompt": "Adja meg az utolsó végrehajtott erőforrásműveletet (holtpont esetén az azt okozót): hányadik ütemben, melyik taszk, melyik erőforrást igényelte / szabadította fel?",
+          "moodle": [
+            { "field": "round", "given": "5", "correct": false },
+            { "field": "task", "given": "T3", "correct": true },
+            { "field": "res", "given": "R3", "correct": true }
+          ]
+        }
+      ],
+      "moodleStatus": "Részben helyes (10,0/12,0 pont): a 3. ütem mind a négy művelete ✓ (T3: noop), „Igen” ✓, az utolsó művelet ütemszáma (5) ✗, taszk (T3) és erőforrás (R3) ✓. A „Hogyan detektálhatjuk a holtpontot?” kitöltős rész nem számolós, kimaradt.",
+      "knownDiscrepancy": null,
+      "note": null
+    }
+  ]
+}

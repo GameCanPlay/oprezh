@@ -9,7 +9,8 @@
     "dev": "vite",
     "prebuild": "node scripts/sync-anyagok.mjs",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "check:solvers": "node scripts/check-solvers.mjs"
   },
   "dependencies": {
     "pdfjs-dist": "^6.5.438",
