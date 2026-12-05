@@ -9,11 +9,14 @@ import { getInitialTheme, applyTheme } from './theme.js';
 
 // A PDF.js nagy, ezért a nézegető csak megnyitáskor töltődik le.
 const Materials = lazy(() => import('./components/Materials.jsx'));
+// A feladatsor-kérdésbank is csak megnyitáskor töltődik le, hogy a kezdőlap gyors maradjon.
+const FeladatsorPractice = lazy(() => import('./components/FeladatsorPractice.jsx'));
 
 const VIEWS = {
   home: { label: 'Kezdőlap', component: Home },
   truefalse: { label: 'Igaz-hamis teszt', component: TrueFalseQuiz },
   questions: { label: 'Kérdésbank', component: QuestionBrowser },
+  feladatsor: { label: 'Feladatsor', component: FeladatsorPractice },
   scheduling: { label: 'Ütemezés', component: SchedulingPractice },
   paging: { label: 'Lapcsere', component: PagingPractice },
   deadlock: { label: 'Holtpont', component: DeadlockPractice },

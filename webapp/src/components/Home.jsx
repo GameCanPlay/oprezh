@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import questions from '../data/questions.json';
 
 const CARDS = [
@@ -12,6 +13,12 @@ const CARDS = [
     title: 'Kérdésbank',
     desc: 'Az összes igaz-hamis kérdés egy listában, a válasszal. Kereshető, szűrhető, a válaszok elrejthetők.',
     tag: '1. rész',
+  },
+  {
+    key: 'feladatsor',
+    title: 'Feladatsor-gyakorló',
+    desc: 'A ZH 2. részének nem számolós kérdései: kitöltős, legördülős, behúzós, feleletválasztós, sorrend, kódösszeállítás. Részpontozás, nincs negatív pont.',
+    tag: '2. rész',
   },
   {
     key: 'scheduling',
@@ -40,15 +47,29 @@ const CARDS = [
 ];
 
 export default function Home({ goTo }) {
+  // A feladatsor-bank a gyakorlóval közös, lusta darabban van; a darabszámhoz csak utólag töltjük be.
+  const [feladatsorCount, setFeladatsorCount] = useState(null);
+  useEffect(() => {
+    let alive = true;
+    import('../data/feladatsor.json').then((m) => alive && setFeladatsorCount(m.default.length));
+    return () => {
+      alive = false;
+    };
+  }, []);
+
   return (
     <div className="home">
       <section className="hero">
         <h1>Készülj az Operációs rendszerek ZH-ra</h1>
         <p>
-          Interaktív gyakorló a VIMIAB03 tárgyhoz: igaz-hamis tesztkérdések és a tipikus számítási
+          Interaktív gyakorló a VIMIAB03 tárgyhoz: igaz-hamis tesztkérdések, a feladatsor nem
+          számolós kérdései (kitöltős, legördülős, behúzós és társaik) és a tipikus számítási
           feladatok (ütemezés, lapcsere, holtpont) lépésenkénti megoldással.
         </p>
-        <p className="muted">Jelenleg {questions.length} igaz-hamis kérdés a bankban.</p>
+        <p className="muted">
+          Jelenleg {questions.length} igaz-hamis
+          {feladatsorCount !== null && <> és {feladatsorCount} feladatsor-kérdés</>} a bankban.
+        </p>
       </section>
       <section className="card-grid">
         {CARDS.map((c) => (

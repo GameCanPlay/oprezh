@@ -69,22 +69,30 @@ nagyítás, keresés a szövegben).
 ## Mi hol van a kódban
 
 - `webapp/src/engine/`: a számítási feladatok megoldói, UI nélkül
-  (`scheduling.js` ütemezés, `paging.js` lapcsere, `deadlock.js` holtpont).
+  (`scheduling.js` ütemezés, `paging.js` lapcsere, `deadlock.js` holtpont), valamint a
+  feladatsor-gyakorló pontozómotorja (`feladatsor.js`: kitöltős válaszok normalizálása, arányos
+  részpont, az azonos promptú helyek felcserélhetősége).
   Az `answers.js` a megoldó eredményéből kiszámítja egy kérdés helyes válaszát, és mezőnként
   összeveti a felhasználó válaszával (ezt használja az „Oldd meg magad” mód és az ellenőrző szkript).
   A gyakorlókban a ZH-szabályok az alapértelmezettek (holtpont: „ZH” szabályok; óra-lapcsere:
   betöltéskor a használt bit 0). A megoldó-függvények paraméter nélküli alapértéke viszont a
   tankönyvi viselkedés marad, így a referenciaértékek nem változnak.
-- `webapp/src/components/`: a nézetek (kezdőlap, igaz-hamis teszt, ütemezés, lapcsere, holtpont,
-  tananyagok). A `Materials.jsx` a PDF-nézegető; csak megnyitáskor töltődik le. A
-  `PracticeShared.jsx` a három számolós gyakorló közös elemei (módváltó, mintaválasztó,
+- `webapp/src/components/`: a nézetek (kezdőlap, igaz-hamis teszt, feladatsor-gyakorló, ütemezés,
+  lapcsere, holtpont, tananyagok). A `Materials.jsx` a PDF-nézegető; csak megnyitáskor töltődik le.
+  A `PracticeShared.jsx` a három számolós gyakorló közös elemei (módváltó, mintaválasztó,
   zsetonsor-bevitel, ellenőrzés eredménye).
+  A `FeladatsorPractice.jsx` a ZH 2. részének nem számolós kérdéseit gyakoroltatja (szűrés típus,
+  témakör és vizsga szerint, időkorlát nélkül); a típusonkénti beviteli elemek a
+  `components/feladatsor/` alatt vannak (`QuestionBody.jsx`, `DragBlanks.jsx` a behúzós és
+  kódösszeállítós helyekhez egérrel és érintéssel, `OrderList.jsx` a sorrendhez).
 - `webapp/src/data/questions.json`: az igaz-hamis kérdésbank.
 - `webapp/src/data/samples.json`: a korábbi ZH-k számolós feladatai (ütemezés, lapcsere, holtpont)
   mintafeladatként, forrással (év, ZH vagy pót ZH, kérdésszám) és a Moodle-képernyőképeken beadott
   válaszokkal.
 - `webapp/scripts/check-solvers.mjs` (`npm run check:solvers`): ellenőrzi a megoldók
   referenciaértékeit, és hogy minden mintafeladat Moodle-válasza egyezik a megoldó kimenetével.
+- `webapp/src/data/feladatsor.json`: a ZH 2. részének (feladatsor) nem számolós, nem igaz-hamis
+  kérdései (lásd „A feladatsor-gyakorló bankja”).
 - `webapp/src/theme.js`: sötét/világos téma (a sötét az alapértelmezett).
 - `webapp/vite.config.js`: itt van beállítva, hogy a build a `../docs` mappába kerüljön, és hogy
   az oldal a `/oprezh/` útvonal alatt fusson.
@@ -100,6 +108,8 @@ A `questions.json` generált fájl, kézzel nem szerkesztjük. A `webapp/scripts
 | `pdf_occurrences.json` | Az `Opre_ZH_Igaz-Hamis.pdf`, az `Opre_ZH_Igaz-Hamis-uj.pdf` és a FEHER-féle kidolgozás igaz-hamis tételei | `extract_pdfs.py` |
 | `moodle_occurrences.json` | A korábbi ZH-k Moodle-képernyőképeiről átírt igaz-hamis kérdések | Kézzel |
 | `feladatsor_questions.json` | A ZH-feladatsorok (2. rész) minden nem számolós kérdése, típustól függetlenül, a helyes válasszal; a számolós feladatok jegyzéke (lásd lent) | Kézzel |
+| `feher_blocks.json` | A FEHER-féle kidolgozás mind a 76 blokkja (kérdés, helyes válasz(ok), magyarázat, `trueFalse`); a feladatsor-gyakorló bankja használja | `extract_feher.py` |
+| `feladatsor_meta.json` | A feladatsor-gyakorló bankjához: témakör, elfogadott változatok, legördülő-választék kiegészítés, a FEHER-blokkok döntései | Kézzel |
 | `merge_overrides.json` | Kézi döntés a hasonló szövegű állításpárokról (azonos / különböző kérdés) | Kézzel |
 | `item_meta.json` | Témakör és indoklás az új tételekhez, indoklás az alap üres vagy „^” helyőrzős tételeihez | Kézzel |
 
@@ -139,7 +149,7 @@ A tételek mezői: `id`, `type`, `topic`, `topicLabel`, `statement`, `answer`, `
 A `scripts/sources/feladatsor_questions.json` a korábbi ZH-feladatsorok Moodle-képernyőképeiről
 (`anyagok/korabbi_zhk/*/…feladat…`, `2023/Pót/*`, `2023/ZH feladatok/*.pdf`) kézzel átírt kérdéseket
 tartalmazza. A `build_bank.py` ebből csak az `inBank: true` igaz-hamis kérdéseket olvassa be, a többi
-kérdéstípust az app jelenleg nem használja. A fájl három listából áll:
+kérdéstípusból a `build_feladatsor.py` készíti a feladatsor-gyakorló bankját. A fájl három listából áll:
 
 - `questions`: a nem számolós kérdések,
 - `computational`: a kihagyott számolós feladatok jegyzéke (`file`, `label`, `exam`, `kind`, `year`, `q`,
@@ -175,6 +185,69 @@ A `parse_ih.py` és a `categorize.py` már csak az alapot tudja újragenerálni
 (`scripts/sources/base_ih2025.json`); ez felülírná a kézi javításokat (pl. `ih-012`). A
 `categorize.py` kulcsszavak alapján sorolja témakörbe az alap állításait, ezért ott a besorolás nem
 tökéletes; az új tételek témakörét kézzel adtuk meg.
+
+## A feladatsor-gyakorló bankja
+
+A `webapp/src/data/feladatsor.json` generált fájl, kézzel nem szerkesztjük. A
+`webapp/scripts/build_feladatsor.py` állítja elő a `feladatsor_questions.json` nem igaz-hamis
+kérdéseiből, a `feher_blocks.json`-ból és a `feladatsor_meta.json`-ból. Az igaz-hamis bankot
+(`questions.json`) nem érinti.
+
+Újragenerálás:
+
+```bash
+cd webapp
+# csak ha a FEHER-PDF változott (pymupdf kell hozzá):
+python3 -m venv /tmp/v && /tmp/v/bin/pip install -q pymupdf && \
+  /tmp/v/bin/python scripts/extract_feher.py ../anyagok/korabbi_zhk scripts/sources/feher_blocks.json
+python3 scripts/build_feladatsor.py --strict --stats /tmp/fs_stats.json   # src/data/feladatsor.json
+python3 scripts/validate_feladatsor.py --strict src/data/feladatsor.json  # sémaellenőrzés
+npm run build                                                              # docs/ újraépítése
+```
+
+A `--strict` hibával áll le, ha egy tételnek nincs témaköre, egy nem igaz-hamis FEHER-blokkhoz nincs
+döntés, egy legördülő helyen 2-nél kevesebb a választék, egy kitöltős helyen üres az elfogadott
+változatok listája, vagy a meta nem létező id-re hivatkozik. A `--stats` fájl összesíti a darabszámokat
+típusonként és forrásonként, az összevonásokat, a FEHER-döntéseket, a bizonytalan helyeket, a
+választék-kiegészítéseket és az azonos szövegű, de eltérő válaszú kérdéseket.
+
+Szabályok röviden:
+
+- **Összevonás:** azonos típusú, normalizálás után azonos szövegű, azonos ábrájú és azonos válaszú
+  előfordulások egy tételbe kerülnek (párosításnál a (prompt, válasz) párok halmaza számít). Az eltérő
+  prompt-részhalmazú változatok (pl. „milyen hiba generálódik, amikor …”) külön tételek maradnak.
+- **Bizonytalan hely:** ha a válaszát egyik előfordulás sem igazolja Moodle-képből (mind
+  `answerSource: "eloadas"`), illetve minden csak a FEHER-ből jövő új tétel minden helye.
+- **Pontszám:** a Moodle-pontszám nevezője (`"2,25/3,00"` → 3, `"1,00"` → 1).
+- **Legördülő választék:** az azonos szövegű (párosításnál legalább egy közös promptú) előfordulások
+  helyes és beírt válaszainak uniója, plusz a meta `choices` kiegészítése (csak az összefoglalóban
+  szereplő pár, pl. IaaS/PaaS/SaaS).
+- **Behúzós és kódösszeállítós paletta:** a felkínált elemek, a helyes és a beírt válaszok,
+  kisbetű-érzéketlen duplikátumszűréssel (a helyes válasz írásmódja marad).
+- **Kitöltős elfogadott változatok (`accept`):** a válasz; zárójeles rész nélkül; a zárójel tartalma
+  vesszőnél és a kezdő „vagy ” után szétvágva; plusz a meta `accept` kiegészítései (ragozott alak,
+  az összefoglalóban szereplő megfelelő). Az összehasonlítás kis-/nagybetűt, ékezetet, idézőjelet,
+  szóközt, kötőjelet és záró pontot nem nézi; a többi írásjel számít (`|` ≠ `||`).
+- **FEHER-blokkok:** az igaz-hamis blokkok (31) nem kerülnek ide (azok a `questions.json`-ban vannak);
+  a többi blokkról a meta `feher` része dönt: `merge` (forrásként egy vagy több fs-tételhez, a FEHER
+  magyarázata csak `useExplanation: true` esetén), `new` (új kitöltős tétel) vagy `skip` (ok megadva).
+- **Magyarázat:** meta `explanation` > FEHER-magyarázat > a Moodle visszajelzése (ha nincs
+  `useFeedback: false`); lehet üres.
+- **Id:** `fq-001`…, a csoport első fs-előfordulásának sorrendjében, utána a FEHER-újak blokksorrendben.
+
+A tételek mezői:
+
+| Mező | Jelentés |
+|------|----------|
+| `id`, `type`, `topic`, `topicLabel`, `text`, `figure`? | mint a forrásban; a `type` `kitoltos`, `legordulo`, `behuzos`, `feleletvalasztos`, `sorrend` vagy `kodosszeallitas` |
+| `blanks` | a helyes típusoknál a helyek sorrendben: `prompt`? (párosításnál a bal oldal; az azonos promptú helyek egymás közt felcserélhetők), `answer`, `accept` (kitöltős), `choices` (legördülős), `uncertain`?, `uncertainReason`?, `note`? |
+| `options` | behúzós/kódösszeállítós: a paletta (egy elem több helyre is behúzható); feleletválasztós: az opciók; sorrend: az elemek |
+| `answer` | feleletválasztós: a helyes opció szövege; sorrend: a helyes sorrend listája |
+| `points` | a kérdés pontszáma; a szerzett pont `points × jó helyek / összes hely` |
+| `explanation` | magyarázat (lehet üres) |
+| `sources`, `exams`, `zhCount` | mint a `questions.json`-ban; a `sources` elemeiben a `q` a kérdés száma (FEHER-nél a blokk sorszáma) |
+| `origIds` | a forrás-előfordulások: `fs-NNN` (feladatsor_questions.json) és `feher-NN` (feher_blocks.json) |
+| `uncertain` | `true`, ha legalább egy hely bizonytalan |
 
 > Nem hivatalos, hallgatói segédeszköz. A kérdésbank korábbi hallgatói anyagokból származik,
 > hibát tartalmazhat.
