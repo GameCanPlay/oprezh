@@ -282,11 +282,10 @@ export function generateTask(seed) {
   };
 
   const questions = [locQ(pick(memPages)), locQ(pick(otherPages))];
-  // Virtuális címnél a fizikai cím kérdése a laphiba-kérdés helyére lép (legfeljebb 8 kérdés).
-  if (!figure.vaddr) {
-    const n = pick(allPages);
-    questions.push({ id: `fault-${n}`, type: 'pageFault', page: n, prompt: `Laphibát okoz-e, ha a taszk ${az(n)} ${n}. lapjára hivatkozik?` });
-  }
+  // A laphiba-kérdés mindig benne van (a ZH egyik alapkérdése). Virtuális címnél a fizikai cím
+  // kérdése a keretre vonatkozó utolsó kérdés helyére lép, így legfeljebb 8 kérdés lesz.
+  const nfault = pick(allPages);
+  questions.push({ id: `fault-${nfault}`, type: 'pageFault', page: nfault, prompt: `Laphibát okoz-e, ha a taszk ${az(nfault)} ${nfault}. lapjára hivatkozik?` });
   const na = pick(allPages);
   questions.push({
     id: `action-${na}`, type: 'loadAction', page: na,
@@ -305,12 +304,14 @@ export function generateTask(seed) {
     questions.push({ id: 'phys', type: 'physAddr', prompt: 'Mi a fenti virtuális címhez tartozó fizikai cím (kezdőcím, eltolás)?' });
   }
   questions.push(ownerQ(pick(frameNums)));
-  const nf = pick(frameNums);
-  questions.push(
-    rnd() < 0.5
-      ? { id: `users-${nf}`, type: 'frameUsers', frame: nf, prompt: `Hány taszk használja ${az(nf)} ${nf}. keretet?` }
-      : { id: `dirty-${nf}`, type: 'frameWriteBack', frame: nf, prompt: `Ki kell-e írni ${az(nf)} ${nf}. keret tartalmát a háttértárra, mielőtt felszabadul?` },
-  );
+  if (!figure.vaddr) {
+    const nf = pick(frameNums);
+    questions.push(
+      rnd() < 0.5
+        ? { id: `users-${nf}`, type: 'frameUsers', frame: nf, prompt: `Hány taszk használja ${az(nf)} ${nf}. keretet?` }
+        : { id: `dirty-${nf}`, type: 'frameWriteBack', frame: nf, prompt: `Ki kell-e írni ${az(nf)} ${nf}. keret tartalmát a háttértárra, mielőtt felszabadul?` },
+    );
+  }
   return { figure, questions };
 }
 
