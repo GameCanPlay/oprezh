@@ -4,6 +4,8 @@ Bemenetek (scripts/sources/):
   base_ih2025.json         az 'Opre I-H 2025 indoklásokkal.pdf'-ből készült 281 tétel (ih-012 javítva)
   moodle_occurrences.json  a Moodle-képernyőképekből kézzel átírt előfordulások
   pdf_occurrences.json     extract_pdfs.py kimenete (két I/H gyűjtemény + FEHER)
+  feladatsor_questions.json  a ZH-feladatsorokról kézzel átírt kérdések; ebből csak az inBank: true
+                           igaz-hamis tételek kerülnek a bankba (Moodle-forrásként)
   merge_overrides.json     {"same": [[a, b], ...], "different": [[a, b], ...]} kézi döntések
   item_meta.json           {"existing": {"ih-NNN": {...}}, "new": {"<állítás>": {...}}}
 
@@ -18,7 +20,8 @@ Bemenetek (scripts/sources/):
      'existing' > alap (sor végi ' X' nélkül; a '^'/'^^' helyőrző üresnek számít); új tételnél
      FEHER (ha a válasza egyezik a végső válasszal) > item_meta
   A 0.80 alatti párokat a szkript nem jelzi; azokat csak a merge_overrides.json 'same' listája vonja össze.
-  7. új id-k ih-282-től, első előfordulás sorrendjében
+  7. új id-k ih-282-től, első előfordulás sorrendjében; a feldolgozási sorrend: Moodle, PDF-ek,
+     végül a feladatsorok (így a korábbi új tételek id-je nem tolódik el)
 
 Használat: python3 scripts/build_bank.py [--strict] [--stats STATS.json]
 """
@@ -93,6 +96,18 @@ def clean_base_expl(s):
     return '' if re.fullmatch(r'[\s^]*', s) else s
 
 
+def feladatsor_occurrences(data):
+    """A feladatsor_questions.json igaz-hamis kérdései előfordulásként (a moodle_occurrences.json mezőivel)."""
+    occ = []
+    for q in data.get('questions', []):
+        if q['type'] != 'igaz-hamis' or not q.get('inBank'):
+            continue
+        occ.append({'statement': q['text'], 'answer': q['answer'], 'uncertain': q['uncertain'],
+                    'file': q['file'], 'q': q['q'], 'exam': q['exam'], 'kind': q['kind'], 'year': q['year'],
+                    'label': q['label'], 'explanation': None, 'note': q.get('note')})
+    return occ
+
+
 def rank(occ):
     return PDF_RANK.get(occ['file'], 0) if occ['kind'] == 'gyujtemeny' else 0
 
@@ -119,6 +134,7 @@ def main():
     base = load('base_ih2025.json', None)
     moodle = load('moodle_occurrences.json', [])
     pdf = load('pdf_occurrences.json', [])
+    feladatsor = feladatsor_occurrences(load('feladatsor_questions.json', {}))
     overrides = load('merge_overrides.json', {'same': [], 'different': []})
     meta = load('item_meta.json', {'existing': {}, 'new': {}})
     same = pair_set(overrides.get('same', []))
@@ -127,7 +143,7 @@ def main():
     meta_existing = meta.get('existing', {})
 
     # Feldolgozási sorrend = első előfordulás sorrendje (7. szabály)
-    occurrences = list(moodle) + sorted(pdf, key=lambda o: PDF_RANK.get(o['file'], 9))
+    occurrences = list(moodle) + sorted(pdf, key=lambda o: PDF_RANK.get(o['file'], 9)) + feladatsor
 
     clusters = [Cluster(b) for b in base]
     key_index = {c.keys[0]: c for c in clusters}
@@ -194,7 +210,12 @@ def main():
             statement = c.base['statement']
         else:
             statement = occs[0]['statement']
-        m = meta_existing.get(c.id, {}) if c.base else meta_new.get(norm(statement))
+        if c.base:
+            m = meta_existing.get(c.id, {})
+        else:
+            # a kanonikus szöveg kulcsa, ennek hiányában a tétel bármely más előfordulásáé (pl. ha egy
+            # később érkezett Moodle-előfordulás vált kanonikussá)
+            m = meta_new.get(norm(statement)) or next((meta_new[k] for k in c.keys if k in meta_new), None)
         if m is None:
             m = {}
         if known:

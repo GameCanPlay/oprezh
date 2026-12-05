@@ -86,6 +86,7 @@ A `questions.json` generált fájl, kézzel nem szerkesztjük. A `webapp/scripts
 | `base_ih2025.json` | Az `Opre I-H 2025 indoklásokkal.pdf` 281 állítása (`ih-001`…`ih-281`), a beragadt indoklások kézzel javítva | Egyszer generálva, utána kézzel |
 | `pdf_occurrences.json` | Az `Opre_ZH_Igaz-Hamis.pdf`, az `Opre_ZH_Igaz-Hamis-uj.pdf` és a FEHER-féle kidolgozás igaz-hamis tételei | `extract_pdfs.py` |
 | `moodle_occurrences.json` | A korábbi ZH-k Moodle-képernyőképeiről átírt igaz-hamis kérdések | Kézzel |
+| `feladatsor_questions.json` | A ZH-feladatsorok (2. rész) minden nem számolós kérdése, típustól függetlenül, a helyes válasszal; a számolós feladatok jegyzéke (lásd lent) | Kézzel |
 | `merge_overrides.json` | Kézi döntés a hasonló szövegű állításpárokról (azonos / különböző kérdés) | Kézzel |
 | `item_meta.json` | Témakör és indoklás az új tételekhez, indoklás az alap üres vagy „^” helyőrzős tételeihez | Kézzel |
 
@@ -119,6 +120,43 @@ A tételek mezői: `id`, `type`, `topic`, `topicLabel`, `statement`, `answer`, `
 - `exams`: azok a ZH-k (pl. `2024 ZH`, `2025 PZH`), amelyekben a kérdés szerepelt,
 - `zhCount`: az `exams` hossza,
 - `uncertain: true`: ha a válasz egyik forrásból sem olvasható ki biztosan.
+
+### A feladatsor-kérdések forrásfájlja
+
+A `scripts/sources/feladatsor_questions.json` a korábbi ZH-feladatsorok Moodle-képernyőképeiről
+(`anyagok/korabbi_zhk/*/…feladat…`, `2023/Pót/*`, `2023/ZH feladatok/*.pdf`) kézzel átírt kérdéseket
+tartalmazza. A `build_bank.py` ebből csak az `inBank: true` igaz-hamis kérdéseket olvassa be, a többi
+kérdéstípust az app jelenleg nem használja. A fájl három listából áll:
+
+- `questions`: a nem számolós kérdések,
+- `computational`: a kihagyott számolós feladatok jegyzéke (`file`, `label`, `exam`, `kind`, `year`, `q`,
+  `type` = rövid típus, pl. „holtpont”, `note`),
+- `skippedFiles`: a feldolgozásból kihagyott fájlok és az okuk.
+
+Egy kérdés mezői:
+
+| Mező | Jelentés |
+|------|----------|
+| `id` | `fs-001`…, a fájlon belüli azonosító |
+| `file`, `label`, `exam`, `kind`, `year` | ugyanaz, mint a `moodle_occurrences.json`-ban (a `file` az `anyagok/korabbi_zhk/`-hoz képest) |
+| `part` | `feladatsor` vagy `beugro` |
+| `q` | a kérdés száma a Moodle-tesztben |
+| `type` | `igaz-hamis`, `feleletvalasztos`, `kitoltos` (szabad szöveges beírás), `legordulo` (legördülő lista, párosítás is), `behuzos` (elemek behúzása a szövegbe), `sorrend`, `kodosszeallitas` (kódrészletek behúzása) |
+| `text` | a kérdés szövege; a kitöltendő helyek `{1}`, `{2}` … jelöléssel, a kód sortörésekkel |
+| `figure` | ha a kérdés ábrára hivatkozik, az ábra tartalma szövegesen |
+| `options` | a felkínált elemek, ha látszanak, egyébként `null` |
+| `status`, `score` | a Moodle értékelése (`helyes`, `hibas`, `reszben`, `nincs-valasz`) és a pontszám, ahogy a képen áll |
+| `given` | a vizsgázó válasza (igaz-hamisnál `true`/`false`, egyébként szöveg; `null`, ha nem válaszolt) |
+| `answer` | a helyes válasz (igaz-hamisnál `true`/`false`, feleletválasztósnál az opció szövege, sorrendnél lista); igaz-hamisnál `null`, ha nem dönthető el |
+| `blanks` | a `kitoltos`, `legordulo`, `behuzos` és `kodosszeallitas` típusnál az `answer` helyett: a helyek sorrendben, mindegyiknél `prompt` (párosításnál a bal oldal), `given`, `mark` (`ok`, `wrong`, `reszben` vagy `null`, ha a kép nem jelöli), `answer`, `answerSource`, `uncertain`, `note` |
+| `answerSource` | honnan jön a helyes válasz: `moodle` (a kép jelöli helyesnek, vagy igaz-hamisnál ✗ mellett a másik opció), `moodle-kizaras` (a ✗ után egyetlen szóba jövő elem maradt), `moodle-masik` (ugyanez a kérdés egy másik képen helyesként jelölve), `eloadas` (az `anyagok/eloadasok/OPRE_osszefoglalo.pdf` alapján) |
+| `uncertain` | `true`, ha a válasz nem a képekből jön (`eloadas`), vagy igaz-hamisnál nincs válasz; kérdésszinten akkor `true`, ha bármely hely bizonytalan |
+| `feedback` | a Moodle visszajelzése, ha van |
+| `inBank`, `duplicateOf` | igaz-hamisnál: bekerül-e a bankba; `false`, ha ugyanez az előfordulás már a `moodle_occurrences.json`-ban van (`duplicateOf` = `fájl#kérdésszám`) |
+| `note` | megjegyzés az átíráshoz |
+
+A feladatsor-előfordulásokat a `build_bank.py` a Moodle- és a PDF-előfordulások után dolgozza fel, ezért
+az új tételek id-je a meglévők után következik. Moodle-forrásként a válaszuk az irányadó.
 
 A `parse_ih.py` és a `categorize.py` már csak az alapot tudja újragenerálni
 (`scripts/sources/base_ih2025.json`); ez felülírná a kézi javításokat (pl. `ih-012`). A

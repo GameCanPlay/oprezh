@@ -57,7 +57,8 @@ python3 scripts/validate_bank.py --strict src/data/questions.json
   és a `docs/` változásait ugyanabban a commitban add hozzá, mint a forrásét. Ha a `docs/`
   egy merge vagy rebase során ütközik, ne kézzel oldd fel: vedd bármelyik oldalt, majd buildelj újra.
 - **A `questions.json`-t ne szerkeszd közvetlenül.** Kérdést a `scripts/sources/` fájljaiban vegyél
-  fel vagy javíts (`moodle_occurrences.json`, `item_meta.json`, `merge_overrides.json`), aztán
+  fel vagy javíts (`moodle_occurrences.json`, `feladatsor_questions.json`, `item_meta.json`,
+  `merge_overrides.json`), aztán
   futtasd a `build_bank.py --strict`-et és a `validate_bank.py --strict`-et. A meglévő id-k
   (`ih-001`…) nem változhatnak. Ha források ellentmondanak, a Moodle-képernyőkép válasza az irányadó.
 - **A `parse_ih.py`-t és a `categorize.py`-t ne futtasd** a `base_ih2025.json` felülírására: elvesznének
