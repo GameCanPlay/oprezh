@@ -1,0 +1,278 @@
+{
+  "same": [
+    [
+      "A FreeBSD egy Linux disztribúció.",
+      "A FreeBSD egy Linux-disztribúció."
+    ],
+    [
+      "A mikrokernel alapvetően elosztott rendszer felépítésű.",
+      "Egy mikrokernel alapvetően elosztott rendszer felépítésű."
+    ],
+    [
+      "A szinkronizáció megvalósítása szükségképpen maga után vonja a taszkok várakoztatását.",
+      "A szinkronizáció megvalósítása szükségképpen maga után vonja a taszkok várakozását."
+    ],
+    [
+      "A szinkronizáció megvalósítása szükségképpen maga után vonja a taszkok várakozást.",
+      "A szinkronizáció megvalósítása szükségképpen maga után vonja a taszkok várakozását."
+    ],
+    [
+      "Memóriakezelésben a copy-on-write technika lehetővé teszi, hogy két taszk ugyanazt a fizikai memóriát használja.",
+      "A copy-on-write technika lehetővé teszi, hogy két taszk ugyanazt a fizikai memóriát használja."
+    ],
+    [
+      "A malloc() hívás kiadása nem jelenti azt, hogy a kernel memóriakezelője azonnal allokál akár csak egyetlen további keretet is a taszk számára.",
+      "A malloc() rendszerhívás kiadása nem jelenti azt, hogy a kernel memóriakezelője azonnal foglal egy további keretet a taszk számára."
+    ],
+    [
+      "Egy taszk futó állapotból futásra kész állapotba csak preemptív ütemezés esetén kerülhet át.",
+      "Egy taszk F állapotból FK állapotba csak preemptív ütemezés esetén kerülhet át."
+    ],
+    [
+      "A virtuális és fizikai memóriacímek futásidejű transzformációja alapvetően szoftveres úton működik.",
+      "A virtuális és fizika memóriacímek futásidejű transzformációja alapvetően szoftveres úton történik."
+    ],
+    [
+      "A konvoj hatás például a legrövidebb hátralevő löketidejű (SRTF) algoritmussal megszüntethető.",
+      "A konvoj hatás például a legrövidebb hátralevő löketidejű (SRTF) algoritmussal kezelhető."
+    ],
+    [
+      "A körülfordulási idő egyenlő a várakozási és futási idők összegével.",
+      "A körülfordulási idő egyenlő a várakozási és a futási idők összegével."
+    ],
+    [
+      "A körülfordulási idő egyenlő a várakozási és a futási idő összegével.",
+      "A körülfordulási idő egyenlő a várakozási és a futási idők összegével."
+    ],
+    [
+      "Két egymástól független taszk azonos virtuális címen általában eltérő adatot lát el, de lehetnek olyan virtuális címeik, amelyeknek azonos programkód található.",
+      "Két egymástól független taszk azonos virtuális címen általában eltérő adatot lát, de lehetnek olyan virtuális címeik, amelyeken azonos programkód található."
+    ],
+    [
+      "A körülfordulási idő az állapotátmeneti gráfban megtett futásra kész – fut – futásra kész kör teljes ideje.",
+      "A körülfordulási idő az állapotátmeneti gráfban megtett FK – F – FK kör teljes ideje."
+    ],
+    [
+      "A kernel egyik alapvető feladata a felhasználói módban működő taszkok felügyelete",
+      "A kernel egyik alapvető feladata a felhasználói módban működő taszkok felügyelete -"
+    ],
+    [
+      "Kliens (PC, telefon, tablet) gépeken több Unix-alapú rendszer fut, mint windows alapú.",
+      "Kliens (PC, telefon, tablet) gépeken több Unix-alapú rendszer fut, mint Windows- alapú."
+    ],
+    [
+      "Kliens (PC, telefon, tablet) gépeken több Unix-alapú rendszer fut, mint Windows-alapú.",
+      "Kliens (PC, telefon, tablet) gépeken több Unix-alapú rendszer fut, mint Windows- alapú."
+    ],
+    [
+      "A taszkok minden adminisztratív adatát a kernel címterében tároljuk.",
+      "A taszkok minden adminisztratív adatát a kernel címterében helyezik el."
+    ],
+    [
+      "A valósidejű rendszerek helyes működés esetén mindig adott határidőn belül válaszolnak az eseményekre",
+      "A valósidejű rendszer helyes működés esetén mindig egy adott időkorláton belül válaszol az eseményekre."
+    ],
+    [
+      "A mai OS-ek többprocesszoros ütemezési megoldásai jellemzően szimmetrikus rendszerek, azaz minden végrehajtó egység ellátja a saját ütemezését.",
+      "A mai operációs rendszerek többprocesszoros ütemezési megoldásai jellemzően szimmetrikus rendszerek, azaz minden végrehajtó egység ellátja a saját ütemezését."
+    ],
+    [
+      "Az időosztásos operációs rendszerek egyben multiprogramozott rendszerek is.",
+      "Az időosztásos rendszerek egyben multiprogramozottak is."
+    ],
+    [
+      "A szinkronizáció a taszkok működésének összehangolása a művelet-végrehajtás időbeli korlátozásával.",
+      "A szinkronizáció a taszkok működésének összehangolása a művelet-végrehajtás időbeli korlátozásával. -"
+    ],
+    [
+      "Ha növeljük egy rendszerben a fizikai memória méretét, akkor mindig csökkenni fog a laphibák száma, hiszen hiszen több lapot tarthatunk bent a memóriában.",
+      "Ha növeljük egy rendszerben a fizikai memória méretét, akkor mindig csökkenni fog a laphibák száma, hiszen egyszerre több lapot tarthatunk bent a memóriában."
+    ],
+    [
+      "Ha egy felhasználói program kernel módba vált (pl. rendszerhívással), a CPU utasításkészlete akkor is korlátozott marad, hogy ne okozzon gondot a kernelben.",
+      "Ha egy felhasználói program kernel módba vált (pl. rendszerhívással), a CPU- utasításkészlete akkor is korlátozott marad, hogy ne okozzon gondot a kernelben."
+    ],
+    [
+      "Ha egy felhasználói program kernel módba vált (pl. rendszerhívással), a CPU-utasításkészlete akkor is korlátozott marad, hogy ne okozzon gondot a kernelben.",
+      "Ha egy felhasználói program kernel módba vált (pl. rendszerhívással), a CPU- utasításkészlete akkor is korlátozott marad, hogy ne okozzon gondot a kernelben."
+    ],
+    [
+      "A konvoj-hatás például a legrövidebb hátralevő löketidejű (SRTF) algoritmussal megszüntethető.",
+      "A konvoj hatás például a legrövidebb hátralevő löketidejű (SRTF) algoritmussal kezelhető."
+    ],
+    [
+      "A legrövidebb hátralevő löketidejű (SRTF) ütemező preemptív.",
+      "A legrövidebb hátralévő löketidejű (SRTF) ütemező preemptív."
+    ],
+    [
+      "Egy általános célú operációs rendszerben jellemzőek 1-2 kontextusváltás történik másodpercenként",
+      "Egy általános célú operációs rendszerben jellemzően 1-2 kontextusváltás történik másodpercenként."
+    ],
+    [
+      "Ha egy rendszerben csak I/O-intenzív taszkok vannak, akkor a legrégebben várakozó (FCFS) ütemező alkalmazása során nem léphet fel konvoj-hatás.",
+      "Ha egy rendszerben csak I/O-intenzív taszkok vannak, akkor az FCFS alkalmazása során nem léphet fel konvoj hatás."
+    ],
+    [
+      "Az időosztásos operációs rendszerek jellemzően Round-Robin (körforgó) ütemezőt futtatnak.",
+      "A időosztásos operációs rendszerek jellemzően Round-Robin (körforgó) ütemezőt futtatnak."
+    ],
+    [
+      "Az \"óra\" és az \"újabb esély\" lapcsere-algoritmus ugyanazon múltbeli adatokra támaszkodva működik.",
+      "Az óra és az újabb esély lapcsere ugyanazon múltbéli adatokra támaszkodva működik."
+    ],
+    [
+      "Az osztott memória egy PRAM (pipelined RAM) modell szerint működő kommunikációs eszköz.",
+      "Az osztott memória egy PRAM modell szerint működő kommunikációs eszköz."
+    ],
+    [
+      "A virtuális és fizikai memóriacímek futásidejű transzformációja alapvetően szoftveres úton történik.",
+      "A virtuális és fizika memóriacímek futásidejű transzformációja alapvetően szoftveres úton történik."
+    ],
+    [
+      "Az „újabb esély” lapcsere algoritmus sosem szabadít fel egy lapot első alkalommal, csak másodjára (ezért „újabb esély” a neve).",
+      "Az “újabb esély” lapcsere algoritmus sosem szabadít fel egy lapot első alkalommal, csak másodjára."
+    ],
+    [
+      "A mai operációs rendszerek jellemzően preemptív ütemezőt használnak.",
+      "A mai OS-ek jellemzően preemptív ütemezőt használnak."
+    ],
+    [
+      "A logikai kötetkezelésben (LVM) egy logikai kötetcsoport (volume group) több fájlrendszert is tárolhat.",
+      "A logikai kötetkezelésben (LVM) egy logikai kötetcsoport több fájlrendszert is tárolhat."
+    ],
+    [
+      "Az PaaS (Platform as a Service) egy teljes hardverplatformot virtualizál, amire telepíthetünk egy operációs rendszert.",
+      "A PaaS (Platform as a Service) egy teljes hardverplatformot virtualizál, amire telepíthetünk egy operációs rendszert."
+    ],
+    [
+      "Körforgó (round-robin) ütemezés során egy taszk kizárólag akkor lép ki a futó állapotából, ha lejárt az időszelete.",
+      "Körforgó ütemezés során egy taszk csak akkor lép ki a futó állapotából, ha lejárt az időszelete."
+    ],
+    [
+      "A lapok tárba fagyasztásának az alapvető célja a frissen behozott lapokhoz tartozó keretek felszabadításának megakadályozása.",
+      "A lapok tárba fagyasztásának alapvető célja a frissen behozott lapokhoz tartozó keretek felszabadításának megakadályozása."
+    ],
+    [
+      "A távoli eljáráshívás (RPC) számítógépek között is működik, nemcsak egy gépen belül.",
+      "A távoli eljáráshívás (RPC) számítógépek között is működik, nem csak egy gépen belül."
+    ],
+    [
+      "Az rpcgen egy kódgenerátor, amely RPC interfészleírásból bináris programkódot generál.",
+      "Az rpcgen egy kódgenerátor, amely RPC interfészleírásból bináris programkódot készít."
+    ],
+    [
+      "A távoli eljáráshívás (RPC) megvalósítása csak egy folyamaton belüli szálak között lehetséges, mivel azok férnek hozzá egymás memóriaterületéhez és eljárásaihoz.",
+      "A távoli eljáráshívás megvalósítása csak egy folyamaton belüli szálak között lehetséges, mivel azok férnek hozzá egymás memóriaterületéhez és eljáráshoz."
+    ],
+    [
+      "A hálózati kommunikáció (socket) egy aszimmetrikus kommunikációs forma.",
+      "A hálózati kommunikáció (socket) egy asszimetrikus kommunikációs forma."
+    ],
+    [
+      "A dinamikus többszintű ütemezőkben - bizonyos feltételek mellett - egy taszk egy alacsonyabb prioritású szintről fentebb kerülhet magasabb prioritási szintre.",
+      "A dinamikus többszintű ütemezőkben - bizonyos feltételek mellett - egy taszk egy alacsonyabb prioritású szintről fentebb kerülhet egy magasabb prioritású szintre."
+    ],
+    [
+      "Az SaaS (Software as a Service) lehetővé teszi egy szoftveralkalmazás (pl. levelezés, adatbázis-kezelő) használatát oly módon, hogy azt nem kell telepítenünk, és a felhasználói felületétől eltekintve nem is a saját számítógépünkön fog működni.",
+      "A SaaS (Software as a Service) lehetővé teszi egy szoftveralkalmazás (pl. levelezés, adatbázis-kezelő) használatát oly módon, hogy azt nem kell telepítenünk, és a felhasználói felületétől eltekintve nem is a saját számítógépünkön fog működni."
+    ],
+    [
+      "A PRAM (pipelined RAM) modell nem biztosít kölcsönös kizárást a közösen használt memóriaterületre.",
+      "A PRAM modell nem biztosít kölcsönös kizárást a közösen használt memóriaterületre."
+    ],
+    [
+      "Az SRTF preemptív.",
+      "A legrövidebb hátralévő löketidejű (SRTF) ütemező preemptív."
+    ],
+    [
+      "A Legrövidebb löketidejűt előre (SJF) ütemező esetén a futásra késszé vált taszk beillesztésének művelete O(1) konstans komplexitású.",
+      "SJF esetén az FK-vá vált taszk beillesztésének művelete O(I) konstans komplexitású."
+    ]
+  ],
+  "different": [
+    [
+      "A FreeBSD egy Unix disztribúció.",
+      "A FreeBSD egy Linux-disztribúció."
+    ],
+    [
+      "Egy taszk futó állapotból futásra kész állapotba csak preemptív ütemezés esetén kerülhet át.",
+      "Egy taszk futó állapotból futásra kész állapotba kooperatív ütemező esetén is átkerülhet."
+    ],
+    [
+      "A rendszerhívások jellemzően megszakítással járnak együtt.",
+      "A rendszerhívások jellemzően (de nem mindig) megszakítással járnak együtt."
+    ],
+    [
+      "Két egymástól független taszk azonos virtuális címen általában eltérő adatot lát el, de lehetnek olyan virtuális címeik, amelyeknek azonos programkód található.",
+      "Két folyamat azonos virtuális címen általában eltérő adatot lát, de lehetnek olyan virtuális címeik, amelyeken azonos programkód található."
+    ],
+    [
+      "A mai operációs rendszerek monolitikus felépítésűek és modulárisan bővíthetőek.",
+      "A mai operációs rendszerek monolitikus felépítésűek és futásidőben modulárisan bővíthetőek."
+    ],
+    [
+      "A valósidejű rendszerek helyes működés esetén mindig adott határidőn belül válaszolnak az eseményekre",
+      "A kemény valósidejű rendszer helyes működése esetén mindig egy adott időkorláton belül válaszol az eseményekre."
+    ],
+    [
+      "A valósidejű rendszer mindig egy adott időkorláton belül válaszol az eseményekre.",
+      "A kemény valósidejű rendszer helyes működése esetén mindig egy adott időkorláton belül válaszol az eseményekre."
+    ],
+    [
+      "A valósidejű rendszer mindig egy adott időkorláton belül válaszol az eseményekre.",
+      "A valósidejű rendszer helyes működés esetén mindig egy adott időkorláton belül válaszol az eseményekre."
+    ],
+    [
+      "A valósidejű rendszer mindig egy adott időkorláton belül válaszol az eseményekre.",
+      "Minden valósidejű rendszer mindig adott időkereten belül válaszol a bemenetre."
+    ],
+    [
+      "A mai operációs rendszerekben jellemzően többféle ütemező működik egyszerre.",
+      "A mai operációs rendszerekben jellemzően többféle ütemezési algoritmus működik egyszerre."
+    ],
+    [
+      "A laphiba kezelése sok esetben taszkok közötti átütemezéssel is jár.",
+      "A laphiba kezelése általában taszkok közötti átütemezéssel is jár."
+    ],
+    [
+      "Ha egy felhasználói program kernel módba vált (pl. rendszerhívással), a CPU utasításkészlete akkor is korlátozott marad, hogy ne okozzon gondot a kernelben.",
+      "Ha egy felhasználói program éppen rendszerhívást hajt végre, a CPU-utasításkészlete akkor is korlátozott marad, hogy ne okozzon gondot a kernelben."
+    ],
+    [
+      "Ha egy felhasználói program kernel módba vált (pl. rendszerhívással), a CPU-utasításkészlete akkor is korlátozott marad, hogy ne okozzon gondot a kernelben.",
+      "Ha egy felhasználói program éppen rendszerhívást hajt végre, a CPU-utasításkészlete akkor is korlátozott marad, hogy ne okozzon gondot a kernelben."
+    ],
+    [
+      "A mai operációs rendszerek jellemzően monolitikus felépítésűek és futásidőben modulárisan bővíthetők.",
+      "A mai operációs rendszerek monolitikus felépítésűek és futásidőben modulárisan bővíthetőek."
+    ],
+    [
+      "A legrövidebb hátralevő löketidejű (SRTF) ütemező preemptív.",
+      "A legrövidebb löketidejűt előre (SJF) ütemező preemptív."
+    ],
+    [
+      "A virtuális és a fizikai címek összerendelése időnként a kernel közreműködésével történik.",
+      "A virtuális és fizika memóriacímek összerendelése alapvetően hardveres úton, de időnként a kernel közreműködésével történik."
+    ],
+    [
+      "A mai operációs rendszerek jellemzően preemptív ütemezőt használnak.",
+      "A mai operációs rendszerek jellemzően dinamikus, többszintű ütemezőt használnak."
+    ],
+    [
+      "A π (pi) szám kiszámítása sok számjegyre egy CPU-intenzív feladat.",
+      "A π (pi) szám kiszámítása sok számjegyre egy I/O intenzív feladat."
+    ],
+    [
+      "Az IaaS (Infrastructure as a Service) egy teljes hardverkörnyezetet virtualizál, amire telepíthetünk egy operációs rendszert.",
+      "A PaaS (Platform as a Service) egy teljes hardverplatformot virtualizál, amire telepíthetünk egy operációs rendszert."
+    ],
+    [
+      "Az IaaS (Infrastructure as a Service) egy teljes hardverkörnyezetet virtualizál, amire telepíthetünk egy operációs rendszert.",
+      "Az PaaS (Platform as a Service) egy teljes hardverplatformot virtualizál, amire telepíthetünk egy operációs rendszert."
+    ],
+    [
+      "A mai operációs rendszerek monolitikus felépítésűek és modulárisan bővíthetőek.",
+      "A mai operációs rendszerek jellemzően monolitikus felépítésűek és futásidőben modulárisan bővíthetők."
+    ]
+  ]
+}
