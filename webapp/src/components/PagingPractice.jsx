@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { PAGERS, actionCodes, frameLetter } from '../engine/paging.js';
 import { solvePaging, pagingOptions, answerFor, compareAnswer, defaultQuestions, formatValue } from '../engine/answers.js';
 import samplesData from '../data/samples.json';
@@ -175,7 +175,7 @@ export function ActionsInput({ q, sample, expected, value, onChange, fields }) {
   );
 }
 
-export default function PagingPractice() {
+export default function PagingPractice({ params }) {
   const [refStr, setRefStr] = useState('7 0 1 2 0 3 0 4 2 3 0 3 2');
   const [frames, setFrames] = useState(3);
   const [algo, setAlgo] = useState('fifo');
@@ -232,6 +232,26 @@ export default function PagingPractice() {
     setLockSteps(s.options?.lockSteps ?? 0);
     setZeroBit(s.options?.loadSetsRefBit === false);
   };
+
+  // Az oktatófelületről (vagy más nézetből) kapott előtöltés, csak mountkor.
+  useEffect(() => {
+    if (!params) return;
+    if (params.sampleId) {
+      loadSample(params.sampleId);
+    } else if (params.preset) {
+      const p = params.preset;
+      setSampleId('');
+      setModified(false);
+      setAnswers({});
+      resetOutputs();
+      setRefStr(p.refs.join(' '));
+      setFrames(p.frames);
+      setAlgo(p.algorithm);
+      setLockSteps(p.options?.lockSteps ?? 0);
+      setZeroBit(p.options?.loadSetsRefBit === false);
+    }
+    if (params.mode) setMode(params.mode);
+  }, []);
 
   const randomize = () => {
     setRefStr(randomRefString());

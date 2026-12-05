@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { SCHEDULERS, DEFAULT_MULTILEVEL, DEFAULT_MFQ, levelLabel } from '../engine/scheduling.js';
 import { solveSample, answerFor, compareAnswer, defaultQuestions, formatValue, KINDS } from '../engine/answers.js';
 import samplesData from '../data/samples.json';
@@ -21,7 +21,7 @@ const POLICIES = [
   { value: 'srtf', label: 'SRTF' },
 ];
 
-function colorFor(id, ids) {
+export function colorFor(id, ids) {
   if (id === 'idle') return 'var(--line)';
   const idx = ids.indexOf(id);
   return COLORS[idx % COLORS.length];
@@ -63,7 +63,7 @@ function configFromSample(sample) {
   };
 }
 
-function GanttRow({ timeline, totalTime, ids, labels }) {
+export function GanttRow({ timeline, totalTime, ids, labels }) {
   return (
     <>
       <div className="gantt">
@@ -232,7 +232,7 @@ export function QuestionInput({ q, tasks, levelOptions, value, onChange, fields 
   );
 }
 
-export default function SchedulingPractice() {
+export default function SchedulingPractice({ params }) {
   const [tasks, setTasks] = useState(randomTasks);
   const [algo, setAlgo] = useState('fcfs');
   const [quantum, setQuantum] = useState(2);
@@ -290,6 +290,28 @@ export default function SchedulingPractice() {
     setMl(c.ml);
     setMfqCfg(c.mfq);
   };
+
+  // Az oktatófelületről (vagy más nézetből) kapott előtöltés, csak mountkor.
+  useEffect(() => {
+    if (!params) return;
+    if (params.sampleId) {
+      loadSample(params.sampleId);
+    } else if (params.preset) {
+      const p = params.preset;
+      const c = configFromSample(p);
+      setSampleId('');
+      setModified(false);
+      setAnswers({});
+      resetOutputs();
+      setTasks(p.tasks.map((t) => ({ priority: 0, ...t })));
+      setAlgo(p.algorithm);
+      setQuantum(c.quantum);
+      setCpus(c.cpus);
+      setMl(c.ml);
+      setMfqCfg(c.mfq);
+    }
+    if (params.mode) setMode(params.mode);
+  }, []);
 
   const update = (idx, field, val) => {
     setTasks((ts) => ts.map((t, i) => (i === idx ? relabel({ ...t, [field]: Number(val) }) : t)));

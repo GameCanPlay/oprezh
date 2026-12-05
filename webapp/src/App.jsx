@@ -12,6 +12,8 @@ import { getInitialTheme, applyTheme } from './theme.js';
 const Materials = lazy(() => import('./components/Materials.jsx'));
 // A feladatsor-kérdésbank is csak megnyitáskor töltődik le, hogy a kezdőlap gyors maradjon.
 const FeladatsorPractice = lazy(() => import('./components/FeladatsorPractice.jsx'));
+// Az oktatófelület (témakörök, magyarázó formázók) is lustán töltődik be.
+const OktatoView = lazy(() => import('./components/oktato/OktatoView.jsx'));
 // A ZH-szimuláció (2. rész-összeállító, generátorok, a feladatsorok forrásadatai) is lusta darab.
 const ZhSimulation = lazy(() => import('./components/ZhSimulation.jsx'));
 
@@ -25,13 +27,24 @@ const VIEWS = {
   paging: { label: 'Lapcsere', component: PagingPractice },
   laptabla: { label: 'Laptábla', component: LaptablaPractice },
   deadlock: { label: 'Holtpont', component: DeadlockPractice },
+  oktato: { label: 'Oktató', component: OktatoView },
   materials: { label: 'Tananyagok', component: Materials, wide: true },
 };
 
 export default function App() {
   const [view, setView] = useState('home');
+  // Nézetváltáskor átadható paraméterek (pl. az oktatóból a gyakorlóba: minta vagy előtöltött adat).
+  // A navId a paraméteres váltásnál újramountolja a nézetet, hogy az előtöltés lefusson.
+  const [params, setParams] = useState(null);
+  const [navId, setNavId] = useState(0);
   const [theme, setTheme] = useState(getInitialTheme);
   const Current = VIEWS[view].component;
+
+  const goTo = (key, next = null) => {
+    setView(key);
+    setParams(next);
+    if (next) setNavId((n) => n + 1);
+  };
 
   useEffect(() => {
     applyTheme(theme);
@@ -55,7 +68,7 @@ export default function App() {
   return (
     <div className="app">
       <header className="topbar" ref={topbarRef}>
-        <button className="brand" onClick={() => setView('home')}>
+        <button className="brand" onClick={() => goTo('home')}>
           <span className="brand-mark">OS</span>
           <span>OpRendszerek ZH gyakorló</span>
         </button>
@@ -64,7 +77,7 @@ export default function App() {
             <button
               key={key}
               className={`nav-btn ${view === key ? 'active' : ''}`}
-              onClick={() => setView(key)}
+              onClick={() => goTo(key)}
             >
               {v.label}
             </button>
@@ -81,7 +94,7 @@ export default function App() {
       </header>
       <main className={`content ${VIEWS[view].wide ? 'wide' : ''}`}>
         <Suspense fallback={<div className="panel muted">Betöltés…</div>}>
-          <Current goTo={setView} />
+          <Current key={navId} goTo={goTo} params={params} />
         </Suspense>
       </main>
       <footer className="footer">

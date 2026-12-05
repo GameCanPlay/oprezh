@@ -79,6 +79,12 @@ nagyítás, keresés a szövegben).
   A gyakorlókban a ZH-szabályok az alapértelmezettek (holtpont: „ZH” szabályok; óra-lapcsere:
   betöltéskor a használt bit 0). A megoldó-függvények paraméter nélküli alapértéke viszont a
   tankönyvi viselkedés marad, így a referenciaértékek nem változnak.
+  A megoldók opt-in `trace` kapcsolót kapnak (ütemezés: `opts.trace` / `runScheduler(…, { trace: true })`,
+  lapcsere: `options.trace`, holtpont: `simulateDeadlock(tasks, { rules, trace: true })`); bekapcsolva
+  az eredmény strukturált eseményekkel bővül (ütemezésnél és lapcserénél egy `trace` tömb, holtpontnál
+  a körönkénti `events`, `queues`, `edges`, `cycle` mező), kikapcsolva a kimenet változatlan. Az
+  `engine/explain/` (`scheduling.js`, `paging.js`, `deadlock.js`) ebből írja meg a lépésenkénti magyar
+  magyarázatot, UI nélkül.
 - `webapp/src/components/`: a nézetek (kezdőlap, igaz-hamis teszt, feladatsor-gyakorló, ütemezés,
   lapcsere, holtpont, tananyagok). A `Materials.jsx` a PDF-nézegető; csak megnyitáskor töltődik le.
   A `PracticeShared.jsx` a számolós gyakorlók közös elemei (módváltó, mintaválasztó,
@@ -105,6 +111,13 @@ nagyítás, keresés a szövegben).
   összegből számolunk; megfelelt: az 1. rész min. 60%-a és az összeg min. 40%-a (24 pont).
 - `webapp/src/engine/zhgen.js`: seedelt, ZH-szerű számolós feladatok (ütemezés, lapcsere, holtpont
   a ZH-szabályokkal, laptábla) a samples.json mintáinak szövegével és kérdéseivel.
+- `webapp/src/components/oktato/`: az oktatófelület („Oktató: hogyan számoljuk?”). Az `OktatoView.jsx`
+  a témakör- és altémaválasztó, az adatszerkesztő és az „Oldd meg magad a gyakorlóban” átlépés; a
+  `Stepper.jsx` a közös léptető, a `RagGraph.jsx` az erőforrás-foglalási gráf. A témakörök
+  (ütemezés, lapcsere, holtpont) a `topics/` alatt vannak, a `topics.js` regiszterben felsorolva; a
+  fájl fejkommentje írja le a témakör- és altéma-szerződést. Új témakör felvétele: új
+  `topics/<név>.jsx`, amely egy témakör-objektumot exportál, és egy sor a `topics.js` `TOPICS`
+  tömbjében; a gyakorlókhoz nem kell nyúlni.
 - `webapp/src/data/questions.json`: az igaz-hamis kérdésbank.
 - `webapp/src/data/samples.json`: a korábbi ZH-k számolós feladatai (ütemezés, lapcsere, holtpont,
   laptábla) mintafeladatként, forrással (év, ZH vagy pót ZH, kérdésszám) és a Moodle-képernyőképeken
@@ -117,6 +130,10 @@ nagyítás, keresés a szövegben).
   generátort az 1…300. seedre (ellentmondásmentes ábra, minden kérdésre van válasz, a válasz a
   választékban van, ugyanaz a seed ugyanazt adja). A ZH-szimuláció generátorait és a 2. rész
   összeállítóját is 300 seedre ellenőrzi (generálással és anélkül).
+  A „Magyarázó nyomkövetés” szakasza (ütemezés, lapcsere, holtpont; fix magos véletlen bemenetekkel
+  és a mintákkal) azt ellenőrzi, hogy a `trace` nem változtat a kimeneten, a nyomkövetésből
+  visszaépített idővonal, keretállapot és holtpont-kör egyezik a megoldóéval, és a magyarázó
+  formázók nem dobnak hibát.
 - `webapp/src/data/feladatsor.json`: a ZH 2. részének (feladatsor) nem számolós, nem igaz-hamis
   kérdései (lásd „A feladatsor-gyakorló bankja”).
 - `webapp/src/theme.js`: sötét/világos téma (a sötét az alapértelmezett).
