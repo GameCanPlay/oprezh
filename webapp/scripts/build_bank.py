@@ -14,7 +14,8 @@ Bemenetek (scripts/sources/):
   3. különben difflib-arány >= 0.80 -> jelölt pár, amelyről a merge_overrides.json dönt
   4. alap-tételek egymással sosem vonódnak össze
   5. válasz-prioritás: Moodle > alap > FEHER > -uj > régi gyűjtemény
-  6. kanonikus szöveg: alap > első Moodle > FEHER > -uj > régi; magyarázat: alap > FEHER > item_meta
+  6. kanonikus szöveg: alap > első Moodle > FEHER > -uj > régi; magyarázat: alap > FEHER (ha a válasza
+     egyezik a végső válasszal) > item_meta
   7. új id-k ih-282-től, első előfordulás sorrendjében
 
 Használat: python3 scripts/build_bank.py [--strict] [--stats STATS.json]
@@ -207,7 +208,9 @@ def main():
             topic = m.get('topic')
             if topic not in TOPICS:
                 topic = 'egyeb'
-        feher_expl = next((o['explanation'] for o in occs if o['file'] == FEHER_FILE and has_text(o['explanation'])), None)
+        # a FEHER-indoklás csak akkor használható, ha a FEHER-válasz egyezik a végső válasszal
+        feher_expl = next((o['explanation'] for o in occs if o['file'] == FEHER_FILE and has_text(o['explanation'])
+                           and o['answer'] in (None, answer)), None)
         if c.base and has_text(c.base['explanation']):
             explanation = c.base['explanation']
         elif feher_expl:

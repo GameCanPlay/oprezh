@@ -15,7 +15,7 @@ oprezh/
 ├── webapp/               az app FORRÁSKÓDJA (ezt szerkesztjük)
 │   ├── index.html        HTML-sablon, a Vite ebből indul
 │   ├── src/              React komponensek, megoldó-algoritmusok, kérdésbank
-│   ├── scripts/          Python szkriptek a kérdésbank PDF-ből generálásához
+│   ├── scripts/          Python szkriptek a kérdésbank előállításához
 │   └── public/           változatlanul a buildbe másolt fájlok (.nojekyll)
 └── docs/                 a LEBUILDELT app (generált, kézzel nem szerkesztjük)
     ├── index.html
@@ -57,17 +57,50 @@ Helyi fejlesztéshez: `cd webapp && npm install && npm run dev`.
 
 ## A kérdésbank eredete
 
-A `questions.json` a `anyagok/korabbi_zhk/Opre I-H 2025 indoklásokkal.pdf`-ből készült
-(281 állítás, helyes válasz, indoklás). Újragenerálás (a `pymupdf` Python-csomag kell hozzá):
+A `questions.json` generált fájl, kézzel nem szerkesztjük. A `webapp/scripts/build_bank.py`
+állítja elő a `webapp/scripts/sources/` alatti bemenetekből:
+
+| Fájl | Tartalom | Ki írja |
+|------|----------|---------|
+| `base_ih2025.json` | Az `Opre I-H 2025 indoklásokkal.pdf` 281 állítása (`ih-001`…`ih-281`), a beragadt indoklások kézzel javítva | Egyszer generálva, utána kézzel |
+| `pdf_occurrences.json` | Az `Opre_ZH_Igaz-Hamis.pdf`, az `Opre_ZH_Igaz-Hamis-uj.pdf` és a FEHER-féle kidolgozás igaz-hamis tételei | `extract_pdfs.py` |
+| `moodle_occurrences.json` | A korábbi ZH-k Moodle-képernyőképeiről átírt igaz-hamis kérdések | Kézzel |
+| `merge_overrides.json` | Kézi döntés a hasonló szövegű állításpárokról (azonos / különböző kérdés) | Kézzel |
+| `item_meta.json` | Témakör és indoklás az új tételekhez, indoklás az alap üres tételeihez | Kézzel |
+
+Az azonos szövegű (normalizálás után egyező) állítások automatikusan egy tételbe kerülnek, a 0,80
+feletti hasonlóságú párokról a `merge_overrides.json` dönt. Ha a források ellentmondanak, a
+Moodle-képernyőkép válasza az irányadó.
+
+Újragenerálás:
 
 ```bash
 cd webapp
-python3 scripts/parse_ih.py "../anyagok/korabbi_zhk/Opre I-H 2025 indoklásokkal.pdf" /tmp/ih.json
-python3 scripts/categorize.py /tmp/ih.json src/data/questions.json
+# csak ha a PDF-ek változtak (pymupdf kell hozzá):
+python3 -m venv /tmp/v && /tmp/v/bin/pip install -q pymupdf && \
+  /tmp/v/bin/python scripts/extract_pdfs.py ../anyagok/korabbi_zhk scripts/sources/pdf_occurrences.json
+python3 scripts/build_bank.py --strict --stats /tmp/bank_stats.json   # src/data/questions.json
+python3 scripts/validate_bank.py --strict src/data/questions.json     # sémaellenőrzés
+npm run build                                                          # docs/ újraépítése
 ```
 
-A `categorize.py` kulcsszavak alapján sorolja témakörbe az állításokat, ezért a besorolás nem
-tökéletes.
+A `--strict` hibával áll le, ha van eldöntetlen hasonló pár, vagy témakör/indoklás nélküli tétel.
+A `--stats` fájl összesíti a forrásonkénti darabszámokat, az ütközéseket és a bizonytalan
+válaszokat.
+
+A tételek mezői: `id`, `type`, `topic`, `topicLabel`, `statement`, `answer`, `explanation`,
+`source` (a források címkéi `; `-vel elválasztva), valamint:
+
+- `sources`: az összes forrásfájl (`label`, `exam`, `kind`, `year`, `file`); a `kind` értéke
+  `zh`, `pzh`, `pluszpont` vagy `gyujtemeny`,
+- `exams`: azok a ZH-k (pl. `2024 ZH`, `2025 PZH`), amelyekben a kérdés szerepelt,
+- `zhCount`: az `exams` hossza,
+- `uncertain: true`: ha a válasz egyik forrásból sem olvasható ki biztosan.
+
+A `parse_ih.py` és a `categorize.py` már csak az alapot tudja újragenerálni
+(`scripts/sources/base_ih2025.json`); ez felülírná a kézi javításokat (pl. `ih-012`). A
+`categorize.py` kulcsszavak alapján sorolja témakörbe az alap állításait, ezért ott a besorolás nem
+tökéletes; az új tételek témakörét kézzel adtuk meg.
 
 > Nem hivatalos, hallgatói segédeszköz. A kérdésbank korábbi hallgatói anyagokból származik,
 > hibát tartalmazhat.

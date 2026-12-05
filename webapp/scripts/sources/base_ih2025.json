@@ -404,7 +404,7 @@
     "type": "truefalse",
     "topic": "felepites",
     "topicLabel": "Felépítés és alapműködés",
-    "statement": "A kernel egyik alapvető feladata a felhasználói módban működő taszkok felügyelete -",
+    "statement": "A kernel egyik alapvető feladata a felhasználói módban működő taszkok felügyelete",
     "answer": true,
     "explanation": "",
     "source": "Opre I-H 2025 (indoklásokkal)"
@@ -464,9 +464,9 @@
     "type": "truefalse",
     "topic": "utemezes",
     "topicLabel": "Ütemezés",
-    "statement": "A körforgó (RR) ütemező kooperatív és elkerüli a kiéhezést Elkerüli a kiéhezést de nem kooperatív hanem preemptív",
+    "statement": "A körforgó (RR) ütemező kooperatív és elkerüli a kiéhezést",
     "answer": false,
-    "explanation": "",
+    "explanation": "Elkerüli a kiéhezést, de nem kooperatív, hanem preemptív.",
     "source": "Opre I-H 2025 (indoklásokkal)"
   },
   {
@@ -1054,9 +1054,9 @@
     "type": "truefalse",
     "topic": "kommunikacio",
     "topicLabel": "Kommunikáció",
-    "statement": "A postaláda (mailbox) a PRAM modell szerint működik, hiszen mindenki ugyanahhoz az adattárolóhoz fér hozzá A postaláda az üzenetalapú rendszerek közé tartozik.",
+    "statement": "A postaláda (mailbox) a PRAM modell szerint működik, hiszen mindenki ugyanahhoz az adattárolóhoz fér hozzá",
     "answer": false,
-    "explanation": "",
+    "explanation": "A postaláda az üzenetalapú rendszerek közé tartozik.",
     "source": "Opre I-H 2025 (indoklásokkal)"
   },
   {
@@ -1344,7 +1344,7 @@
     "type": "truefalse",
     "topic": "feladatkezeles",
     "topicLabel": "Feladatkezelés",
-    "statement": "A szinkronizáció a taszkok működésének összehangolása a művelet-végrehajtás időbeli korlátozásával. -",
+    "statement": "A szinkronizáció a taszkok működésének összehangolása a művelet-végrehajtás időbeli korlátozásával.",
     "answer": true,
     "explanation": "",
     "source": "Opre I-H 2025 (indoklásokkal)"
@@ -1374,9 +1374,9 @@
     "type": "truefalse",
     "topic": "feladatkezeles",
     "topicLabel": "Feladatkezelés",
-    "statement": "A taszkok adminisztratív adatait a kernel a saját címtartományában tárolja Nem csak itt: egy részét a folyamat címterében, egy másik részét a kernel címterében X",
+    "statement": "A taszkok adminisztratív adatait a kernel a saját címtartományában tárolja",
     "answer": false,
-    "explanation": "",
+    "explanation": "Nem csak itt: egy részét a folyamat címterében, egy másik részét a kernel címterében.",
     "source": "Opre I-H 2025 (indoklásokkal)"
   },
   {
@@ -1824,9 +1824,9 @@
     "type": "truefalse",
     "topic": "memoria",
     "topicLabel": "Memóriakezelés",
-    "statement": "Az \"újabb esély\" lapcsere-algoritmus a felszabadításra kiválasztott keretet csak akkor nem szabadítja fel, ha a legutóbbi ellenőrzés óta azt módosította valamelyik taszk A hozzáférést nézi, nem a módosítást",
+    "statement": "Az \"újabb esély\" lapcsere-algoritmus a felszabadításra kiválasztott keretet csak akkor nem szabadítja fel, ha a legutóbbi ellenőrzés óta azt módosította valamelyik taszk",
     "answer": false,
-    "explanation": "",
+    "explanation": "A hozzáférést nézi, nem a módosítást.",
     "source": "Opre I-H 2025 (indoklásokkal)"
   },
   {
@@ -1854,9 +1854,9 @@
     "type": "truefalse",
     "topic": "feladatkezeles",
     "topicLabel": "Feladatkezelés",
-    "statement": "Az Apache webszerver szálalapú változata nagyobb teljesítményre (kérés / mp) képes, mint a folyamatalapú Folyamatalapú: minden klienskéréshez külön folyamat jön létre -> nagy memória- és kontextusváltási költséggel jár.",
+    "statement": "Az Apache webszerver szálalapú változata nagyobb teljesítményre (kérés / mp) képes, mint a folyamatalapú",
     "answer": true,
-    "explanation": "X",
+    "explanation": "Folyamatalapú: minden klienskéréshez külön folyamat jön létre -> nagy memória- és kontextusváltási költséggel jár.",
     "source": "Opre I-H 2025 (indoklásokkal)"
   },
   {
@@ -2804,7 +2804,7 @@
     "type": "truefalse",
     "topic": "egyeb",
     "topicLabel": "Egyéb",
-    "statement": "Az elérhető virtuális címtartomány nagyobb a felhasználható fizikai címtartománynál -",
+    "statement": "Az elérhető virtuális címtartomány nagyobb a felhasználható fizikai címtartománynál",
     "answer": true,
     "explanation": "",
     "source": "Opre I-H 2025 (indoklásokkal)"

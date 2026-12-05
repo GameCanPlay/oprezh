@@ -44,6 +44,8 @@ FEHER_LABEL = 'FEHER tesztfeladatok (2020–2024)'
 
 # Állítás végére tapadt megjegyzés: " – (…)" -> a megjegyzés a note mezőbe kerül.
 TRAILING_NOTE_RE = re.compile(r'\s*[–-]\s*(\([^()]*\))\s*$')
+# Mondatzáró írásjel után a sor végén álló I/H jelölés.
+INLINE_MARKER_RE = re.compile(r'^(.*[.!?])\s+([IH])\s*$')
 
 
 def fix_text(s):
@@ -96,9 +98,22 @@ def is_marker(line):
     return s in ('I', 'H') or bool(re.fullmatch(r'[IH][?/]?[IH]?', s))
 
 
+def split_inline_marker(lines):
+    """A régi gyűjteményben néhol a válasz a mondatot záró sor végén áll ('... működik. I'):
+    ezt külön állítás- és jelölés-sorra bontja."""
+    out = []
+    for line in lines:
+        m = INLINE_MARKER_RE.match(line)
+        if m:
+            out += [m.group(1), m.group(2)]
+        else:
+            out.append(line)
+    return out
+
+
 def extract_ih(path, file, label):
     out, buf, n_ih, n_other = [], [], 0, 0
-    for line in pdf_lines(path):
+    for line in split_inline_marker(pdf_lines(path)):
         if not line.strip():
             continue
         if is_marker(line):
