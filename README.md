@@ -4,6 +4,8 @@ Gyakorló webapp és tananyaggyűjtemény a BME **Operációs rendszerek (VIMIAB
 
 Élő oldal: **https://ricola5.github.io/oprezh/**
 
+Fejlesztési szabályok és parancsok röviden (AI-ügynököknek is): [AGENTS.md](AGENTS.md).
+
 ## A repó felépítése
 
 ```

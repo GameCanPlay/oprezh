@@ -1,0 +1,89 @@
+# AGENTS.md
+
+Útmutató AI-kódolóügynököknek (és embereknek) a repóhoz. A részletes leírás a
+[README.md](README.md)-ben van; ez a fájl a munkához szükséges szabályokat és parancsokat foglalja össze.
+
+## A projekt
+
+Statikus React-app (Vite) a BME Operációs rendszerek (VIMIAB03) ZH-jához: igaz-hamis teszt,
+számolós gyakorlók (ütemezés, lapcsere, holtpont) és PDF-tananyagnézegető. Nincs backend.
+A GitHub Pages a `main` ág `/docs` mappáját publikálja: https://ricola5.github.io/oprezh/
+
+A felhasználói felület, a kommentek és a commitüzenetek nyelve magyar.
+
+## Környezet
+
+- Node.js 22.13 vagy újabb (a `pdfjs-dist` ezt kéri), npm.
+- Python 3 csak a kérdésbank-szkriptekhez. A `build_bank.py` és a `validate_bank.py` csak a
+  standard könyvtárat használja; az `extract_pdfs.py` és a `parse_ih.py` a `pymupdf` csomagot kéri.
+
+## Parancsok
+
+Minden npm-parancs a `webapp/` mappában fut.
+
+```bash
+cd webapp
+npm install
+npm run dev       # fejlesztői szerver (előtte lefut a scripts/sync-anyagok.mjs)
+npm run build     # build a ../docs mappába (előtte lefut a scripts/sync-anyagok.mjs)
+npm run preview   # a build előnézete
+```
+
+Kérdésbank (csak ha a `webapp/scripts/sources/` vagy a forrás-PDF-ek változtak):
+
+```bash
+cd webapp
+python3 scripts/build_bank.py --strict --stats /tmp/bank_stats.json
+python3 scripts/validate_bank.py --strict src/data/questions.json
+```
+
+## Szerkezet
+
+| Útvonal | Mi ez | Szerkeszthető? |
+|---------|-------|----------------|
+| `webapp/src/engine/` | Megoldó-algoritmusok (`scheduling.js`, `paging.js`, `deadlock.js`), UI nélkül | igen |
+| `webapp/src/components/` | React nézetek; `Materials.jsx` a PDF-nézegető (lusta betöltés) | igen |
+| `webapp/src/styles.css`, `webapp/src/theme.js` | Stílus CSS-változókkal; a sötét téma az alap (`:root`), a világos a `[data-theme='light']` | igen |
+| `webapp/scripts/sources/` | A kérdésbank kézi és kinyert bemenetei | igen, lásd lent |
+| `webapp/src/data/questions.json` | Igaz-hamis kérdésbank | **nem**, a `build_bank.py` generálja |
+| `webapp/src/data/anyagok.json`, `webapp/public/anyagok/`, `webapp/public/pdfjs/` | A nézegető fájllistája és fájljai | **nem**, a `sync-anyagok.mjs` generálja, gitignore-ban van |
+| `docs/` | A lebuildelt oldal, ezt publikálja a Pages | **nem**, a `npm run build` teljesen újraírja |
+| `anyagok/` | Tananyagok, korábbi ZH-k (PDF, képek) | csak a felhasználó kérésére |
+
+## Szabályok
+
+- **A `docs/`-t sosem szerkeszd kézzel.** Minden olyan változtatás után, ami az oldalt érinti
+  (`webapp/` alatt bármi, vagy új PDF az `anyagok/eloadasok/` alatt), futtasd a `npm run build`-et,
+  és a `docs/` változásait ugyanabban a commitban add hozzá, mint a forrásét. Ha a `docs/`
+  egy merge vagy rebase során ütközik, ne kézzel oldd fel: vedd bármelyik oldalt, majd buildelj újra.
+- **A `questions.json`-t ne szerkeszd közvetlenül.** Kérdést a `scripts/sources/` fájljaiban vegyél
+  fel vagy javíts (`moodle_occurrences.json`, `item_meta.json`, `merge_overrides.json`), aztán
+  futtasd a `build_bank.py --strict`-et és a `validate_bank.py --strict`-et. A meglévő id-k
+  (`ih-001`…) nem változhatnak. Ha források ellentmondanak, a Moodle-képernyőkép válasza az irányadó.
+- **A `parse_ih.py`-t és a `categorize.py`-t ne futtasd** a `base_ih2025.json` felülírására: elvesznének
+  a kézi javítások.
+- Új tananyag-PDF az `anyagok/eloadasok/` alá kerül. Előadásnál a fájlnév `Ea<szám>.<név>.pdf`
+  legyen; a megjelenő címet a `scripts/sync-anyagok.mjs` `LECTURE_TITLES` táblája adja.
+- A Vite `base` értéke `/oprezh/` (`webapp/vite.config.js`). Abszolút útvonalat ne írj be kézzel;
+  futásidőben az `import.meta.env.BASE_URL`-t használd.
+- A Pages óránként legfeljebb kb. 10 buildet enged, és minden `main`-re pusholás egy buildet indít.
+  Kis lépéseket egy ágon gyűjts, ne pusholj a `main`-re sokszor egymás után.
+
+## Ellenőrzés egy változtatás után
+
+Automatizált tesztkészlet nincs. Minimum:
+
+1. `npm run build` hiba nélkül lefut.
+2. Ha a kérdésbank változott: `validate_bank.py --strict` „OK”-t ír.
+3. Ha a megoldó-algoritmusok változtak: ellenőrizd ismert példákon. Referenciaértékek a tankönyvi
+   példákból: FCFS átlagos várakozás T1=24, T2=3, T3=3 löketekkel (mind 0-kor érkezik) 17, SJF-fel 3;
+   a `7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1 7 0 1` hivatkozási sorozat 3 kerettel FIFO 15, LRU 12,
+   OPT 9 laphiba.
+4. UI-változásnál nézd meg az érintett nézetet sötét és világos témában, valamint keskeny (mobil)
+   szélességben is.
+
+## Munkamód
+
+- Egy téma egy ág és egy PR a `main`-be; az ugyanahhoz a témához tartozó javítások ugyanarra az
+  ágra mennek. A `main`-re közvetlenül csak a repó gazdája kérésére committolj.
+- Commitüzenet: magyar, egysoros összefoglaló, alatta felsorolás a lényeges változásokról.
