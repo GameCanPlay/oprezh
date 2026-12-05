@@ -162,7 +162,7 @@ input[type='number'] { width: 80px; }
 .grow { flex: 1; }
 
 /* Quiz */
-.quiz-bar { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); margin-bottom: 16px; flex-wrap: wrap; position: sticky; top: 54px; background: var(--panel); z-index: 5; }
+.quiz-bar { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); margin-bottom: 16px; flex-wrap: wrap; position: sticky; top: var(--topbar-h, 54px); background: var(--panel); z-index: 5; }
 .timer { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 18px; }
 .timer.warn { color: var(--bad); }
 .quiz-list { display: flex; flex-direction: column; gap: 14px; }
@@ -286,7 +286,7 @@ table { border-collapse: collapse; width: 100%; }
 /* Tananyagok (PDF-nézegető) */
 .content.wide { max-width: 1400px; }
 .materials { display: grid; grid-template-columns: 260px 1fr; gap: 16px; align-items: start; }
-.materials-list { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px; box-shadow: var(--shadow); position: sticky; top: 74px; max-height: calc(100vh - 100px); overflow-y: auto; }
+.materials-list { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px; box-shadow: var(--shadow); position: sticky; top: calc(var(--topbar-h, 58px) + 16px); max-height: calc(100vh - var(--topbar-h, 58px) - 42px); overflow-y: auto; }
 .materials-group + .materials-group { margin-top: 10px; }
 .materials-group-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); padding: 6px 8px; }
 .materials-item { display: flex; justify-content: space-between; gap: 8px; width: 100%; text-align: left; background: none; border: none; border-radius: 7px; padding: 7px 8px; cursor: pointer; color: var(--ink); font-size: 14px; }
@@ -345,7 +345,6 @@ input[type='number'], input[type='text'], input[type='search'], select { backgro
 @media (max-width: 560px) {
   .content { padding: 16px 12px; }
   .panel { padding: 16px; }
-  .quiz-bar { top: 0; }
   .token { padding: 3px 7px; font-size: 13px; }
   .field-grid { flex-direction: column; align-items: flex-start; }
   .sample-picker, .sample-picker select { width: 100%; }
