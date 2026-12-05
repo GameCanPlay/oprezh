@@ -1,11 +1,17 @@
+import { useEffect, useState } from 'react';
 import questions from '../data/questions.json';
-import feladatsor from '../data/feladatsor.json';
 
 const CARDS = [
   {
     key: 'truefalse',
     title: 'Igaz-hamis teszt',
     desc: 'A ZH 1. része: 15 állítás, 10 perc, +1 / −0.5 / 0 pontozás. Témakör szerint is gyakorolható.',
+    tag: '1. rész',
+  },
+  {
+    key: 'questions',
+    title: 'Kérdésbank',
+    desc: 'Az összes igaz-hamis kérdés egy listában, a válasszal. Kereshető, szűrhető, a válaszok elrejthetők.',
     tag: '1. rész',
   },
   {
@@ -41,6 +47,16 @@ const CARDS = [
 ];
 
 export default function Home({ goTo }) {
+  // A feladatsor-bank a gyakorlóval közös, lusta darabban van; a darabszámhoz csak utólag töltjük be.
+  const [feladatsorCount, setFeladatsorCount] = useState(null);
+  useEffect(() => {
+    let alive = true;
+    import('../data/feladatsor.json').then((m) => alive && setFeladatsorCount(m.default.length));
+    return () => {
+      alive = false;
+    };
+  }, []);
+
   return (
     <div className="home">
       <section className="hero">
@@ -51,7 +67,8 @@ export default function Home({ goTo }) {
           feladatok (ütemezés, lapcsere, holtpont) lépésenkénti megoldással.
         </p>
         <p className="muted">
-          Jelenleg {questions.length} igaz-hamis és {feladatsor.length} feladatsor-kérdés a bankban.
+          Jelenleg {questions.length} igaz-hamis
+          {feladatsorCount !== null && <> és {feladatsorCount} feladatsor-kérdés</>} a bankban.
         </p>
       </section>
       <section className="card-grid">
