@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, lazy, Suspense } from 'react';
 import TrueFalseQuiz from './components/TrueFalseQuiz.jsx';
 import SchedulingPractice from './components/SchedulingPractice.jsx';
 import PagingPractice from './components/PagingPractice.jsx';
@@ -6,12 +6,16 @@ import DeadlockPractice from './components/DeadlockPractice.jsx';
 import Home from './components/Home.jsx';
 import { getInitialTheme, applyTheme } from './theme.js';
 
+// A PDF.js nagy, ezért a nézegető csak megnyitáskor töltődik le.
+const Materials = lazy(() => import('./components/Materials.jsx'));
+
 const VIEWS = {
   home: { label: 'Kezdőlap', component: Home },
   truefalse: { label: 'Igaz-hamis teszt', component: TrueFalseQuiz },
   scheduling: { label: 'Ütemezés', component: SchedulingPractice },
   paging: { label: 'Lapcsere', component: PagingPractice },
   deadlock: { label: 'Holtpont', component: DeadlockPractice },
+  materials: { label: 'Tananyagok', component: Materials, wide: true },
 };
 
 export default function App() {
@@ -52,8 +56,10 @@ export default function App() {
           {theme === 'dark' ? '☀️' : '🌙'}
         </button>
       </header>
-      <main className="content">
-        <Current goTo={setView} />
+      <main className={`content ${VIEWS[view].wide ? 'wide' : ''}`}>
+        <Suspense fallback={<div className="panel muted">Betöltés…</div>}>
+          <Current goTo={setView} />
+        </Suspense>
       </main>
       <footer className="footer">
         <span>

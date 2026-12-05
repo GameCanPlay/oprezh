@@ -25,6 +25,12 @@ const CARDS = [
     desc: 'Erőforrás-allokációs gráf lépésenkénti szimulációja, körkörös várakozás detektálása.',
     tag: 'számítás',
   },
+  {
+    key: 'materials',
+    title: 'Tananyagok',
+    desc: 'Az előadásdiák és az összefoglaló jegyzet az oldalon belül, kereséssel.',
+    tag: 'olvasás',
+  },
 ];
 
 export default function Home({ goTo }) {

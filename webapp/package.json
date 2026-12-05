@@ -5,11 +5,14 @@
   "type": "module",
   "description": "Operációs rendszerek (VIMIAB03) ZH gyakorló webapp",
   "scripts": {
+    "predev": "node scripts/sync-anyagok.mjs",
     "dev": "vite",
+    "prebuild": "node scripts/sync-anyagok.mjs",
     "build": "vite build",
     "preview": "vite preview"
   },
   "dependencies": {
+    "pdfjs-dist": "^6.5.438",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },

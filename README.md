@@ -15,11 +15,13 @@ oprezh/
 ├── webapp/               az app FORRÁSKÓDJA (ezt szerkesztjük)
 │   ├── index.html        HTML-sablon, a Vite ebből indul
 │   ├── src/              React komponensek, megoldó-algoritmusok, kérdésbank
-│   ├── scripts/          Python szkriptek a kérdésbank előállításához
+│   ├── scripts/          kérdésbank-pipeline (Python) + sync-anyagok.mjs (tananyag-nézegető)
 │   └── public/           változatlanul a buildbe másolt fájlok (.nojekyll)
 └── docs/                 a LEBUILDELT app (generált, kézzel nem szerkesztjük)
     ├── index.html
-    └── assets/           összecsomagolt JS és CSS
+    ├── assets/           összecsomagolt JS és CSS
+    ├── anyagok/          a nézegetőben megjelenő PDF-ek másolata
+    └── pdfjs/            a PDF-nézegető segédfájljai (betűkészletek, dekóderek)
 ```
 
 ## Miért van két `index.html`?
@@ -45,11 +47,28 @@ szerkesztjük kézzel, mert a következő build felülírja.
 
 Helyi fejlesztéshez: `cd webapp && npm install && npm run dev`.
 
+## Tananyag-nézegető
+
+A „Tananyagok” oldal az `anyagok/eloadasok/` PDF-jeit mutatja az appon belül (PDF.js, lapozás,
+nagyítás, keresés a szövegben).
+
+- Új vagy frissített PDF-et az `anyagok/eloadasok/` mappába kell tenni, máshová nem. Utána egy
+  `npm run build` elég: a `webapp/scripts/sync-anyagok.mjs` a `dev` és a `build` előtt magától
+  lefut, átmásolja a PDF-eket ASCII fájlnévvel, és frissíti a fájllistát (`src/data/anyagok.json`).
+- A listába az `Ea<szám>.*.pdf` előadások és az összefoglaló kerülnek. Az előadások címe a
+  szkript `LECTURE_TITLES` táblájából jön. A `vimiab03-2026_osszes_eloadas.pdf` kimarad, mert
+  ugyanazokat a diákat tartalmazza, mint a külön fájlok.
+- Az `Ea10.virtualizáció.2026.pdf` az összevont PDF utolsó 31 oldala, mert ez az előadás külön
+  fájlként nem volt meg.
+- A `docs/anyagok/` alatti PDF-ek tartalma azonos az `anyagok/eloadasok/` alattiakkal, ezért a git
+  egyszer tárolja őket. A repó mérete emiatt nem nő.
+
 ## Mi hol van a kódban
 
 - `webapp/src/engine/`: a számítási feladatok megoldói, UI nélkül
   (`scheduling.js` ütemezés, `paging.js` lapcsere, `deadlock.js` holtpont).
-- `webapp/src/components/`: a nézetek (kezdőlap, igaz-hamis teszt, ütemezés, lapcsere, holtpont).
+- `webapp/src/components/`: a nézetek (kezdőlap, igaz-hamis teszt, ütemezés, lapcsere, holtpont,
+  tananyagok). A `Materials.jsx` a PDF-nézegető; csak megnyitáskor töltődik le.
 - `webapp/src/data/questions.json`: az igaz-hamis kérdésbank.
 - `webapp/src/theme.js`: sötét/világos téma (a sötét az alapértelmezett).
 - `webapp/vite.config.js`: itt van beállítva, hogy a build a `../docs` mappába kerüljön, és hogy
