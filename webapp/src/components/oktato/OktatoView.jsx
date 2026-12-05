@@ -120,7 +120,7 @@ export default function OktatoView({ goTo, params }) {
         </p>
         {sub.exampleText && origin === 'example' && <p className="small okt-example-text">{sub.exampleText}</p>}
         <label className="okt-data-label">
-          Adatok (soronként egy taszk):
+          {sub.dataLabel ?? 'Adatok (soronként egy taszk):'}
           <textarea
             className="okt-textarea"
             value={text}
@@ -157,6 +157,7 @@ export default function OktatoView({ goTo, params }) {
             Véletlen példa
           </button>
         </div>
+        {data.note && <p className="small okt-note">{data.note}</p>}
         {error && <p className="okt-error">{error}</p>}
       </div>
 

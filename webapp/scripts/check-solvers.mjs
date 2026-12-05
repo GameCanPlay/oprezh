@@ -15,10 +15,11 @@ import {
   DEFAULT_MULTILEVEL,
   DEFAULT_MFQ,
 } from '../src/engine/scheduling.js';
-import { fifo, lru, opt } from '../src/engine/paging.js';
+import { fifo, lru, opt, PAGERS, actionCodes } from '../src/engine/paging.js';
 import { simulateDeadlock, parseTaskLine } from '../src/engine/deadlock.js';
 import { answerFor, checkMoodle, solveSample, formatValue } from '../src/engine/answers.js';
 import { explainScheduling } from '../src/engine/explain/scheduling.js';
+import { explainPaging } from '../src/engine/explain/paging.js';
 
 let failures = 0;
 const ok = (msg) => console.log(`  OK     ${msg}`);
@@ -235,6 +236,86 @@ console.log('\nMagyarázó nyomkövetés (ütemezés):');
   }
   if (problems.length) fail(`trace minták: ${problems.join('; ')}`);
   else ok(`trace minták: ${samples.scheduling.length} ütemezési minta rendben`);
+}
+
+// Lapcsere: trace-szel és anélkül azonos kimenet, a nyomkövetésből visszaépített keretállapot
+// = steps[i].frames, és a magyarázat. Hiba esetén a hiba szövege, különben null.
+function checkPagingTrace(key, refs, frames, options) {
+  const fn = PAGERS[key].fn;
+  const plain = fn(refs, frames, options);
+  const traced = fn(refs, frames, { ...options, trace: true });
+  const { trace, ...rest } = traced;
+  if (!trace) return 'a trace mező hiányzik';
+  if ('trace' in plain) return 'a trace mező trace nélkül is megjelent';
+  if (JSON.stringify(plain) !== JSON.stringify(rest)) return 'a nyomkövetés megváltoztatta a kimenetet';
+  if (trace.length !== refs.length) return 'a nyomkövetés hossza nem a hivatkozások száma';
+  const mem = new Array(frames).fill(null);
+  for (let i = 0; i < trace.length; i++) {
+    const ev = trace[i];
+    if (ev.ref !== refs[i]) return `${i + 1}. hivatkozás: a trace lapja eltér`;
+    if (ev.hit) {
+      if (mem[ev.frame] !== ev.ref) return `${i + 1}. hivatkozás: a találat kerete nem a lapot tartalmazza`;
+    } else if (!ev.blocked) {
+      if (ev.free ? mem[ev.frame] !== null : mem[ev.frame] !== ev.victim) return `${i + 1}. hivatkozás: az áldozat nem egyezik`;
+      mem[ev.frame] = ev.ref;
+    }
+    if (JSON.stringify(mem) !== JSON.stringify(plain.steps[i].frames)) {
+      return `${i + 1}. hivatkozás: a nyomkövetésből visszaépített keretek eltérnek`;
+    }
+  }
+  let explained;
+  try {
+    explained = explainPaging(refs, frames, traced);
+  } catch (e) {
+    return `explainPaging hibát dobott: ${e.message}`;
+  }
+  if (explained.steps.length !== refs.length) return 'a magyarázat lépésszáma nem a hivatkozások száma';
+  if (explained.steps.some((s) => !s.lines.length)) return 'van magyarázat nélküli lépés';
+  if (JSON.stringify(explained.final.codes) !== JSON.stringify(actionCodes(plain.steps))) {
+    return 'a magyarázat kódsora nem egyezik az actionCodes kimenetével';
+  }
+  return null;
+}
+
+console.log('\nMagyarázó nyomkövetés (lapcsere):');
+{
+  const rnd = mulberry32(20240502);
+  const randomCases = [
+    { refs, frames: 3 },
+    ...Array.from({ length: 200 }, () => ({
+      refs: Array.from({ length: randInt(rnd, 8, 16) }, () => randInt(rnd, 0, randInt(rnd, 3, 7))),
+      frames: randInt(rnd, 1, 5),
+    })),
+  ];
+  for (const key of Object.keys(PAGERS)) {
+    const problems = [];
+    let cases = 0;
+    for (const c of randomCases) {
+      for (let lockSteps = 0; lockSteps <= 5; lockSteps++) {
+        for (const loadSetsRefBit of [true, false]) {
+          cases += 1;
+          const options = { lockSteps, loadSetsRefBit };
+          const err = checkPagingTrace(key, c.refs, c.frames, options);
+          if (err && problems.length < 3) problems.push(`${err} (${JSON.stringify({ ...c, options })})`);
+        }
+      }
+    }
+    if (problems.length) fail(`trace ${key}: ${problems.join('; ')}`);
+    else ok(`trace ${key}: ${cases} eset rendben`);
+  }
+
+  const problems = [];
+  let cases = 0;
+  for (const sample of samples.paging) {
+    for (const q of [null, ...sample.questions.filter((x) => x.options)]) {
+      cases += 1;
+      const options = { ...(sample.options || {}), ...(q?.options || {}) };
+      const err = checkPagingTrace(sample.algorithm, sample.refs.map(Number), Number(sample.frames), options);
+      if (err) problems.push(`${sample.id}${q ? ` ${q.id}` : ''}: ${err}`);
+    }
+  }
+  if (problems.length) fail(`trace lapcsere-minták: ${problems.join('; ')}`);
+  else ok(`trace lapcsere-minták: ${samples.paging.length} minta, ${cases} beállítás rendben`);
 }
 
 console.log(failures ? `\n${failures} hiba.` : '\nMinden ellenőrzés rendben.');
