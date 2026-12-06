@@ -59,6 +59,12 @@ def check_item(q, strict):
     if 'zhCount' in q or 'exams' in q:
         if not isinstance(q.get('exams'), list) or q.get('zhCount') != len(q['exams']) or isinstance(q.get('zhCount'), bool):
             errs.append('zhCount != len(exams)')
+    if 'variantGroup' in q and not (isinstance(q['variantGroup'], str) and ID_RE.match(q['variantGroup'])):
+        errs.append('hibás variantGroup: %r' % (q['variantGroup'],))
+    if 'fsIds' in q:
+        f = q['fsIds']
+        if not isinstance(f, list) or not f or not all(isinstance(x, str) and re.match(r'^fs-\d{3}$', x) for x in f):
+            errs.append('hibás fsIds: %r' % (f,))
     if 'uncertain' in q and q['uncertain'] is not True:
         errs.append('uncertain csak true lehet')
     if strict:
@@ -92,6 +98,24 @@ def main():
             problems.append('%s: duplikált id' % where)
         seen.add(qid)
         problems += ['%s: %s' % (where, e) for e in check_item(q, strict)]
+    # változatcsoportok: a csoportkulcs a csoport tagja és legkisebb id-je, legalább két tag;
+    # egy feladatsor-id legfeljebb egy tételhez tartozik
+    groups = {}
+    fs_owner = {}
+    for q in bank:
+        if not isinstance(q, dict):
+            continue
+        if isinstance(q.get('variantGroup'), str):
+            groups.setdefault(q['variantGroup'], []).append(q.get('id'))
+        for x in q.get('fsIds') or []:
+            if isinstance(x, str) and x in fs_owner:
+                problems.append('%s: az fsIds %s már a(z) %s tételé' % (q.get('id'), x, fs_owner[x]))
+            fs_owner.setdefault(x, q.get('id'))
+    for key, members in sorted(groups.items()):
+        if len(members) < 2:
+            problems.append('%s: egyelemű változatcsoport' % key)
+        if key not in members or key != min(m for m in members if isinstance(m, str)):
+            problems.append('%s: a változatcsoport kulcsa nem a legkisebb tag (%s)' % (key, ', '.join(members)))
     missing = [i for i in BASE_IDS if i not in seen]
     if missing:
         problems.append('hiányzó alap id-k: %s' % ', '.join(missing))

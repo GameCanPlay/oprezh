@@ -8,6 +8,8 @@ Bemenetek (scripts/sources/):
                            igaz-hamis tételek kerülnek a bankba (Moodle-forrásként)
   merge_overrides.json     {"same": [[a, b], ...], "different": [[a, b], ...]} kézi döntések
   item_meta.json           {"existing": {"ih-NNN": {...}}, "new": {"<állítás>": {...}}}
+  variant_groups.json      {"groups": [["ih-NNN", ...], ...]}: külön tételként megtartott, de ugyanazt
+                           kérdező változatok; a tesztek egy csoportból legfeljebb egyet adnak fel
 
 Összevonási szabály (röviden):
   1. kulcs: NFC, ligatúra-javítás, kisbetű, idézőjelek el, gondolatjelek -> '-', egyéb írásjel el,
@@ -22,6 +24,9 @@ Bemenetek (scripts/sources/):
   A 0.80 alatti párokat a szkript nem jelzi; azokat csak a merge_overrides.json 'same' listája vonja össze.
   7. új id-k ih-282-től, első előfordulás sorrendjében; a feldolgozási sorrend: Moodle, PDF-ek,
      végül a feladatsorok (így a korábbi új tételek id-je nem tolódik el)
+  8. a variant_groups.json csoportjainak tételei 'variantGroup' mezőt kapnak (a csoport legkisebb
+     id-je); a feladatsor_questions.json-ból összevont tételek 'fsIds' mezője a feladatsor-id-ket
+     sorolja fel (a ZH-szimuláció ezzel azonosítja a 2. rész igaz-hamis kérdéseit a bankban)
 
 Használat: python3 scripts/build_bank.py [--strict] [--stats STATS.json]
 """
@@ -104,7 +109,7 @@ def feladatsor_occurrences(data):
             continue
         occ.append({'statement': q['text'], 'answer': q['answer'], 'uncertain': q['uncertain'],
                     'file': q['file'], 'q': q['q'], 'exam': q['exam'], 'kind': q['kind'], 'year': q['year'],
-                    'label': q['label'], 'explanation': None, 'note': q.get('note')})
+                    'label': q['label'], 'explanation': None, 'note': q.get('note'), 'fsId': q['id']})
     return occ
 
 
@@ -137,6 +142,7 @@ def main():
     feladatsor = feladatsor_occurrences(load('feladatsor_questions.json', {}))
     overrides = load('merge_overrides.json', {'same': [], 'different': []})
     meta = load('item_meta.json', {'existing': {}, 'new': {}})
+    variant_groups = load('variant_groups.json', {'groups': []}).get('groups', [])
     same = pair_set(overrides.get('same', []))
     different = pair_set(overrides.get('different', []))
     meta_new = {norm(k): v for k, v in meta.get('new', {}).items()}
@@ -291,12 +297,34 @@ def main():
             'exams': exams,
             'zhCount': len(exams),
         }
+        fs_ids = [o['fsId'] for o in c.occ if o.get('fsId')]
+        if fs_ids:
+            item['fsIds'] = fs_ids
         if uncertain:
             item['uncertain'] = True
             uncertain_items.append({'id': c.id, 'statement': statement,
                                     'reason': 'nincs olvasható válasz' if not known else 'item_meta: bizonytalan'})
         items.append(item)
 
+    # 8. szabály: változatcsoportok
+    by_id = {it['id']: it for it in items}
+    group_errors, grouped = [], set()
+    for g in variant_groups:
+        if len(g) < 2:
+            group_errors.append('egyelemű csoport: %s' % g)
+            continue
+        unknown = [i for i in g if i not in by_id]
+        if unknown:
+            group_errors.append('ismeretlen id a csoportban %s: %s' % (g, ', '.join(unknown)))
+            continue
+        twice = [i for i in g if i in grouped]
+        if twice:
+            group_errors.append('több csoportban is szerepel: %s' % ', '.join(twice))
+            continue
+        grouped.update(g)
+        key = min(g)
+        for i in g:
+            by_id[i]['variantGroup'] = key
     with open(OUT, 'w', encoding='utf-8') as f:
         json.dump(items, f, ensure_ascii=False, indent=2)
         f.write('\n')
@@ -326,6 +354,8 @@ def main():
         'undecided_pairs': undecided,
         'missing_meta': missing_meta,
         'base_answers_changed': base_changed,
+        'variant_groups': len(variant_groups),
+        'variant_group_errors': group_errors,
     }
     if stats_path:
         with open(stats_path, 'w', encoding='utf-8') as f:
@@ -335,7 +365,10 @@ def main():
           (len(items), n_base, n_new, len(occurrences), merged))
     print('ütközés: %d, bizonytalan: %d, eldöntetlen jelölt pár: %d, hiányzó meta: %d, módosult alap-válasz: %d' %
           (len(conflicts), len(uncertain_items), len(undecided), len(missing_meta), len(base_changed)))
-    if strict and (undecided or missing_meta):
+    print('változatcsoport: %d (%d tétel), hibás csoport: %d' % (len(variant_groups), len(grouped), len(group_errors)))
+    for e in group_errors:
+        print('  ' + e)
+    if strict and (undecided or missing_meta or group_errors):
         sys.exit(1)
 
 

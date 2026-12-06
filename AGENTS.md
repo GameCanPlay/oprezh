@@ -66,7 +66,7 @@ python3 scripts/validate_feladatsor.py --strict src/data/feladatsor.json
   egy merge vagy rebase során ütközik, ne kézzel oldd fel: vedd bármelyik oldalt, majd buildelj újra.
 - **A `questions.json`-t ne szerkeszd közvetlenül.** Kérdést a `scripts/sources/` fájljaiban vegyél
   fel vagy javíts (`moodle_occurrences.json`, `feladatsor_questions.json`, `item_meta.json`,
-  `merge_overrides.json`), aztán
+  `merge_overrides.json`, a változatcsoportokat a `variant_groups.json`-ban), aztán
   futtasd a `build_bank.py --strict`-et és a `validate_bank.py --strict`-et. A meglévő id-k
   (`ih-001`…) nem változhatnak. Ha források ellentmondanak, a Moodle-képernyőkép válasza az irányadó.
 - **A `feladatsor.json`-t se szerkeszd kézzel.** A feladatsor-kérdéseket a

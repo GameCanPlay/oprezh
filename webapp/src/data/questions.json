@@ -390,7 +390,10 @@
     "exams": [
       "2023 ZH"
     ],
-    "zhCount": 1
+    "zhCount": 1,
+    "fsIds": [
+      "fs-031"
+    ]
   },
   {
     "id": "ih-014",
@@ -477,7 +480,10 @@
       "2023 ZH",
       "2025 beugró (12.18.)"
     ],
-    "zhCount": 2
+    "zhCount": 2,
+    "fsIds": [
+      "fs-047"
+    ]
   },
   {
     "id": "ih-016",
@@ -872,7 +878,10 @@
       "2020 ZH",
       "2023 ZH"
     ],
-    "zhCount": 2
+    "zhCount": 2,
+    "fsIds": [
+      "fs-039"
+    ]
   },
   {
     "id": "ih-027",
@@ -923,7 +932,10 @@
     "exams": [
       "2022 ZH"
     ],
-    "zhCount": 1
+    "zhCount": 1,
+    "fsIds": [
+      "fs-011"
+    ]
   },
   {
     "id": "ih-028",
@@ -1418,7 +1430,10 @@
       "2023 ZH",
       "2025 beugró (12.18.)"
     ],
-    "zhCount": 2
+    "zhCount": 2,
+    "fsIds": [
+      "fs-035"
+    ]
   },
   {
     "id": "ih-041",
@@ -1453,7 +1468,8 @@
       }
     ],
     "exams": [],
-    "zhCount": 0
+    "zhCount": 0,
+    "variantGroup": "ih-041"
   },
   {
     "id": "ih-042",
@@ -1497,7 +1513,10 @@
     "exams": [
       "2023 ZH"
     ],
-    "zhCount": 1
+    "zhCount": 1,
+    "fsIds": [
+      "fs-056"
+    ]
   },
   {
     "id": "ih-043",
@@ -1584,7 +1603,10 @@
       "2023 ZH",
       "2024 ZH"
     ],
-    "zhCount": 2
+    "zhCount": 2,
+    "fsIds": [
+      "fs-041"
+    ]
   },
   {
     "id": "ih-045",
@@ -1687,7 +1709,8 @@
       }
     ],
     "exams": [],
-    "zhCount": 0
+    "zhCount": 0,
+    "variantGroup": "ih-046"
   },
   {
     "id": "ih-047",
@@ -2111,7 +2134,8 @@
       }
     ],
     "exams": [],
-    "zhCount": 0
+    "zhCount": 0,
+    "variantGroup": "ih-058"
   },
   {
     "id": "ih-059",
@@ -2199,7 +2223,10 @@
     "exams": [
       "2022 ZH"
     ],
-    "zhCount": 1
+    "zhCount": 1,
+    "fsIds": [
+      "fs-018"
+    ]
   },
   {
     "id": "ih-061",
@@ -2280,7 +2307,11 @@
       "2023 ZH",
       "2023 PZH"
     ],
-    "zhCount": 3
+    "zhCount": 3,
+    "fsIds": [
+      "fs-017",
+      "fs-030"
+    ]
   },
   {
     "id": "ih-063",
@@ -2426,7 +2457,10 @@
       "2023 ZH",
       "2024 ZH"
     ],
-    "zhCount": 3
+    "zhCount": 3,
+    "fsIds": [
+      "fs-048"
+    ]
   },
   {
     "id": "ih-066",
@@ -2550,7 +2584,8 @@
       }
     ],
     "exams": [],
-    "zhCount": 0
+    "zhCount": 0,
+    "variantGroup": "ih-069"
   },
   {
     "id": "ih-070",
@@ -2645,7 +2680,8 @@
       }
     ],
     "exams": [],
-    "zhCount": 0
+    "zhCount": 0,
+    "variantGroup": "ih-072"
   },
   {
     "id": "ih-073",
@@ -3135,7 +3171,10 @@
     "exams": [
       "2025 ZH"
     ],
-    "zhCount": 1
+    "zhCount": 1,
+    "fsIds": [
+      "fs-116"
+    ]
   },
   {
     "id": "ih-086",
@@ -3186,7 +3225,8 @@
       }
     ],
     "exams": [],
-    "zhCount": 0
+    "zhCount": 0,
+    "variantGroup": "ih-087"
   },
   {
     "id": "ih-088",
@@ -3265,7 +3305,8 @@
     "exams": [
       "2022 ZH"
     ],
-    "zhCount": 1
+    "zhCount": 1,
+    "variantGroup": "ih-089"
   },
   {
     "id": "ih-090",
@@ -3478,7 +3519,10 @@
     "exams": [
       "2024 PZH"
     ],
-    "zhCount": 1
+    "zhCount": 1,
+    "fsIds": [
+      "fs-103"
+    ]
   },
   {
     "id": "ih-095",
@@ -3642,7 +3686,11 @@
       "2023 ZH",
       "2024 ZH"
     ],
-    "zhCount": 2
+    "zhCount": 2,
+    "fsIds": [
+      "fs-023",
+      "fs-091"
+    ]
   },
   {
     "id": "ih-099",
@@ -3721,7 +3769,10 @@
     "exams": [
       "2023 ZH"
     ],
-    "zhCount": 1
+    "zhCount": 1,
+    "fsIds": [
+      "fs-022"
+    ]
   },
   {
     "id": "ih-101",
@@ -4102,7 +4153,12 @@
       "2023 ZH",
       "2025 PZH"
     ],
-    "zhCount": 3
+    "zhCount": 3,
+    "fsIds": [
+      "fs-004",
+      "fs-055",
+      "fs-138"
+    ]
   },
   {
     "id": "ih-112",
@@ -4137,7 +4193,8 @@
       }
     ],
     "exams": [],
-    "zhCount": 0
+    "zhCount": 0,
+    "variantGroup": "ih-112"
   },
   {
     "id": "ih-113",
@@ -4272,7 +4329,8 @@
       }
     ],
     "exams": [],
-    "zhCount": 0
+    "zhCount": 0,
+    "variantGroup": "ih-116"
   },
   {
     "id": "ih-117",
@@ -4906,7 +4964,10 @@
       "2022 ZH",
       "2023 ZH"
     ],
-    "zhCount": 2
+    "zhCount": 2,
+    "fsIds": [
+      "fs-038"
+    ]
   },
   {
     "id": "ih-134",
@@ -4950,7 +5011,10 @@
     "exams": [
       "2023 ZH"
     ],
-    "zhCount": 1
+    "zhCount": 1,
+    "fsIds": [
+      "fs-037"
+    ]
   },
   {
     "id": "ih-135",
@@ -5071,7 +5135,10 @@
     "exams": [
       "2024 ZH"
     ],
-    "zhCount": 1
+    "zhCount": 1,
+    "fsIds": [
+      "fs-079"
+    ]
   },
   {
     "id": "ih-138",
@@ -5220,7 +5287,10 @@
     "exams": [
       "2023 ZH"
     ],
-    "zhCount": 1
+    "zhCount": 1,
+    "fsIds": [
+      "fs-042"
+    ]
   },
   {
     "id": "ih-142",
@@ -5411,7 +5481,10 @@
     "exams": [
       "2023 ZH"
     ],
-    "zhCount": 1
+    "zhCount": 1,
+    "fsIds": [
+      "fs-043"
+    ]
   },
   {
     "id": "ih-147",
@@ -5455,7 +5528,8 @@
     "exams": [
       "2024 ZH"
     ],
-    "zhCount": 1
+    "zhCount": 1,
+    "variantGroup": "ih-147"
   },
   {
     "id": "ih-148",
@@ -5499,7 +5573,8 @@
     "exams": [
       "2022 ZH"
     ],
-    "zhCount": 1
+    "zhCount": 1,
+    "variantGroup": "ih-148"
   },
   {
     "id": "ih-149",
@@ -5534,7 +5609,8 @@
       }
     ],
     "exams": [],
-    "zhCount": 0
+    "zhCount": 0,
+    "variantGroup": "ih-149"
   },
   {
     "id": "ih-150",
@@ -5578,7 +5654,10 @@
     "exams": [
       "2023 ZH"
     ],
-    "zhCount": 1
+    "zhCount": 1,
+    "fsIds": [
+      "fs-044"
+    ]
   },
   {
     "id": "ih-151",
@@ -5648,7 +5727,8 @@
       }
     ],
     "exams": [],
-    "zhCount": 0
+    "zhCount": 0,
+    "variantGroup": "ih-152"
   },
   {
     "id": "ih-153",
@@ -5813,7 +5893,10 @@
     "exams": [
       "2023 ZH"
     ],
-    "zhCount": 1
+    "zhCount": 1,
+    "fsIds": [
+      "fs-050"
+    ]
   },
   {
     "id": "ih-157",
@@ -5834,7 +5917,8 @@
       }
     ],
     "exams": [],
-    "zhCount": 0
+    "zhCount": 0,
+    "variantGroup": "ih-112"
   },
   {
     "id": "ih-158",
@@ -5948,7 +6032,8 @@
     "exams": [
       "2020 ZH"
     ],
-    "zhCount": 1
+    "zhCount": 1,
+    "variantGroup": "ih-160"
   },
   {
     "id": "ih-161",
@@ -5983,7 +6068,8 @@
       }
     ],
     "exams": [],
-    "zhCount": 0
+    "zhCount": 0,
+    "variantGroup": "ih-161"
   },
   {
     "id": "ih-162",
@@ -6050,7 +6136,10 @@
       "2023 ZH",
       "2025 PZH"
     ],
-    "zhCount": 3
+    "zhCount": 3,
+    "fsIds": [
+      "fs-040"
+    ]
   },
   {
     "id": "ih-163",
@@ -6282,7 +6371,8 @@
       }
     ],
     "exams": [],
-    "zhCount": 0
+    "zhCount": 0,
+    "variantGroup": "ih-168"
   },
   {
     "id": "ih-169",
@@ -6854,7 +6944,10 @@
     "exams": [
       "2023 ZH"
     ],
-    "zhCount": 1
+    "zhCount": 1,
+    "fsIds": [
+      "fs-051"
+    ]
   },
   {
     "id": "ih-187",
@@ -6884,7 +6977,10 @@
     "exams": [
       "2025 PZH"
     ],
-    "zhCount": 1
+    "zhCount": 1,
+    "fsIds": [
+      "fs-132"
+    ]
   },
   {
     "id": "ih-188",
@@ -6919,7 +7015,8 @@
       }
     ],
     "exams": [],
-    "zhCount": 0
+    "zhCount": 0,
+    "variantGroup": "ih-152"
   },
   {
     "id": "ih-189",
@@ -6954,7 +7051,8 @@
       }
     ],
     "exams": [],
-    "zhCount": 0
+    "zhCount": 0,
+    "variantGroup": "ih-069"
   },
   {
     "id": "ih-190",
@@ -7138,7 +7236,8 @@
       }
     ],
     "exams": [],
-    "zhCount": 0
+    "zhCount": 0,
+    "variantGroup": "ih-149"
   },
   {
     "id": "ih-195",
@@ -7173,7 +7272,8 @@
       }
     ],
     "exams": [],
-    "zhCount": 0
+    "zhCount": 0,
+    "variantGroup": "ih-147"
   },
   {
     "id": "ih-196",
@@ -7208,7 +7308,8 @@
       }
     ],
     "exams": [],
-    "zhCount": 0
+    "zhCount": 0,
+    "variantGroup": "ih-148"
   },
   {
     "id": "ih-197",
@@ -7360,7 +7461,8 @@
       "2020 ZH",
       "2024 PZH"
     ],
-    "zhCount": 2
+    "zhCount": 2,
+    "variantGroup": "ih-041"
   },
   {
     "id": "ih-201",
@@ -7677,7 +7779,8 @@
       }
     ],
     "exams": [],
-    "zhCount": 0
+    "zhCount": 0,
+    "variantGroup": "ih-072"
   },
   {
     "id": "ih-210",
@@ -8078,7 +8181,8 @@
       }
     ],
     "exams": [],
-    "zhCount": 0
+    "zhCount": 0,
+    "variantGroup": "ih-220"
   },
   {
     "id": "ih-221",
@@ -8227,7 +8331,11 @@
       "2022 ZH",
       "2023 ZH"
     ],
-    "zhCount": 2
+    "zhCount": 2,
+    "fsIds": [
+      "fs-021",
+      "fs-058"
+    ]
   },
   {
     "id": "ih-224",
@@ -8278,7 +8386,10 @@
     "exams": [
       "2023 ZH"
     ],
-    "zhCount": 1
+    "zhCount": 1,
+    "fsIds": [
+      "fs-049"
+    ]
   },
   {
     "id": "ih-225",
@@ -8400,7 +8511,10 @@
       "2023 ZH",
       "2025 ZH"
     ],
-    "zhCount": 2
+    "zhCount": 2,
+    "fsIds": [
+      "fs-125"
+    ]
   },
   {
     "id": "ih-228",
@@ -8748,7 +8862,8 @@
     "exams": [
       "2024 ZH"
     ],
-    "zhCount": 1
+    "zhCount": 1,
+    "variantGroup": "ih-236"
   },
   {
     "id": "ih-237",
@@ -8903,7 +9018,8 @@
     "exams": [
       "2022 ZH"
     ],
-    "zhCount": 1
+    "zhCount": 1,
+    "variantGroup": "ih-161"
   },
   {
     "id": "ih-241",
@@ -9061,7 +9177,8 @@
       }
     ],
     "exams": [],
-    "zhCount": 0
+    "zhCount": 0,
+    "variantGroup": "ih-236"
   },
   {
     "id": "ih-245",
@@ -9105,7 +9222,8 @@
     "exams": [
       "2022 ZH"
     ],
-    "zhCount": 1
+    "zhCount": 1,
+    "variantGroup": "ih-245"
   },
   {
     "id": "ih-246",
@@ -9157,7 +9275,11 @@
       "2023 ZH",
       "2025 ZH"
     ],
-    "zhCount": 2
+    "zhCount": 2,
+    "fsIds": [
+      "fs-036"
+    ],
+    "variantGroup": "ih-245"
   },
   {
     "id": "ih-247",
@@ -9502,7 +9624,8 @@
     "exams": [
       "2020 ZH"
     ],
-    "zhCount": 1
+    "zhCount": 1,
+    "variantGroup": "ih-254"
   },
   {
     "id": "ih-255",
@@ -9537,7 +9660,8 @@
       }
     ],
     "exams": [],
-    "zhCount": 0
+    "zhCount": 0,
+    "variantGroup": "ih-254"
   },
   {
     "id": "ih-256",
@@ -9581,7 +9705,10 @@
     "exams": [
       "2023 ZH"
     ],
-    "zhCount": 1
+    "zhCount": 1,
+    "fsIds": [
+      "fs-045"
+    ]
   },
   {
     "id": "ih-257",
@@ -9625,7 +9752,10 @@
     "exams": [
       "2023 ZH"
     ],
-    "zhCount": 1
+    "zhCount": 1,
+    "fsIds": [
+      "fs-034"
+    ]
   },
   {
     "id": "ih-258",
@@ -9862,7 +9992,8 @@
       }
     ],
     "exams": [],
-    "zhCount": 0
+    "zhCount": 0,
+    "variantGroup": "ih-160"
   },
   {
     "id": "ih-265",
@@ -9957,7 +10088,11 @@
       "2023 PZH",
       "2024 PZH"
     ],
-    "zhCount": 3
+    "zhCount": 3,
+    "fsIds": [
+      "fs-016",
+      "fs-104"
+    ]
   },
   {
     "id": "ih-267",
@@ -10088,7 +10223,11 @@
       "2024 ZH",
       "2025 ZH"
     ],
-    "zhCount": 2
+    "zhCount": 2,
+    "fsIds": [
+      "fs-088",
+      "fs-120"
+    ]
   },
   {
     "id": "ih-270",
@@ -10158,7 +10297,8 @@
       }
     ],
     "exams": [],
-    "zhCount": 0
+    "zhCount": 0,
+    "variantGroup": "ih-046"
   },
   {
     "id": "ih-272",
@@ -10451,7 +10591,10 @@
     "exams": [
       "2023 ZH"
     ],
-    "zhCount": 1
+    "zhCount": 1,
+    "fsIds": [
+      "fs-028"
+    ]
   },
   {
     "id": "ih-280",
@@ -10547,7 +10690,8 @@
       "2020 ZH",
       "2025 PZH"
     ],
-    "zhCount": 2
+    "zhCount": 2,
+    "variantGroup": "ih-116"
   },
   {
     "id": "ih-283",
@@ -10570,7 +10714,8 @@
     "exams": [
       "2022 ZH"
     ],
-    "zhCount": 1
+    "zhCount": 1,
+    "variantGroup": "ih-087"
   },
   {
     "id": "ih-284",
@@ -10640,7 +10785,10 @@
       "2023 PZH",
       "2024 ZH"
     ],
-    "zhCount": 2
+    "zhCount": 2,
+    "fsIds": [
+      "fs-095"
+    ]
   },
   {
     "id": "ih-286",
@@ -10694,7 +10842,8 @@
       "2024 ZH",
       "2025 ZH"
     ],
-    "zhCount": 2
+    "zhCount": 2,
+    "variantGroup": "ih-168"
   },
   {
     "id": "ih-288",
@@ -11038,7 +11187,10 @@
       "2024 PZH",
       "2025 beugró (12.18.)"
     ],
-    "zhCount": 3
+    "zhCount": 3,
+    "fsIds": [
+      "fs-046"
+    ]
   },
   {
     "id": "ih-301",
@@ -11452,7 +11604,12 @@
       "2024 ZH",
       "2024 PZH"
     ],
-    "zhCount": 2
+    "zhCount": 2,
+    "fsIds": [
+      "fs-085",
+      "fs-097",
+      "fs-111"
+    ]
   },
   {
     "id": "ih-319",
@@ -11629,7 +11786,10 @@
     "exams": [
       "2023 ZH"
     ],
-    "zhCount": 1
+    "zhCount": 1,
+    "fsIds": [
+      "fs-057"
+    ]
   },
   {
     "id": "ih-327",
@@ -11659,7 +11819,11 @@
     "exams": [
       "2024 ZH"
     ],
-    "zhCount": 1
+    "zhCount": 1,
+    "fsIds": [
+      "fs-073"
+    ],
+    "variantGroup": "ih-254"
   },
   {
     "id": "ih-328",
@@ -11697,7 +11861,11 @@
       "2024 ZH",
       "2024 PZH"
     ],
-    "zhCount": 2
+    "zhCount": 2,
+    "fsIds": [
+      "fs-075",
+      "fs-112"
+    ]
   },
   {
     "id": "ih-329",
@@ -11725,7 +11893,8 @@
       }
     ],
     "exams": [],
-    "zhCount": 0
+    "zhCount": 0,
+    "variantGroup": "ih-087"
   },
   {
     "id": "ih-330",
@@ -11753,7 +11922,8 @@
       }
     ],
     "exams": [],
-    "zhCount": 0
+    "zhCount": 0,
+    "variantGroup": "ih-160"
   },
   {
     "id": "ih-331",
@@ -11781,7 +11951,8 @@
       }
     ],
     "exams": [],
-    "zhCount": 0
+    "zhCount": 0,
+    "variantGroup": "ih-160"
   },
   {
     "id": "ih-332",
@@ -11838,7 +12009,8 @@
       }
     ],
     "exams": [],
-    "zhCount": 0
+    "zhCount": 0,
+    "variantGroup": "ih-220"
   },
   {
     "id": "ih-334",
@@ -11866,7 +12038,8 @@
       }
     ],
     "exams": [],
-    "zhCount": 0
+    "zhCount": 0,
+    "variantGroup": "ih-089"
   },
   {
     "id": "ih-335",
@@ -11894,7 +12067,8 @@
       }
     ],
     "exams": [],
-    "zhCount": 0
+    "zhCount": 0,
+    "variantGroup": "ih-058"
   },
   {
     "id": "ih-336",
@@ -11917,6 +12091,9 @@
     "exams": [
       "2025 ZH"
     ],
-    "zhCount": 1
+    "zhCount": 1,
+    "fsIds": [
+      "fs-124"
+    ]
   }
 ]

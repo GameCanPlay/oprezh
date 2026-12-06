@@ -155,12 +155,22 @@ A `questions.json` generált fájl, kézzel nem szerkesztjük. A `webapp/scripts
 | `feladatsor_meta.json` | A feladatsor-gyakorló bankjához: témakör, elfogadott változatok, legördülő-választék kiegészítés, a FEHER-blokkok döntései; a `figures` objektumban a laptábla-ábrák strukturáltan, a tételeknél `figureId` hivatkozik rájuk | Kézzel |
 | `merge_overrides.json` | Kézi döntés a hasonló szövegű állításpárokról (azonos / különböző kérdés) | Kézzel |
 | `item_meta.json` | Témakör és indoklás az új tételekhez, indoklás az alap üres vagy „^” helyőrzős tételeihez | Kézzel |
+| `variant_groups.json` | Változatcsoportok: külön tételként megtartott, de ugyanazt kérdező állítások id-listái (pl. `ih-087`, `ih-283`, `ih-329`) | Kézzel |
 
 Az azonos szövegű (normalizálás után egyező) állítások automatikusan egy tételbe kerülnek, a 0,80
 feletti hasonlóságú párokról a `merge_overrides.json` dönt. A 0,80 alatti párokat a szkript nem
 jelzi; ha ezek közül kettő mégis azonos kérdés, a `merge_overrides.json` „same” listájába kell
 felvenni őket. Ha a források ellentmondanak, a
 Moodle-képernyőkép válasza az irányadó.
+
+Ha két tétel ugyanazt kérdezi, de külön tétel marad (mert alap-tételek, vagy a `merge_overrides.json`
+„different” listáján vannak), a `variant_groups.json` egy csoportba teszi őket. A csoport tagjai a
+`questions.json`-ban `variantGroup` mezőt kapnak (a csoport legkisebb id-je), és az igaz-hamis teszt
+meg a ZH-szimuláció egy tesztben legfeljebb egyet ad fel közülük. Csak az azonos választ adó, csak a
+megfogalmazásban eltérő állítások kerüljenek egy csoportba; az egy kulcsszóban eltérők (pl. Linux /
+Windows, SJF / SRTF) külön kérdések. A `feladatsor_questions.json`-ból összevont tételek `fsIds`
+mezője a feladatsor-id-ket sorolja fel; ezzel azonosítja a ZH-szimuláció a 2. rész igaz-hamis
+kérdéseit a bankban.
 
 Újragenerálás:
 

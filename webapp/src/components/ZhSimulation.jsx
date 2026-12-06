@@ -57,7 +57,7 @@ export default function ZhSimulation() {
     const exam = buildExam(DATA, { seed, generated });
     const base = { seed, mode, exam, responses: {}, p1: null, part1: null, answers1: {} };
     if (mode === 'full') {
-      const part1 = pickPart1(tfBank, seed, exam.items.filter((it) => it.kind === 'tf').map((it) => it.tf.statement));
+      const part1 = pickPart1(tfBank, seed, exam.items.filter((it) => it.kind === 'tf').map((it) => it.tf.group));
       setS({ ...base, phase: 'part1', part1, deadline: Date.now() + PART1_SECONDS * 1000 });
     } else {
       setS({ ...base, phase: 'part2', deadline: Date.now() + PART2_SECONDS * 1000 });

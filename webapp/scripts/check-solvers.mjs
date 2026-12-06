@@ -37,7 +37,8 @@ import {
   GEN_TEMPLATES,
   DEADLOCK_TEXT_ANCHOR,
 } from '../src/engine/zhgen.js';
-import { buildTemplates, buildTfPool, buildExam, gradeItem, calcExpected } from '../src/engine/zh2.js';
+import { buildTemplates, buildTfPool, buildExam, gradeItem, calcExpected, pickPart1, PART1_SIZE } from '../src/engine/zh2.js';
+import { pickDistinct, distinctCount, variantKey } from '../src/engine/truefalse.js';
 
 let failures = 0;
 const ok = (msg) => console.log(`  OK     ${msg}`);
@@ -388,6 +389,39 @@ console.log(`\nZH 2. rész összeállító (1…${SEEDS}. seed, generálás be �
   }
 }
 
+console.log('\nIgaz-hamis változatcsoportok (variantGroup):');
+{
+  const groups = new Map();
+  for (const q of tfBank) if (q.variantGroup) groups.set(q.variantGroup, [...(groups.get(q.variantGroup) ?? []), q]);
+  const mixed = [...groups].filter(([, qs]) => new Set(qs.map((q) => q.answer)).size > 1).map(([k]) => k);
+  const desc = `${groups.size} csoport, ${[...groups.values()].flat().length} tétel; ismétlés nélkül ${distinctCount(tfBank)} kérdés adható fel`;
+  if (mixed.length) fail(`${desc}; eltérő válasz egy csoportban: ${mixed.join(', ')}`);
+  else ok(`${desc}, egy csoporton belül azonos a válasz`);
+  const all = pickDistinct(tfBank, tfBank.length);
+  const allKeys = all.map(variantKey);
+  if (all.length !== distinctCount(tfBank) || new Set(allKeys).size !== allKeys.length) fail('pickDistinct: ismétlődő csoport vagy kimaradt kérdés');
+  else ok(`pickDistinct a teljes bankon: ${all.length} kérdés, mind különböző csoportból`);
+  const pool = buildTfPool(fsSources, tfBank);
+  const poolIds = pool.map((x) => x.id);
+  const poolGroups = pool.map((x) => x.group);
+  const offBank = pool.filter((x) => x.answerFrom !== 'bank').length;
+  if (new Set(poolIds).size !== poolIds.length) fail('a 2. rész igaz-hamis készletében ismétlődő id');
+  else ok(`a 2. rész igaz-hamis készlete: ${pool.length} tétel, ${new Set(poolGroups).size} csoport, ${offBank} nincs a bankban`);
+  const data = { samples, fsBank: bank, tfBank, fsSources };
+  const probs = [];
+  for (let seed = 1; seed <= SEEDS; seed++) {
+    const exam = buildExam(data, { seed, generated: true });
+    const tf2 = exam.items.filter((it) => it.kind === 'tf').map((it) => it.tf.group);
+    if (new Set(tf2).size !== tf2.length) probs.push(`seed ${seed}: a 2. részben két változat egy csoportból`);
+    const part1 = pickPart1(tfBank, seed, tf2);
+    const g1 = part1.map(variantKey);
+    if (part1.length !== PART1_SIZE) probs.push(`seed ${seed}: az 1. rész ${part1.length} kérdés`);
+    if (new Set(g1).size !== g1.length) probs.push(`seed ${seed}: az 1. részben két változat egy csoportból`);
+    if (g1.some((g) => tf2.includes(g))) probs.push(`seed ${seed}: az 1. és a 2. rész ugyanazt kérdezi`);
+  }
+  if (probs.length) fail(`ZH-szimuláció igaz-hamis: ${probs.length} hiba, pl. ${probs.slice(0, 5).join('; ')}`);
+  else ok(`ZH-szimuláció igaz-hamis (${SEEDS} seed): a 2. részben és az 1. részben nincs ismétlődő csoport, a két rész között sincs átfedés`);
+}
 // ---- Magyarázó nyomkövetés (opt-in `trace`) ----
 // Determinisztikus véletlen bemenetek (mulberry32, fix mag). A segédek (PRNG, generátorok,
 // szakaszkeret) a lapcsere- és holtpont-nyomkövetéshez is használhatók.

@@ -13,6 +13,7 @@ import { gradeQuestion, normalizeText } from './feladatsor.js';
 import { answerFor, compareAnswer, solveSample } from './answers.js';
 import { mulberry32 } from './laptabla.js';
 import { GENERATORS, SAMPLE_POINTS, LAPTABLA_POINTS, askedQuestions } from './zhgen.js';
+import { pickDistinct, variantKey } from './truefalse.js';
 
 export const PART1_SECONDS = 10 * 60;
 export const PART2_SECONDS = 30 * 60;
@@ -90,25 +91,30 @@ export function buildTemplates(fsSources, fsBank, samples) {
   return list.sort((a, b) => a.year - b.year || a.label.localeCompare(b.label, 'hu'));
 }
 
-// Az igaz-hamis helyek készlete: a korábbi feladatsorok igaz-hamis kérdései, szöveg szerint
-// csoportosítva. A válasz a questions.json azonos állításáé, ha nincs ilyen, az előfordulásé.
+// Az igaz-hamis helyek készlete: a korábbi feladatsorok igaz-hamis kérdései bank-tételenként
+// csoportosítva. A bank-tételt a feladatsor-id (`fsIds`), ennek hiányában a szöveg azonosítja;
+// bankban nem szereplő kérdés a saját szövegével alkot csoportot. A válasz a bank-tételé, ha nincs
+// ilyen, az előfordulásé. A `group` a változatcsoport kulcsa (lásd truefalse.js).
 export function buildTfPool(fsSources, tfBank) {
   const byText = new Map(tfBank.map((q) => [normalizeText(q.statement), q]));
+  const byFsId = new Map(tfBank.flatMap((q) => (q.fsIds ?? []).map((f) => [f, q])));
   const groups = new Map();
   for (const e of fsSources.questions) {
     if (e.part !== 'feladatsor' || e.type !== 'igaz-hamis') continue;
-    const k = normalizeText(e.text);
-    if (!groups.has(k)) groups.set(k, []);
-    groups.get(k).push(e);
+    const bankItem = byFsId.get(e.id) ?? byText.get(normalizeText(e.text)) ?? null;
+    const k = bankItem ? bankItem.id : `text:${normalizeText(e.text)}`;
+    if (!groups.has(k)) groups.set(k, { bankItem, occ: [] });
+    groups.get(k).occ.push(e);
   }
   const pool = [];
-  for (const [k, occ] of groups) {
+  for (const { bankItem, occ } of groups.values()) {
     const occAnswers = occ.map((o) => o.answer).filter((a) => a !== null && a !== undefined);
-    const bankItem = byText.get(k);
+    const id = bankItem ? bankItem.id : `fstf-${occ[0].id}`;
     const answer = bankItem ? bankItem.answer : occAnswers.length ? occAnswers[0] : null;
     if (answer === null) continue;
     pool.push({
-      id: bankItem ? bankItem.id : `fstf-${occ[0].id}`,
+      id,
+      group: bankItem ? variantKey(bankItem) : id,
       statement: bankItem ? bankItem.statement : occ[0].text,
       answer,
       explanation: bankItem?.explanation && bankItem.explanation !== '-' ? bankItem.explanation : '',
@@ -167,8 +173,8 @@ export function buildExam(data, { seed, generated }) {
   tpl.items.forEach((slot, i) => {
     const num = items.length + 1;
     if (slot.slot === 'tf') {
-      const t = pick(tfPool.filter((x) => !usedTf.has(x.id)));
-      usedTf.add(t.id);
+      const t = pick(tfPool.filter((x) => !usedTf.has(x.group)));
+      usedTf.add(t.group);
       items.push({ key: `tf-${t.id}`, num, kind: 'tf', origin: 'real', sources: t.sources, points: 1, tf: t });
       return;
     }
@@ -291,11 +297,11 @@ export function gradeTrueFalsePart(questions, answers) {
   return { raw, score: Math.max(0, raw), max: questions.length };
 }
 
-// 15 véletlen igaz-hamis a teljes bankból, a 2. rész igaz-hamis állításai nélkül.
-export function pickPart1(tfBank, seed, excludeStatements = []) {
+// 15 véletlen igaz-hamis a teljes bankból, egy változatcsoportból legfeljebb egy, és a 2. rész
+// igaz-hamis kérdéseinek csoportjai (`excludeGroups`, a készlet `group` mezője) nélkül.
+export function pickPart1(tfBank, seed, excludeGroups = []) {
   const { shuffle } = seededTools(seed ^ 0x5bd1e995);
-  const ex = new Set(excludeStatements.map(normalizeText));
-  return shuffle(tfBank.filter((q) => !ex.has(normalizeText(q.statement)))).slice(0, PART1_SIZE);
+  return pickDistinct(shuffle(tfBank), PART1_SIZE, excludeGroups);
 }
 
 // A 2. rész nyers pontja 45 pontos skálára (a nyers maximum 45 pontnak felel meg).
