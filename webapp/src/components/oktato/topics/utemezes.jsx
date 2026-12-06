@@ -12,36 +12,40 @@ const SAMPLES = samplesData.scheduling;
 const sampleOf = (id) => SAMPLES.find((s) => s.id === id);
 
 // ---- Bemenet: szöveg <-> taszkok ----
+// Az adatmező és a kiírás a ZH-jelölést követi, azonosítóval: `T1 [0,3]`, prioritással
+// `T1 [prioritás,érkezés,löket]`.
 
-function toText(data, withPriority) {
-  return data.tasks
-    .map((t) => [t.id, t.arrival, t.burst, ...(withPriority ? [t.priority ?? 0] : [])].join(' '))
-    .join('\n');
+const FIELD_NAMES = { priority: 'prioritás', arrival: 'érkezési idő', burst: 'löketidő' };
+const fieldsOf = (withPriority) => (withPriority ? ['priority', 'arrival', 'burst'] : ['arrival', 'burst']);
+const formatOf = (fields) => `azonosító [${fields.map((f) => FIELD_NAMES[f]).join(', ')}]`;
+const zhLabel = (t, fields) => `${t.id} [${fields.map((f) => t[f] ?? 0).join(',')}]`;
+
+function toText(data, fields) {
+  return data.tasks.map((t) => zhLabel(t, fields)).join('\n');
 }
 
-function parseTasks(text, withPriority) {
+function parseTasks(text, fields) {
   const lines = text.split('\n').map((l) => l.trim()).filter(Boolean);
-  const format = `azonosító érkezés löket${withPriority ? ' prioritás' : ''}`;
+  const format = formatOf(fields);
   if (!lines.length) return { error: `Adj meg legalább egy taszkot! Soronként: ${format}.` };
   if (lines.length > 8) return { error: 'Legfeljebb 8 taszkot kezel a kidolgozott példa.' };
   const tasks = [];
   const ids = new Set();
   for (const line of lines) {
-    const parts = line.split(/[\s,;]+/).filter(Boolean);
-    if (parts.length < 3) return { error: `Hibás sor: „${line}”. Kell: ${format}.` };
-    const [id, a, b, p] = parts;
-    const arrival = Number(a);
-    const burst = Number(b);
-    if (!Number.isInteger(arrival) || arrival < 0) return { error: `Az érkezési idő nem nemnegatív egész: „${line}”.` };
-    if (!Number.isInteger(burst) || burst < 1) return { error: `A löketidő legyen legalább 1: „${line}”.` };
+    const parts = line.split(/[\s,;[\]]+/).filter(Boolean);
+    if (parts.length !== fields.length + 1) return { error: `Hibás sor: „${line}”. Kell: ${format}.` };
+    const [id, ...nums] = parts;
+    const task = { id };
+    fields.forEach((f, i) => {
+      task[f] = Number(nums[i]);
+    });
+    if (!Number.isInteger(task.arrival) || task.arrival < 0) return { error: `Az érkezési idő nem nemnegatív egész: „${line}”.` };
+    if (!Number.isInteger(task.burst) || task.burst < 1) return { error: `A löketidő legyen legalább 1: „${line}”.` };
+    if (fields.includes('priority') && (!Number.isInteger(task.priority) || task.priority < 0)) {
+      return { error: `A prioritás nem nemnegatív egész: „${line}”.` };
+    }
     if (ids.has(id)) return { error: `Ez az azonosító kétszer szerepel: ${id}.` };
     ids.add(id);
-    const task = { id, arrival, burst };
-    if (withPriority) {
-      const prio = Number(p ?? 0);
-      if (!Number.isInteger(prio) || prio < 0) return { error: `A prioritás nem nemnegatív egész: „${line}”.` };
-      task.priority = prio;
-    }
     tasks.push(task);
   }
   return { tasks };
@@ -63,31 +67,47 @@ function randomTasks({ withPriority, priorities, names }) {
 }
 
 // ---- Közös megjelenítés ----
+// A Gantt, a lépésszöveg és a sorok az azonosítót írják ki; a „Most fut” sor és a futási sorrend
+// a ZH-jelölésű címkét (`zhLabels`), hogy a feladat szövegével összevethető legyen.
 
 function Queues({ step }) {
-  const { queues, levels, labels } = step;
+  const { queues, levels } = step;
   if (!queues.length) return null;
   return (
-    <ul className="okt-queues">
-      {queues.map((q, lv) => (
-        <li key={lv}>
-          <span className="muted">{levels ? `${levels[lv]} sor:` : 'Futásra kész sor:'} </span>
-          {q.length ? q.map((x) => `${labels[x.id] ?? x.id} (${x.remaining})`).join(', ') : '—'}
-        </li>
-      ))}
-    </ul>
+    <>
+      <ul className="okt-queues">
+        {queues.map((q, lv) => (
+          <li key={lv}>
+            <span className="muted">{levels ? `${levels[lv]} sor:` : 'Futásra kész sor:'} </span>
+            {q.length ? q.map((x) => `${x.id} (${x.remaining})`).join(', ') : '—'}
+          </li>
+        ))}
+      </ul>
+      {queues.some((q) => q.length) && <p className="small muted okt-queues-note">Zárójelben a hátralévő idő.</p>}
+    </>
   );
 }
 
+function runningText(running, zhLabels) {
+  const multi = running.length > 1;
+  if (running.every((r) => !r)) return multi ? 'Minden CPU tétlen.' : 'A CPU tétlen.';
+  return running
+    .map((r, c) => {
+      const prefix = multi ? `${c + 1}. CPU: ` : 'Most fut: ';
+      return r ? `${prefix}${zhLabels[r.id] ?? r.id}, hátralévő ${r.remaining}` : `${prefix}tétlen`;
+    })
+    .join(' · ');
+}
+
 function StepView({ step }) {
-  const { timeline, totalTime, ids, labels, running } = step;
+  const { timeline, totalTime, ids, running, zhLabels } = step;
   return (
     <div className="okt-step-body">
       <div className="okt-gantt-box">
         {timeline.map((tl, c) => (
           <div key={c} className="gantt-cpu">
             {timeline.length > 1 && <div className="gantt-cpu-label">{c + 1}. CPU</div>}
-            <GanttRow timeline={tl} totalTime={totalTime} ids={ids} labels={labels} />
+            <GanttRow timeline={tl} totalTime={totalTime} ids={ids} labels={{}} />
           </div>
         ))}
       </div>
@@ -96,31 +116,21 @@ function StepView({ step }) {
           <li key={i}>{l}</li>
         ))}
       </ul>
-      <p className="okt-running">
-        {running.every((r) => !r)
-          ? 'A CPU tétlen.'
-          : running
-              .map((r, c) =>
-                r
-                  ? `${running.length > 1 ? `${c + 1}. CPU: ` : 'Most fut: '}${labels[r.id] ?? r.id} (hátralévő ${r.remaining})`
-                  : `${c + 1}. CPU: tétlen`,
-              )
-              .join(' · ')}
-      </p>
+      <p className="okt-running">{runningText(running, zhLabels)}</p>
       <Queues step={step} />
     </div>
   );
 }
 
 function FinalView({ final }) {
-  const { timelines, totalTime, ids, labels, sequence, averages } = final;
+  const { timelines, totalTime, ids, sequence, averages } = final;
   return (
     <div className="okt-final-body">
       <div className="okt-gantt-box">
         {timelines.map((tl, c) => (
           <div key={c} className="gantt-cpu">
             {timelines.length > 1 && <div className="gantt-cpu-label">{c + 1}. CPU</div>}
-            <GanttRow timeline={tl} totalTime={totalTime} ids={ids} labels={labels} />
+            <GanttRow timeline={tl} totalTime={totalTime} ids={ids} labels={{}} />
           </div>
         ))}
       </div>
@@ -146,6 +156,7 @@ function FinalView({ final }) {
 //         withPriority?, priorities?, names?, params?, configOf(data) }
 function schedulingSubtopic(spec) {
   const withPriority = !!spec.withPriority;
+  const fields = fieldsOf(withPriority);
   const configOf = spec.configOf ?? (() => ({}));
   return {
     id: spec.id,
@@ -156,9 +167,10 @@ function schedulingSubtopic(spec) {
     exampleSource: spec.exampleSource,
     exampleText: spec.exampleText,
     params: spec.params ?? [],
-    toText: (data) => toText(data, withPriority),
+    dataLabel: `Adatok (soronként egy taszk: ${formatOf(fields)}):`,
+    toText: (data) => toText(data, fields),
     parseText: (text, data) => {
-      const r = parseTasks(text, withPriority);
+      const r = parseTasks(text, fields);
       return r.error ? { error: r.error } : { data: { ...data, tasks: r.tasks } };
     },
     random: () => ({
@@ -171,7 +183,7 @@ function schedulingSubtopic(spec) {
       config: configOf(data),
     }),
     run: (data) => {
-      const labels = Object.fromEntries(data.tasks.map((t) => [t.id, t.label ?? t.id]));
+      const zhLabels = Object.fromEntries(data.tasks.map((t) => [t.id, zhLabel(t, fields)]));
       const tasks = data.tasks.map((t) => ({
         id: t.id,
         arrival: t.arrival,
@@ -185,13 +197,13 @@ function schedulingSubtopic(spec) {
         config: cfg,
         trace: true,
       });
-      const explained = explainScheduling(data.tasks, result, { labels });
+      const explained = explainScheduling(data.tasks, result);
       const timelines = result.timelines || [result.timeline];
       const totalTime = Math.max(...timelines.flat().map((s) => s.end), 1);
       const ids = data.tasks.map((t) => t.id);
       return {
-        steps: explained.steps.map((s) => ({ ...s, ids, labels, totalTime })),
-        final: { ...explained.final, timelines, totalTime, ids, labels, algorithm: result.algorithm },
+        steps: explained.steps.map((s) => ({ ...s, ids, zhLabels, totalTime })),
+        final: { ...explained.final, timelines, totalTime, ids, algorithm: result.algorithm },
       };
     },
     StepView,
@@ -210,10 +222,12 @@ const Rule = ({ children, title = 'ZH-szabály / tankönyvi eltérés' }) => (
 
 const Sources = ({ children }) => <p className="small muted okt-sources">Forrás: {children}</p>;
 
-const Notation = ({ children }) => (
+// A ZH-jelölés és ugyanez az adatmezőben (azonosítóval), majd az altéma megjegyzése.
+const Notation = ({ zh, example, children }) => (
   <p className="small okt-notation">
     <span className="muted">ZH-jelölés: </span>
-    {children}
+    <code>{zh}</code>; az adatmezőben és a „Most fut” sorban azonosítóval együtt, pl.{' '}
+    <code>{example}</code>.{children ? <> {children}</> : null}
   </p>
 );
 
@@ -239,9 +253,7 @@ const fcfsSub = schedulingSubtopic({
         preemptív: futó taszkot nem szakítunk meg, így egy hosszú löket mögött mindenki vár
         (konvojhatás).
       </p>
-      <Notation>
-        <code>[érkezési idő, löketidő]</code>, az oktatóban soronként <code>azonosító érkezés löket</code>.
-      </Notation>
+      <Notation zh="[érkezési idő, löketidő]" example="T1 [0,24]" />
       <Rule>
         Egyszerre érkező taszkoknál a feladat felsorolási sorrendje (azonosító szerint növekvő)
         dönt. A 24/3/3 löketű tankönyvi példa átlagos várakozási ideje 17 — ez az
@@ -269,8 +281,8 @@ const sjfSub = schedulingSubtopic({
         megkezdett löket végig fut. Ez adja a legkisebb átlagos várakozási időt, de a hosszú
         löketűek kiéheztethetők.
       </p>
-      <Notation>
-        <code>[érkezési idő, löketidő]</code>; csak a már megérkezett taszkok közül választ.
+      <Notation zh="[érkezési idő, löketidő]" example="T1 [0,3]">
+        Az ütemező csak a már megérkezett taszkok közül választ.
       </Notation>
       <Rule>
         A döntési kulcs az <strong>eredeti löketidő</strong>, nem a hátralévő (a 2023-as ZH-k
@@ -304,8 +316,8 @@ const srtfSub = schedulingSubtopic({
         hátralévő idejével, és ha az új a rövidebb, megszakítja a futót. A példa időegységenként
         lépteti a döntéseket.
       </p>
-      <Notation>
-        <code>[érkezési idő, löketidő]</code>; a lépések a hátralévő időket mutatják.
+      <Notation zh="[érkezési idő, löketidő]" example="T1 [0,7]">
+        A lépések a hátralévő időket mutatják.
       </Notation>
       <Rule>
         Csak a <strong>szigorúan kisebb</strong> hátralévő idő szakít meg: egyenlőségnél a futó
@@ -340,8 +352,8 @@ const rrSub = schedulingSubtopic({
         eleje legfeljebb egy időszeletet (q) futhat. Ha letelik az időszelet, és a taszk még nem
         végzett, a sor végére kerül. Így a válaszidő rövid, de sok a kontextusváltás.
       </p>
-      <Notation>
-        <code>[érkezési idő, löketidő]</code> és az időszelet (q) — a q itt is szerkeszthető.
+      <Notation zh="[érkezési idő, löketidő]" example="T1 [0,5]">
+        Az időszeletet (q) külön mező adja meg.
       </Notation>
       <Rule>
         Az időszelet alatt megérkező taszkok <strong>előbb</strong> kerülnek a sorba, mint az éppen
@@ -376,10 +388,7 @@ const prioSub = schedulingSubtopic({
         preemptív változat szerepel: a megkezdett löket végig fut. A kis prioritású taszk
         kiéheztethető, ezellen öregítés (aging) véd.
       </p>
-      <Notation>
-        <code>[prioritás, érkezési idő, löketidő]</code>, az oktatóban soronként{' '}
-        <code>azonosító érkezés löket prioritás</code>.
-      </Notation>
+      <Notation zh="[prioritás, érkezési idő, löketidő]" example="T1 [3,0,4]" />
       <Rule>
         A ZH-feladatokban (és ebben a példában) a <strong>kisebb szám a fontosabb</strong>. Az
         előadás külön kiemeli: a „magasabb prioritás” nem azonos a „nagyobb számmal”, a számozás
@@ -415,9 +424,8 @@ const mlSub = schedulingSubtopic({
         között: „fentebb” (upgrade) vagy „lentebb” (downgrade) lép. A ZH dinamikus feladata az MFQ,
         ezért a léptetett példa itt a statikus eset, a dinamikusat az <em>MFQ</em> altéma mutatja.
       </p>
-      <Notation>
-        <code>[prioritás, érkezési idő, löketidő]</code> — a példában a prioritás 1 a felső (SJF),
-        a 0 az alsó (RR q = 2) szint.
+      <Notation zh="[prioritás, érkezési idő, löketidő]" example="T2 [0,0,2]">
+        A példában a prioritás 1 a felső (SJF), a 0 az alsó (RR q = 2) szint.
       </Notation>
       <Rule>
         A megszakított taszk a <strong>saját szintje sorának végére</strong> kerül, és újra futáskor
@@ -455,8 +463,8 @@ const mfqSub = schedulingSubtopic({
         legalsó, FCFS szintre. Így a rövid (I/O-intenzív) taszkok fent maradnak, a CPU-intenzívek
         lejjebb kerülnek — az ütemező a múltból tanul.
       </p>
-      <Notation>
-        <code>név[érkezési idő, löketidő]</code>; az n. ütem a [n−1, n) időegység.
+      <Notation zh="név[érkezési idő, löketidő]" example="A [0,6]">
+        Az n. ütem a [n−1, n) időegység.
       </Notation>
       <Rule>
         Lejjebb lépni csak a <strong>teljes időszelet</strong> kihasználásával lehet. A megszakított
@@ -486,8 +494,8 @@ const multiSub = schedulingSubtopic({
         sor, SRTF döntési szabály. A terheléselosztás szimmetrikus: a taszkok bármelyik CPU-n
         futhatnak, de a 2. CPU csak akkor kap terhelést, ha az 1. már foglalt.
       </p>
-      <Notation>
-        <code>név[érkezési idő, löketidő]</code>; a Gantt CPU-nként külön sorban látszik.
+      <Notation zh="név[érkezési idő, löketidő]" example="A [0,4]">
+        A Gantt CPU-nként külön sorban látszik.
       </Notation>
       <Rule>
         Futó taszk <strong>nem vált processzort</strong>. Az érkező taszk a leghosszabb hátralévő

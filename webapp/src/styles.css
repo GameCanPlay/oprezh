@@ -581,6 +581,7 @@ ol.fs-parts { list-style: decimal inside; }
 .okt-running { margin: 6px 0; font-weight: 600; }
 .okt-queues { margin: 4px 0; padding-left: 18px; list-style: none; font-size: 14px; }
 .okt-queues li { overflow-wrap: anywhere; }
+.okt-queues-note { margin: 2px 0 0 18px; }
 .okt-result-line { margin: 4px 0; }
 .okt-final {
   border: 1px solid var(--line);
@@ -598,6 +599,12 @@ ol.fs-parts { list-style: decimal inside; }
 .okt-hand-mark { font-size: 11px; font-weight: 600; }
 .okt-bit { font-size: 10px; margin-left: 2px; color: var(--muted); }
 .okt-legend { margin: 0 0 6px; }
+.okt-refs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0 0 8px; }
+.okt-refs-list { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.okt-refs-list li { min-width: 26px; padding: 2px 6px; border: 1px solid var(--line); border-radius: 6px; text-align: center; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; font-weight: 600; }
+.okt-refs-list li.okt-ref-done { background: var(--ok-bg); color: var(--ok); border-color: transparent; }
+.okt-refs-list li.okt-ref-now { background: var(--brand); color: #fff; border-color: var(--brand); }
+.okt-refs-list li.okt-ref-todo { color: var(--muted); opacity: .7; }
 .okt-rule-list { margin: 6px 0; padding-left: 22px; display: flex; flex-direction: column; gap: 3px; }
 .okt-rag { max-width: 440px; margin: 4px 0 6px; }
 .okt-rag svg { display: block; width: 100%; height: auto; }

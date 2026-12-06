@@ -124,7 +124,7 @@ export default function OktatoView({ goTo, params }) {
           <textarea
             className="okt-textarea"
             value={text}
-            rows={Math.max(3, text.split('\n').length)}
+            rows={Math.max(3, text.split('\n').length + 1)}
             spellCheck={false}
             onChange={(e) => setText(e.target.value)}
           />

@@ -1,5 +1,6 @@
 import { useState, useMemo, useEffect, useRef } from 'react';
 import allQuestions from '../data/questions.json';
+import { pickDistinct, distinctCount } from '../engine/truefalse.js';
 
 const QUIZ_SIZE = 15;
 const QUIZ_SECONDS = 10 * 60;
@@ -39,6 +40,8 @@ export default function TrueFalseQuiz() {
     if (selectedTopics.size === 0) return allQuestions;
     return allQuestions.filter((q) => selectedTopics.has(q.topic));
   }, [selectedTopics]);
+  // Ugyanannak a kérdésnek a változataiból (variantGroup) egy tesztben csak egy szerepelhet.
+  const available = useMemo(() => distinctCount(pool), [pool]);
 
   useEffect(() => {
     if (!quiz || quiz.submitted || !timed) return;
@@ -56,7 +59,7 @@ export default function TrueFalseQuiz() {
   }, [quiz?.started, quiz?.submitted, timed]);
 
   const start = () => {
-    const picked = shuffle(pool).slice(0, Math.min(count, pool.length));
+    const picked = pickDistinct(shuffle(pool), count);
     setQuiz({ questions: picked, answers: {}, submitted: false, started: Date.now() });
     setRemaining(QUIZ_SECONDS);
   };
@@ -93,11 +96,11 @@ export default function TrueFalseQuiz() {
             <input
               type="number"
               min="1"
-              max={pool.length}
+              max={available}
               value={count}
               onChange={(e) => setCount(Math.max(1, Number(e.target.value)))}
             />
-            <span className="muted">(elérhető: {pool.length})</span>
+            <span className="muted">(elérhető: {available})</span>
           </div>
 
           <div className="setup-row">

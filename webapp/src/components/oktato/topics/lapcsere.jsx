@@ -90,14 +90,39 @@ function FrameTable({ cols, refs, frames, current }) {
   );
 }
 
+// A teljes hivatkozási sorozat a haladással: zöld a már feldolgozott, kiemelt a mostani, halvány a
+// még hátralévő hivatkozás.
+function RefProgress({ refs, current }) {
+  return (
+    <div className="okt-refs">
+      <span className="small muted">
+        Hivatkozás {current + 1} / {refs.length}:
+      </span>
+      <ol className="okt-refs-list" aria-label="Hivatkozási sorozat">
+        {refs.map((r, i) => (
+          <li
+            key={i}
+            className={i < current ? 'okt-ref-done' : i === current ? 'okt-ref-now' : 'okt-ref-todo'}
+            aria-current={i === current ? 'step' : undefined}
+          >
+            {r}
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
 function StepView({ step }) {
   const anyFrozen = step.cols.some((c) => c.frozen.some(Boolean));
   const clock = !!step.bits;
   return (
     <div className="okt-step-body">
+      <RefProgress refs={step.refs} current={step.i} />
       <FrameTable cols={step.cols} refs={step.refs} frames={step.frameCount} current={step.i} />
       <p className="small muted okt-legend">
-        Oszloponként egy hivatkozás, a kiemelt oszlop a mostani. Piros fejléc: laphiba, zöld: találat
+        Felül a teljes sorozat: zöld a már feldolgozott, kék a mostani, halvány a még hátralévő
+        hivatkozás. A táblában oszloponként egy hivatkozás, a kiemelt oszlop a mostani. Piros fejléc: laphiba, zöld: találat
         {step.cols.some((c) => c.blocked) ? ', narancs: kiszolgálatlan (*)' : ''}; a kiemelt cella az éppen
         behozott lap
         {anyFrozen ? ', a szaggatott keretes cella a lépés után fagyasztott keret' : ''}
