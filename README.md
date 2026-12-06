@@ -50,6 +50,34 @@ szerkesztjük kézzel, mert a következő build felülírja.
 
 Helyi fejlesztéshez: `cd webapp && npm install && npm run dev`.
 
+## Automatikus ellenőrzés a PR-eken
+
+Minden `main`-be irányuló PR-en (és a `main`-re érkező merge után) a GitHub Actions lefuttatja a
+`.github/workflows/pr-ellenorzes.yml`-t. Az eredmény a PR oldalán zöld pipaként vagy piros ✗-ként
+látszik, a részletek a „Checks” fülön.
+
+1. **Build és adatellenőrzés** (kb. 2 perc): a két kérdésbank újragenerálása a forrásokból (nem
+   térhet el a committolttól), a validátorok, a `npm run check:solvers`, a build, és hogy a committolt
+   `docs/` megegyezik a forrásból buildelttel (kiderül, ha valaki elfelejtett újrabuildelni, vagy
+   kézzel szerkesztette).
+2. **Böngészős tesztek** (kb. 10 perc, csak ha az 1. rendben van): a `webapp/tests/e2e/` alatti
+   tesztek Chromiumban végigpróbálják a nézeteket (igaz-hamis teszt, kérdésbank, feladatsor,
+   számolós gyakorlók, laptábla, oktató, ZH-szimuláció, tananyag-nézegető, ragadós sáv), sötét és
+   világos témában, asztali és mobil szélességben. Hiba esetén a képernyőképek letölthetők
+   („e2e-kepernyokepek” artifact).
+
+Helyben ugyanez:
+
+```bash
+cd webapp
+npx playwright install chromium   # egyszer
+npm run build
+npm run test:e2e                  # vagy pl.: npm run test:e2e -- quiz zh2
+```
+
+A futtatás nem publikál semmit, és nyilvános repóban ingyenes. Külső közreműködő első PR-jénél a
+GitHub egy jóváhagyó kattintást kér, mielőtt az ellenőrzés elindul.
+
 ## Tananyag-nézegető
 
 A „Tananyagok” oldal az `anyagok/eloadasok/` PDF-jeit mutatja az appon belül (PDF.js, lapozás,
