@@ -581,6 +581,7 @@ ol.fs-parts { list-style: decimal inside; }
 .okt-running { margin: 6px 0; font-weight: 600; }
 .okt-queues { margin: 4px 0; padding-left: 18px; list-style: none; font-size: 14px; }
 .okt-queues li { overflow-wrap: anywhere; }
+.okt-queues-note { margin: 2px 0 0 18px; }
 .okt-result-line { margin: 4px 0; }
 .okt-final {
   border: 1px solid var(--line);
