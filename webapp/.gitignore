@@ -7,3 +7,6 @@ dist
 public/anyagok
 public/pdfjs
 src/data/anyagok.json
+
+# böngészős tesztek képernyőképei
+tests/e2e/screenshots/

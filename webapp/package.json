@@ -10,7 +10,8 @@
     "prebuild": "node scripts/sync-anyagok.mjs",
     "build": "vite build",
     "preview": "vite preview",
-    "check:solvers": "node scripts/check-solvers.mjs"
+    "check:solvers": "node scripts/check-solvers.mjs",
+    "test:e2e": "node tests/e2e/run-all.mjs"
   },
   "dependencies": {
     "pdfjs-dist": "^6.5.438",
@@ -19,6 +20,7 @@
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.4",
+    "playwright": "1.65.2",
     "vite": "^5.4.11"
   }
 }

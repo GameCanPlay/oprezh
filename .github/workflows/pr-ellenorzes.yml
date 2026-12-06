@@ -1,0 +1,110 @@
+# PR-ellenőrzés: minden main-be irányuló PR-en (és a main-re érkező merge után) lefut.
+# Nem publikál semmit (a GitHub Pages továbbra is a main ág /docs mappáját szolgálja ki),
+# ezért a Pages óránkénti buildkeretét nem érinti. Nyilvános repóban a futtatás ingyenes.
+name: PR-ellenőrzés
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-ellenorzes-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ellenorzes:
+    name: Build és adatellenőrzés
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: webapp
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: webapp/package-lock.json
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Függőségek
+        run: npm ci
+
+      - name: Igaz-hamis kérdésbank újragenerálása
+        run: python3 scripts/build_bank.py --strict --stats "$RUNNER_TEMP/bank_stats.json"
+
+      - name: Feladatsor-bank újragenerálása
+        run: python3 scripts/build_feladatsor.py --strict --stats "$RUNNER_TEMP/fs_stats.json"
+
+      - name: A generált kérdésbankok egyeznek a committolttal
+        run: |
+          if ! git diff --quiet -- src/data/questions.json src/data/feladatsor.json; then
+            git diff --stat -- src/data/questions.json src/data/feladatsor.json
+            echo "::error::A questions.json vagy a feladatsor.json nem egyezik a forrásokból generálttal. Ne szerkeszd őket kézzel: javíts a scripts/sources/ alatt, futtasd a build_bank.py / build_feladatsor.py szkriptet, és committold az eredményt."
+            exit 1
+          fi
+
+      - name: Kérdésbankok validálása
+        run: |
+          python3 scripts/validate_bank.py --strict src/data/questions.json
+          python3 scripts/validate_feladatsor.py --strict src/data/feladatsor.json
+
+      - name: Megoldók és mintafeladatok (check:solvers)
+        run: npm run check:solvers
+
+      - name: Build
+        run: npm run build
+
+      - name: A docs/ egyezik a forrásból buildelttel
+        run: |
+          if [ -n "$(git status --porcelain -- ../docs)" ]; then
+            git status --short -- ../docs | head -40
+            echo "::error::A docs/ nem egyezik a forrásból buildelttel. Futtasd: cd webapp && npm run build, és a docs/ változásait ugyanabban a commitban add hozzá. A docs/-t ne szerkeszd kézzel."
+            exit 1
+          fi
+
+  bongeszo:
+    name: Böngészős tesztek
+    needs: ellenorzes
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: webapp
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: webapp/package-lock.json
+
+      - name: Függőségek
+        run: npm ci
+
+      - name: Chromium telepítése
+        run: npx playwright install --with-deps chromium
+
+      # A committolt docs/-t teszteljük: az előző job igazolta, hogy egyezik a forrásból buildelttel.
+      - name: Böngészős tesztek (test:e2e)
+        run: npm run test:e2e
+
+      - name: Képernyőképek feltöltése hiba esetén
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-kepernyokepek
+          path: webapp/tests/e2e/screenshots/
+          retention-days: 7

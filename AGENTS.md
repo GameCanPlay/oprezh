@@ -28,6 +28,8 @@ npm install
 npm run dev       # fejlesztői szerver (előtte lefut a scripts/sync-anyagok.mjs)
 npm run build     # build a ../docs mappába (előtte lefut a scripts/sync-anyagok.mjs)
 npm run preview   # a build előnézete
+npm run check:solvers   # megoldók és mintafeladatok
+npm run test:e2e  # böngészős tesztek a lebuildelt docs/-on (előtte: npm run build)
 ```
 
 Kérdésbank (csak ha a `webapp/scripts/sources/` vagy a forrás-PDF-ek változtak):
@@ -55,6 +57,8 @@ python3 scripts/validate_feladatsor.py --strict src/data/feladatsor.json
 | `webapp/src/data/feladatsor.json` | A feladatsor-gyakorló bankja (kitöltős, legördülős, behúzós, feleletválasztós, sorrend, kódösszeállítás) | **nem**, a `build_feladatsor.py` generálja |
 | `webapp/scripts/sources/feher_blocks.json` | A FEHER-kidolgozás 76 blokkja | **nem**, az `extract_feher.py` generálja |
 | `webapp/src/data/anyagok.json`, `webapp/public/anyagok/`, `webapp/public/pdfjs/` | A nézegető fájllistája és fájljai | **nem**, a `sync-anyagok.mjs` generálja, gitignore-ban van |
+| `webapp/tests/e2e/` | Böngészős tesztek (nézetenként egy szkript) és a futtatójuk (`run-all.mjs`) | igen |
+| `.github/workflows/pr-ellenorzes.yml` | A PR-eken futó ellenőrzés | igen |
 | `docs/` | A lebuildelt oldal, ezt publikálja a Pages | **nem**, a `npm run build` teljesen újraírja |
 | `anyagok/` | Tananyagok, korábbi ZH-k (PDF, képek) | csak a felhasználó kérésére |
 
@@ -85,7 +89,8 @@ python3 scripts/validate_feladatsor.py --strict src/data/feladatsor.json
 
 ## Ellenőrzés egy változtatás után
 
-Automatizált tesztkészlet nincs. Minimum:
+Minden `main`-be irányuló PR-en a GitHub Actions lefuttatja a `.github/workflows/pr-ellenorzes.yml`
+ellenőrzéseit; a PR csak zöld ellenőrzéssel mergelhető. Helyben ugyanezek:
 
 1. `npm run build` hiba nélkül lefut.
 2. Ha a kérdésbank változott: `validate_bank.py --strict` és `validate_feladatsor.py --strict` „OK”-t ír.
@@ -105,7 +110,16 @@ Automatizált tesztkészlet nincs. Minimum:
    megoldók kimenetén, a nyomkövetésből visszaépített idővonal / keretállapot / kör egyezik a
    kimenettel, és az `engine/explain/` formázói nem dobnak hibát. A megoldók meglévő kimenete nem
    változhat; új mezőt csak opt-in kapcsolóval adj hozzá.
-4. UI-változásnál nézd meg az érintett nézetet sötét és világos témában, valamint keskeny (mobil)
+4. A kérdésbankok a forrásokból újragenerálva nem változnak (`build_bank.py --strict` és
+   `build_feladatsor.py --strict` után a `git diff` üres a `questions.json`-ra és a `feladatsor.json`-ra),
+   és a `npm run build` után a `docs/`-ban nincs eltérés a committolthoz képest.
+5. `npm run test:e2e`: a böngészős tesztek (`webapp/tests/e2e/`, Playwright + Chromium; először
+   `npx playwright install chromium`) mind rendben. Egy-egy teszt név szerint is futtatható
+   (`npm run test:e2e -- quiz zh2`). Ha egy nézet viselkedését vagy egy adatformátumot szándékosan
+   változtatod, a hozzá tartozó tesztet ugyanabban a PR-ben igazítsd hozzá; új nézethez vagy
+   funkcióhoz írj tesztet, és vedd fel a `tests/e2e/run-all.mjs` `TESTS` listájába. A hibás teszt
+   képernyőképei a `tests/e2e/screenshots/` alá kerülnek (a CI-ban letölthető artifact).
+6. UI-változásnál nézd meg az érintett nézetet sötét és világos témában, valamint keskeny (mobil)
    szélességben is.
 
 ## Munkamód
