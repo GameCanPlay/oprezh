@@ -2355,7 +2355,7 @@
     "topicLabel": "Memóriakezelés",
     "statement": "A laphibát az MMU jelzi, és a kernel kezeli.",
     "answer": true,
-    "explanation": "- 67 xd",
+    "explanation": "Ha egy hivatkozott virtuális cím nincs a fizikai memóriában, a hardveres MMU laphiba-megszakítást (kivételt) generál. Ezt az operációs rendszer kernelje kapja el, és betölti a hiányzó lapot a háttértárról (vagy érvénytelen hozzáférés esetén leállítja a folyamatot).",
     "source": "Opre I-H 2025 (indoklásokkal); 2025 ZH; Opre_ZH_Igaz-Hamis-uj gyűjtemény; Opre_ZH_Igaz-Hamis gyűjtemény",
     "sources": [
       {
