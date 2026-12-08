@@ -634,3 +634,18 @@ ol.fs-parts { list-style: decimal inside; }
   .okt-dl-table th { white-space: normal; }
 }
 /* === Oktatófelület vége === */
+
+/* Kártyák (flashcard-gyakorló) */
+.fc-progress { margin: 16px 0 20px; }
+.fc-progress-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+.fc-bar { height: 10px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.fc-bar-fill { height: 100%; background: var(--ok); transition: width 0.3s; }
+.fc-card { margin-top: 20px; border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 24px; min-height: 200px; display: flex; flex-direction: column; gap: 16px; }
+.fc-card .review-topic { align-self: flex-start; }
+.fc-statement { font-size: 18px; line-height: 1.5; flex: 1; }
+.fc-buttons .tf { flex: 1; padding: 14px 20px; font-size: 16px; }
+.fc-card-stat { margin-top: 6px; font-size: 13px; }
+@media (max-width: 600px) {
+  .fc-card { padding: 18px 14px; }
+  .fc-statement { font-size: 16px; }
+}

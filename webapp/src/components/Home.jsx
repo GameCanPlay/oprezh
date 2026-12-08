@@ -9,6 +9,12 @@ const CARDS = [
     tag: '1. rész',
   },
   {
+    key: 'flashcards',
+    title: 'Kártyák',
+    desc: 'Igaz-hamis kérdések 10–15 kártyás szakaszokban, témakörönként vagy egyben. Megjegyzi, mit találtál el, a kevésbé ismert kártyák gyakrabban jönnek.',
+    tag: '1. rész',
+  },
+  {
     key: 'questions',
     title: 'Kérdésbank',
     desc: 'Az összes igaz-hamis kérdés egy listában, a válasszal. Kereshető, szűrhető, a válaszok elrejthetők.',
