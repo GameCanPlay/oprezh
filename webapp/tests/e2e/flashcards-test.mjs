@@ -101,6 +101,12 @@ try {
   }
   const shown = await page.locator('.review-item').count();
   check(shown === 3, `csak nem megtanult: 3 kártyás szakasz (${shown})`);
+  // Pontosan a meghagyott (nem megtanult) kártyák kerültek-e a szakaszba: az állításszövegek összevetése.
+  const byId = new Map(questions.map((q) => [q.id, q]));
+  const want = new Set(keepIds.map((id) => byId.get(id).statement.trim()));
+  const got = new Set((await page.locator('.review-statement').allTextContents()).map((s) => s.trim()));
+  const same = want.size === got.size && [...want].every((s) => got.has(s));
+  check(same, `csak nem megtanult: a szakasz kártyái a meghagyottak (${keepIds.join(', ')})`);
 } finally {
   await browser.close();
   server.close();
