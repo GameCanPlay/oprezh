@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import TrueFalseQuiz from './components/TrueFalseQuiz.jsx';
+import Flashcards from './components/Flashcards.jsx';
 import QuestionBrowser from './components/QuestionBrowser.jsx';
 import SchedulingPractice from './components/SchedulingPractice.jsx';
 import PagingPractice from './components/PagingPractice.jsx';
@@ -20,6 +21,7 @@ const ZhSimulation = lazy(() => import('./components/ZhSimulation.jsx'));
 const VIEWS = {
   home: { label: 'Kezdőlap', component: Home },
   truefalse: { label: 'Igaz-hamis teszt', component: TrueFalseQuiz },
+  flashcards: { label: 'Kártyák', component: Flashcards },
   questions: { label: 'Kérdésbank', component: QuestionBrowser },
   feladatsor: { label: 'Feladatsor', component: FeladatsorPractice },
   zh: { label: 'ZH-szimuláció', component: ZhSimulation },

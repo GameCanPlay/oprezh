@@ -23,6 +23,7 @@ const basePort = Number(process.env.E2E_BASE_PORT || 4400);
 
 const TESTS = [
   'quiz-test', // igaz-hamis teszt (1. rész)
+  'flashcards-test', // kártyás gyakorló
   'qb-test', // kérdésbank-néző
   'sticky-test', // ragadós „Beadás” sáv a fejléc alatt
   'viewer-test', // tananyag-nézegető (PDF.js)
